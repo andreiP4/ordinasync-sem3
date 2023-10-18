@@ -1,0 +1,10 @@
+target/
+.project
+.classpath
+.settings/
+.gradle/
+.idea/
+.mvn/
+.local/
+.history/
+.git/

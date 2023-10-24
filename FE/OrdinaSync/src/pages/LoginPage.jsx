@@ -1,0 +1,57 @@
+import React, { useState } from 'react';
+import '../services/LoginService'
+import { useNavigate } from 'react-router-dom';
+import LoginService from '../services/LoginService';
+
+const LoginPage = () => {
+  const [formData, setFormData] = useState({ name: '', password: '' });
+  const navigate = useNavigate();
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData({ ...formData, [name]: value });
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    LoginService.postLogin(formData)
+      .then((response) => {
+        if(response.status == 200){
+            navigate("/MainPage")
+        }
+      })
+      .catch((error) => {
+      });
+  };
+
+  return (
+    <div>
+      <h2>Login</h2>
+      <form onSubmit={handleSubmit}>
+        <div>
+          <label htmlFor="name">Username:</label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            value={formData.name}
+            onChange={handleChange}
+          />
+        </div>
+        <div>
+          <label htmlFor="password">Password:</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            value={formData.password}
+            onChange={handleChange}
+          />
+        </div>
+        <button type="submit">Login</button>
+      </form>
+    </div>
+  );
+};
+
+export default LoginPage;

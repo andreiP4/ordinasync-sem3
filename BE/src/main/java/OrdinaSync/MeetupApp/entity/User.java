@@ -2,20 +2,24 @@ package OrdinaSync.MeetupApp.entity;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 @Entity
 @AllArgsConstructor
 @NoArgsConstructor
+@Getter
+@Setter
 @Table(name = "users")
 public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    public long id;
+    private long id;
     @Column
-    public String name;
+    private String name;
     @Column
-    public String password;
+    private String password;
 
     public User(String name, String password) {
         this.name = name;

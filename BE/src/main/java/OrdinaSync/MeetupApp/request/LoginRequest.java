@@ -1,13 +1,13 @@
 package OrdinaSync.MeetupApp.request;
 
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 @AllArgsConstructor
 @NoArgsConstructor
 @Data
+@Setter
+@Getter
 public class LoginRequest {
-    public String name;
-    public String password;
+    private String name;
+    private String password;
 }

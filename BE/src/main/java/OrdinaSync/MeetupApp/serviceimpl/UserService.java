@@ -15,9 +15,9 @@ public class UserService implements IUserService {
     private final UserRepository userRepository;
     @Override
     public LoginResponse login(LoginRequest loginRequest) {
-        User user = userRepository.findByNameAndPassword(loginRequest.name, loginRequest.password);
+        User user = userRepository.findByNameAndPassword(loginRequest.getName(), loginRequest.getPassword());
         if(user != null){
-            return new LoginResponse(user.name);
+            return new LoginResponse(user.getName());
         }
         else{
             return null;

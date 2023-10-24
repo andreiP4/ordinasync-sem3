@@ -1,0 +1,110 @@
+#before_script:
+#- set GRADLE_USER_HOME=$(pwd)/.gradle
+#- chmod +x ./gradlew
+
+stages:
+  - build
+  - test
+#   - sonarQube
+#  - deploy
+
+  
+variables:
+  RULES_CHANGES_PATH: "**/*"
+  
+  
+.base-rules:
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      when: always
+    - if: '$CI_PIPELINE_SOURCE == "push"'
+      when: never
+    - if: $CI_COMMIT_TAG
+      when: never
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      changes:
+        - $RULES_CHANGES_PATH
+    - when: manual
+      allow_failure: true
+
+.backend:
+  extends: .base-rules
+  variables:
+    RULES_CHANGES_PATH: "BE/**/*"
+    ARTIFACTS_PATHS: "BE/build/libs/*.jar"
+
+# .frontend:
+#  extends: .base-rules
+#  variables:
+#    RULES_CHANGES_PATH: "FE/**/*"
+#    ARTIFACTS_PATHS: "FE/dist"
+
+backend-build:
+  stage: build
+  extends: .backend
+  needs: []
+  script:
+    - echo "Compiling the backend code..."
+    - cd BE
+    - ./gradlew build -x test 
+  artifacts:
+    paths:
+      - "$ARTIFACTS_PATHS"
+    expire_in: 1 day
+
+# frontend-build:
+#  stage: build
+#  extends: .frontend
+#  needs: []
+#  script:
+#    - echo "Compiling the frontend code..."
+#    - cd FE
+#    - npm install
+#    - npm build
+#    - echo "Build successfully!"
+#  artifacts:
+#    paths:
+#      - "$ARTIFACTS_PATHS"
+#    expire_in: 1 day
+
+backend-test:
+  stage: test
+  extends: .backend
+  needs: ["backend-build"]
+  script:
+    - echo "Testing the backend code..."
+    - cd backend
+    - ./gradlew test
+
+#frontend-test:
+#  stage: test
+#  extends: .frontend
+#  needs: ["frontend-build"]
+#  script:
+#    - echo "Testing the frontend code..."
+#    - cd frontend
+#    - npm install
+#    - npm test
+#    - echo "Test successfully!"
+
+# sonarQube:
+#   stage: sonarQube
+#   extends: .backend
+#   needs: ["backend-test"]
+#   allow_failure: true
+#   script:
+#     - echo "Running Sonarqube..."
+#     - cd backend
+#     - ./gradlew sonarqube --stacktrace
+
+#deploy:
+#    stage: deploy
+#    extends: [".frontend",".backend"]
+#    needs: ["frontend-build","frontend-test","backend-build","backend-test"]
+#    script:
+#      - docker-compose down
+#      - docker-compose build
+#      - docker-compose up tester-image
+    
+after_script:
+    - echo "End CI"

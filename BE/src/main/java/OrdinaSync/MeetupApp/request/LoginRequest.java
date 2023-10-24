@@ -1,4 +1,4 @@
-package OrdinaSync.MeetupApp.Request;
+package OrdinaSync.MeetupApp.request;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;

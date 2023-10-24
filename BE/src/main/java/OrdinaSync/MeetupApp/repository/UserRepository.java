@@ -1,6 +1,6 @@
-package OrdinaSync.MeetupApp.Repository;
+package OrdinaSync.MeetupApp.repository;
 
-import OrdinaSync.MeetupApp.Entity.User;
+import OrdinaSync.MeetupApp.entity.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

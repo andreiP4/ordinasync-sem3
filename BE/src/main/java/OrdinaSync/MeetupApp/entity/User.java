@@ -1,4 +1,4 @@
-package OrdinaSync.MeetupApp.Entity;
+package OrdinaSync.MeetupApp.entity;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;

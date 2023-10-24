@@ -1,8 +1,8 @@
-package OrdinaSync.MeetupApp.Controller;
+package OrdinaSync.MeetupApp.controller;
 
-import OrdinaSync.MeetupApp.Request.LoginRequest;
-import OrdinaSync.MeetupApp.Response.LoginResponse;
-import OrdinaSync.MeetupApp.Service.IUserService;
+import OrdinaSync.MeetupApp.request.LoginRequest;
+import OrdinaSync.MeetupApp.response.LoginResponse;
+import OrdinaSync.MeetupApp.service.IUserService;
 import lombok.AllArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;

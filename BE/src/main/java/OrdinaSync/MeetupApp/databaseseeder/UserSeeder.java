@@ -1,7 +1,7 @@
-package OrdinaSync.MeetupApp.DatabaseSeeder;
+package OrdinaSync.MeetupApp.databaseseeder;
 
-import OrdinaSync.MeetupApp.Entity.User;
-import OrdinaSync.MeetupApp.Repository.UserRepository;
+import OrdinaSync.MeetupApp.entity.User;
+import OrdinaSync.MeetupApp.repository.UserRepository;
 import lombok.AllArgsConstructor;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;

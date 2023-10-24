@@ -1,4 +1,4 @@
-package OrdinaSync.MeetupApp.Response;
+package OrdinaSync.MeetupApp.response;
 
 public class LoginResponse {
     public String name;

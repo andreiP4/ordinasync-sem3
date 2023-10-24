@@ -73,7 +73,7 @@ backend-test:
   needs: ["backend-build"]
   script:
     - echo "Testing the backend code..."
-    - cd backend
+    - cd BE
     - ./gradlew test
 
 #frontend-test:

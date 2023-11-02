@@ -12,6 +12,7 @@ import java.util.Set;
 @Builder
 @Data
 @Setter
+@Builder
 @Table(name = "users")
 public class UserEntity {
     @Id

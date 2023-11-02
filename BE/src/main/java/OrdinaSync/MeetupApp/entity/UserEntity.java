@@ -9,8 +9,9 @@ import java.util.Set;
 @AllArgsConstructor
 @NoArgsConstructor
 @Getter
-@Setter
 @Builder
+@Data
+@Setter
 @Table(name = "users")
 public class UserEntity {
     @Id

@@ -1,6 +1,6 @@
 package OrdinaSync.MeetupApp.databaseseeder;
 
-import OrdinaSync.MeetupApp.entity.User;
+import OrdinaSync.MeetupApp.entity.UserEntity;
 import OrdinaSync.MeetupApp.repository.UserRepository;
 import lombok.AllArgsConstructor;
 import org.springframework.boot.CommandLineRunner;
@@ -15,12 +15,12 @@ public class UserSeeder implements CommandLineRunner {
     @Override
     public void run(String... args) {
         // Populate the database with sample data
-        User user1 = new User("John", "123");
+        UserEntity userEntity1 = new UserEntity("John", "123");
 
-        User user2 = new User("Alice", "123");
+        UserEntity userEntity2 = new UserEntity("Alice", "123");
 
         // Save the users to the database
-        userRepository.save(user1);
-        userRepository.save(user2);
+        userRepository.save(userEntity1);
+        userRepository.save(userEntity2);
     }
 }

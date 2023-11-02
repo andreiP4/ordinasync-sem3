@@ -1,6 +1,6 @@
 package OrdinaSync.MeetupApp.serviceimpl;
 
-import OrdinaSync.MeetupApp.entity.User;
+import OrdinaSync.MeetupApp.entity.UserEntity;
 import OrdinaSync.MeetupApp.repository.UserRepository;
 import OrdinaSync.MeetupApp.request.LoginRequest;
 import OrdinaSync.MeetupApp.response.LoginResponse;
@@ -15,9 +15,9 @@ public class UserService implements IUserService {
     private final UserRepository userRepository;
     @Override
     public LoginResponse login(LoginRequest loginRequest) {
-        User user = userRepository.findByNameAndPassword(loginRequest.getName(), loginRequest.getPassword());
-        if(user != null){
-            return new LoginResponse(user.getName());
+        UserEntity userEntity = userRepository.findByNameAndPassword(loginRequest.getName(), loginRequest.getPassword());
+        if(userEntity != null){
+            return new LoginResponse(userEntity.getName());
         }
         else{
             return null;

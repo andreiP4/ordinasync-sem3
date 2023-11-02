@@ -17,7 +17,7 @@ public class UserService implements IUserService {
     public LoginResponse login(LoginRequest loginRequest) {
         UserEntity userEntity = userRepository.findByNameAndPassword(loginRequest.getName(), loginRequest.getPassword());
         if(userEntity != null){
-            return new LoginResponse(userEntity.getName());
+            return new LoginResponse(userEntity.getUsername());
         }
         else{
             return null;

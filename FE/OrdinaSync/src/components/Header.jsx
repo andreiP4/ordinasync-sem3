@@ -10,11 +10,13 @@ const Header = () => {
       }
 
     return(
-        <header style={headerStyle}>
-            <nav style={navStyle}>
-                <Link to = "/schedule" style={linkStyle}><img src='../assets/Ordina-logo.svg'></img></Link>
-                <Link to = "/events" style={linkStyle}>events</Link>
-                <button onClick={handleLogout} style={logoutButtonStyle}>logout</button>
+        <header>
+            <nav className="navHeader">
+                <div className='header-left'>
+                    <Link to = "/schedule" className='header-link'><img src='../assets/Ordina-logo.svg'></img></Link>
+                    <Link to = "/events" className='header-link'>events</Link>
+                </div>
+                <button onClick={handleLogout} className='header-right'>logout</button>
             </nav>
         </header>
     );

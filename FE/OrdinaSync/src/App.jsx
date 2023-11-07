@@ -8,7 +8,7 @@ function App() {
     <div>
       <BrowserRouter>
         <Routes>
-          <Route path="/" index element={<LoginPage/>}/>
+          <Route path = "/" index element={<LoginPage/>}/>
         </Routes>
       </BrowserRouter>
     </div>

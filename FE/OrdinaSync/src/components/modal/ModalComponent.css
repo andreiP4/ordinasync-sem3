@@ -1,0 +1,14 @@
+.content {
+  top: '50%';
+  left: '50%';
+  right: 'auto';
+  bottom: 'auto';
+  margin-right: '-50%';
+  align-items: center;
+  justify-content: center;
+  transform: 'translate(-50%, -50%)';
+  width: '70%';
+  height: '70%';
+  padding: '20px';
+  z-index: inherit; /* Set a high z-index to make the modal appear on top*/
+}

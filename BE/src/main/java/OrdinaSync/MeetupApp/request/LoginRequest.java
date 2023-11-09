@@ -10,4 +10,9 @@ import lombok.*;
 public class LoginRequest {
     private String name;
     private String password;
+
+    public String getUsername() {
+
+        return null;
+    }
 }

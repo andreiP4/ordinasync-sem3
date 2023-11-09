@@ -44,7 +44,7 @@ class AuthServiceImplTest {
     @BeforeEach
     void setup(){
         autoCloseable = MockitoAnnotations.openMocks(this);
-        authService = new AuthServiceImpl(userRepository,passwordEncoder,accessTokenEncoder,requestAccessToken);
+        authService = new AuthServiceImpl(userRepository,passwordEncoder,accessTokenEncoder);
     }
     @AfterEach
     void tearDown() throws Exception{

@@ -1,6 +1,5 @@
 package OrdinaSync.MeetupApp.serviceimpl;
 
-import OrdinaSync.MeetupApp.config.security.auth.token.AccessToken;
 import OrdinaSync.MeetupApp.config.security.auth.token.impl.AccessTokenEncoderDecoderImpl;
 import OrdinaSync.MeetupApp.config.security.auth.token.impl.AccessTokenImpl;
 import OrdinaSync.MeetupApp.entity.RoleEnum;
@@ -28,11 +27,19 @@ public class AuthServiceImpl implements AuthService {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
     private final AccessTokenEncoderDecoderImpl accessTokenEncoder;
-    private AccessToken requestAccessToken;
 
     @Override
     public LoginResponse login(LoginRequest loginRequest) {
-        return null;
+        UserEntity user = userRepository.findByUsername(loginRequest.getUsername());
+
+        if (user != null && passwordEncoder.matches(loginRequest.getPassword(), user.getPassword())) {
+            // Successful login, generate an access token if needed
+            String accessToken = generateAccessToken(user);
+            return LoginResponse.builder().message("Login successful").accessToken(accessToken).build();
+        } else {
+            // Failed login
+            return LoginResponse.builder().message("Login failed").build();
+        }
     }
 
     @Override
@@ -88,4 +95,13 @@ public class AuthServiceImpl implements AuthService {
                         .userId(userEntity.getId())
                         .build());
     }
+
+    @Override
+    public void handleCallback(String code) {
+        // Handle the authentication callback logic
+        // Verify the received code and fetch user data as needed.
+        // Once the user is authenticated, perform any necessary actions.
+        // This method will be called by the /auth/callback endpoint in AuthController.
+    }
+
 }

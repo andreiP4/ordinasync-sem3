@@ -9,4 +9,6 @@ public interface UserRepository extends JpaRepository<UserEntity, Long> {
     public UserEntity findByNameAndPassword(String name, String password);
 
     public boolean existsByUsername(String name);
+
+    UserEntity findByUsername(String username);
 }

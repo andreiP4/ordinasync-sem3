@@ -12,6 +12,7 @@ import OrdinaSync.MeetupApp.response.LoginResponse;
 import OrdinaSync.MeetupApp.response.RegisterResponse;
 import OrdinaSync.MeetupApp.service.AuthService;
 import OrdinaSync.MeetupApp.serviceimpl.exception.ArgumentLengthException;
+import OrdinaSync.MeetupApp.serviceimpl.exception.InvalidCredentialsException;
 import jakarta.persistence.EntityExistsException;
 import lombok.AllArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -31,15 +32,11 @@ public class AuthServiceImpl implements AuthService {
     @Override
     public LoginResponse login(LoginRequest loginRequest) {
         UserEntity user = userRepository.findByUsername(loginRequest.getUsername());
-
-        if (user != null && passwordEncoder.matches(loginRequest.getPassword(), user.getPassword())) {
-            // Successful login, generate an access token if needed
-            String accessToken = generateAccessToken(user);
-            return LoginResponse.builder().message("Login successful").accessToken(accessToken).build();
-        } else {
-            // Failed login
-            return LoginResponse.builder().message("Login failed").build();
+        if (user == null || !passwordEncoder.matches(loginRequest.getPassword(), user.getPassword())) {
+            throw new InvalidCredentialsException();
         }
+        String accessToken = generateAccessToken(user);
+        return LoginResponse.builder().accessToken(accessToken).build();
     }
 
     @Override
@@ -94,14 +91,6 @@ public class AuthServiceImpl implements AuthService {
                         .roles(roles)
                         .userId(userEntity.getId())
                         .build());
-    }
-
-    @Override
-    public void handleCallback(String code) {
-        // Handle the authentication callback logic
-        // Verify the received code and fetch user data as needed.
-        // Once the user is authenticated, perform any necessary actions.
-        // This method will be called by the /auth/callback endpoint in AuthController.
     }
 
 }

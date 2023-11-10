@@ -19,8 +19,9 @@ public class ScheduleController {
 
     @PostMapping("/create")
     public ResponseEntity createSchedule(@RequestBody CreateCalenderItemRequest request){
+        System.out.println("Create schedule item");
         scheduleService.createScheduleItem(request);
-        return null;
+        return ResponseEntity.ok().build();
 
     }
 }

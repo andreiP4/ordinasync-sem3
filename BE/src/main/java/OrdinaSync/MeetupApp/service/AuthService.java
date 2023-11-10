@@ -19,6 +19,5 @@ public interface AuthService {
     LoginResponse login(LoginRequest loginRequest);
     //Register
     RegisterResponse register(RegisterRequest registerRequest);
-    void handleCallback(String code);
 
 }

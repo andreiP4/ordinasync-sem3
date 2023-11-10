@@ -8,11 +8,6 @@ import lombok.*;
 @Setter
 @Getter
 public class LoginRequest {
-    private String name;
+    private String username;
     private String password;
-
-    public String getUsername() {
-
-        return null;
-    }
 }

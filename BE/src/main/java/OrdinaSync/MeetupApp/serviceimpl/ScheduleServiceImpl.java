@@ -8,6 +8,8 @@ import OrdinaSync.MeetupApp.repository.UserRepository;
 import OrdinaSync.MeetupApp.request.CreateCalenderItemRequest;
 import OrdinaSync.MeetupApp.response.CreateCalenderItemResponse;
 import OrdinaSync.MeetupApp.service.ScheduleService;
+import OrdinaSync.MeetupApp.serviceimpl.exception.ArgumentLengthException;
+import OrdinaSync.MeetupApp.serviceimpl.exception.DateException;
 import OrdinaSync.MeetupApp.serviceimpl.exception.UnauthorizedDataAccessException;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.AllArgsConstructor;
@@ -44,6 +46,7 @@ public class ScheduleServiceImpl implements ScheduleService {
         CalenderItem calenderItem = CalenderItem.builder()
                 .title(request.getTitle())
                 .owner(userEntity.get())
+                .location(request.getLocation())
                 .startTime(request.getStartTime())
                 .endTime(request.getEndTime())
                 .build();
@@ -61,18 +64,18 @@ public class ScheduleServiceImpl implements ScheduleService {
 
         //check if start date is in future
         if (calenderItem.getStartTime().isBefore(java.time.LocalDateTime.now())) {
-            throw new IllegalArgumentException("START_DATE_IN_PAST");
+            throw new DateException("START_DATE_IN_PAST");
         }
         //check if start date/time is not after end date
         if (calenderItem.getEndTime().isBefore(calenderItem.getStartTime())) {
-            throw new IllegalArgumentException("START_DATE_AFTER_END_DATE");
+            throw new DateException("START_DATE_AFTER_END_DATE");
         }
         if (calenderItem.getEndTime().isEqual(calenderItem.getStartTime())) {
-            throw new IllegalArgumentException("START_DATE_EQUALS_END_DATE");
+            throw new DateException("START_DATE_EQUALS_END_DATE");
         }
         //check if title is not empty or null
         if (calenderItem.getTitle() == null || calenderItem.getTitle().isEmpty()) {
-            throw new IllegalArgumentException("TITLE_IS_EMPTY");
+            throw new ArgumentLengthException("TITLE_IS_EMPTY");
         }
 
     }

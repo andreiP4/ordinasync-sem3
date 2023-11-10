@@ -12,15 +12,4 @@ import org.springframework.stereotype.Service;
 @Service
 public class UserService implements IUserService {
 
-    private final UserRepository userRepository;
-    @Override
-    public LoginResponse login(LoginRequest loginRequest) {
-        UserEntity userEntity = userRepository.findByNameAndPassword(loginRequest.getName(), loginRequest.getPassword());
-        if(userEntity != null){
-            return new LoginResponse(userEntity.getUsername());
-        }
-        else{
-            return null;
-        }
-    }
 }

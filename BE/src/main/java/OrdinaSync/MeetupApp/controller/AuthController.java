@@ -31,5 +31,6 @@ public class AuthController {
     @PostMapping("/login")
     public ResponseEntity<LoginResponse> login(@RequestBody LoginRequest request){
         //TODO: implement
+        return null;
     }
 }

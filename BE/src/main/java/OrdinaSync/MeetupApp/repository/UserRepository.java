@@ -6,7 +6,7 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface UserRepository extends JpaRepository<UserEntity, Long> {
-    public UserEntity findByNameAndPassword(String name, String password);
+    boolean existsByUsername (String username);
 
-    public boolean existsByUsername(String name);
+    UserEntity findByUsername(String username);
 }

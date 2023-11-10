@@ -24,16 +24,6 @@ import java.util.List;
 public class UserController{
     private final IUserService userService;
 
-    @PostMapping("/login")
-    public ResponseEntity<LoginResponse> login(@RequestBody LoginRequest request){
-        LoginResponse response = userService.login(request);
-        if(response != null){
-            return ResponseEntity.ok(response);
-        }
-        else {
-            return ResponseEntity.badRequest().build();
-        }
-    }
 
     @GetMapping()
     public ResponseEntity<List<UserResponse>> getAll() {

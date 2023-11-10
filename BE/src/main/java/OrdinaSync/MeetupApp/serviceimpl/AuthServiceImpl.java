@@ -1,6 +1,5 @@
 package OrdinaSync.MeetupApp.serviceimpl;
 
-import OrdinaSync.MeetupApp.config.security.auth.token.AccessToken;
 import OrdinaSync.MeetupApp.config.security.auth.token.impl.AccessTokenEncoderDecoderImpl;
 import OrdinaSync.MeetupApp.config.security.auth.token.impl.AccessTokenImpl;
 import OrdinaSync.MeetupApp.entity.RoleEnum;
@@ -13,6 +12,7 @@ import OrdinaSync.MeetupApp.response.LoginResponse;
 import OrdinaSync.MeetupApp.response.RegisterResponse;
 import OrdinaSync.MeetupApp.service.AuthService;
 import OrdinaSync.MeetupApp.serviceimpl.exception.ArgumentLengthException;
+import OrdinaSync.MeetupApp.serviceimpl.exception.InvalidCredentialsException;
 import jakarta.persistence.EntityExistsException;
 import lombok.AllArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -28,11 +28,15 @@ public class AuthServiceImpl implements AuthService {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
     private final AccessTokenEncoderDecoderImpl accessTokenEncoder;
-    private AccessToken requestAccessToken;
 
     @Override
     public LoginResponse login(LoginRequest loginRequest) {
-        return null;
+        UserEntity user = userRepository.findByUsername(loginRequest.getUsername());
+        if (user == null || !passwordEncoder.matches(loginRequest.getPassword(), user.getPassword())) {
+            throw new InvalidCredentialsException();
+        }
+        String accessToken = generateAccessToken(user);
+        return LoginResponse.builder().accessToken(accessToken).build();
     }
 
     @Override
@@ -88,4 +92,5 @@ public class AuthServiceImpl implements AuthService {
                         .userId(userEntity.getId())
                         .build());
     }
+
 }

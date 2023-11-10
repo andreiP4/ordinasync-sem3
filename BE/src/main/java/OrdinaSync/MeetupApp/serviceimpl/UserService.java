@@ -17,16 +17,6 @@ import java.util.List;
 public class UserService implements IUserService {
 
     private final UserRepository userRepository;
-    @Override
-    public LoginResponse login(LoginRequest loginRequest) {
-        UserEntity userEntity = userRepository.findByNameAndPassword(loginRequest.getName(), loginRequest.getPassword());
-        if(userEntity != null){
-            return new LoginResponse(userEntity.getUsername());
-        }
-        else{
-            return null;
-        }
-    }
 
     @Override
     public List<UserResponse> getAll() {

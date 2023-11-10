@@ -40,8 +40,6 @@ public class ScheduleServiceImpl implements ScheduleService {
         if (requestAccessToken.getUserId() != userEntity.get().getId()) {
             throw new UnauthorizedDataAccessException("NOT_OWN_CALENDAR");
         }
-
-
         //validate the calenderItem
         CalenderItem calenderItem = CalenderItem.builder()
                 .title(request.getTitle())
@@ -77,6 +75,14 @@ public class ScheduleServiceImpl implements ScheduleService {
         if (calenderItem.getTitle() == null || calenderItem.getTitle().isEmpty()) {
             throw new ArgumentLengthException("TITLE_IS_EMPTY");
         }
-
+        if (calenderItem.getTitle().length() > 100) {
+            throw new ArgumentLengthException("TITLE_IS_TOO_LONG");
+        }
+        if (calenderItem.getLocation() == null || calenderItem.getLocation().isEmpty()) {
+            throw new ArgumentLengthException("LOCATION_IS_EMPTY");
+        }
+        if (calenderItem.getLocation().length() > 200) {
+            throw new ArgumentLengthException("LOCATION_IS_TOO_LONG");
+        }
     }
 }

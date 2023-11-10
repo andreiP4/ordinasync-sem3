@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import '../services/LoginService'
 import { useNavigate } from 'react-router-dom';
+import Header from '../components/Header';
 import LoginService from '../services/LoginService';
 
 const LoginPage = () => {
@@ -25,7 +26,11 @@ const LoginPage = () => {
   };
 
   return (
+    
     <div>
+      <div>
+        <Header></Header>
+      </div>
       <h2>Login</h2>
       <form onSubmit={handleSubmit}>
         <div>

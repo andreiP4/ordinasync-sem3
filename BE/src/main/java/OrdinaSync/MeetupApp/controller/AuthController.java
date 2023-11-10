@@ -30,7 +30,6 @@ public class AuthController {
 
     @PostMapping("/login")
     public ResponseEntity<LoginResponse> login(@RequestBody LoginRequest request){
-        throw new UnsupportedOperationException();
         //TODO: implement
     }
 }

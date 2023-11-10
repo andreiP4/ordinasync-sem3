@@ -1,0 +1,199 @@
+package OrdinaSync.MeetupApp.serviceimpl;
+
+import OrdinaSync.MeetupApp.config.security.auth.token.AccessToken;
+import OrdinaSync.MeetupApp.entity.CalenderItem;
+import OrdinaSync.MeetupApp.entity.UserEntity;
+import OrdinaSync.MeetupApp.repository.CalenderItemRepository;
+import OrdinaSync.MeetupApp.repository.UserRepository;
+import OrdinaSync.MeetupApp.request.CreateCalenderItemRequest;
+import OrdinaSync.MeetupApp.serviceimpl.exception.ArgumentLengthException;
+import OrdinaSync.MeetupApp.serviceimpl.exception.DateException;
+import jakarta.persistence.*;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
+import org.mockito.Mock;
+import org.mockito.MockitoAnnotations;
+
+import java.time.LocalDateTime;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.*;
+
+class ScheduleServiceImplTest {
+
+
+    @Mock
+    private UserRepository userRepository;
+
+    @Mock
+    private CalenderItemRepository calenderItemRepository;
+
+    private AutoCloseable autoCloseable;
+    private ScheduleServiceImpl scheduleService;
+
+    @Mock
+    private AccessToken requestAccessToken;
+    @BeforeEach
+    void setup(){
+        autoCloseable = MockitoAnnotations.openMocks(this);
+        scheduleService = new ScheduleServiceImpl(requestAccessToken,calenderItemRepository,userRepository);
+    }
+    @AfterEach
+    void tearDown() throws Exception{
+        autoCloseable.close();
+    }
+
+    @Test
+    void createScheduleItemHappy() {
+        CreateCalenderItemRequest request = new CreateCalenderItemRequest();
+        request.setTitle("title");
+        request.setLocation("location");
+        request.setStartTime(LocalDateTime.now().plusMinutes(10));
+        request.setEndTime(LocalDateTime.now().plusHours(1));
+        UserEntity userEntity = new UserEntity();
+        userEntity.setId(1L);
+        userEntity.setUsername("username");
+        userEntity.setPassword("password");
+        userEntity.setUserRoles(null);
+        when(userRepository.findById(any())).thenReturn(java.util.Optional.of(userEntity));
+        when(requestAccessToken.getUserId()).thenReturn(1L);
+        scheduleService.createScheduleItem(request);
+
+        verify(calenderItemRepository).save(any()); //verify that the calenderItemRepository.save() method is called
+
+
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", ""})
+    void createScheduleItemTitleTooLongOrEmpty(String passedInValue) {
+
+        CreateCalenderItemRequest request = new CreateCalenderItemRequest();
+        request.setTitle(passedInValue);
+        request.setLocation("location");
+        request.setStartTime(LocalDateTime.now().plusMinutes(10));
+        request.setEndTime(LocalDateTime.now().plusHours(1));
+        UserEntity userEntity = new UserEntity();
+        userEntity.setId(1L);
+        userEntity.setUsername("username");
+        userEntity.setPassword("password");
+        userEntity.setUserRoles(null);
+        when(userRepository.findById(any())).thenReturn(java.util.Optional.of(userEntity));
+        when(requestAccessToken.getUserId()).thenReturn(1L);
+
+        ArgumentLengthException exception = assertThrows(ArgumentLengthException.class, () -> {
+            scheduleService.createScheduleItem(request);
+        });
+        //assert
+        verify(calenderItemRepository, never()).save(any(CalenderItem.class));
+        if (passedInValue.length() > 100) {
+            assertEquals("TITLE_IS_TOO_LONG", exception.getReason());
+        } else {
+            assertEquals("TITLE_IS_EMPTY", exception.getReason());
+        }
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", ""})
+    void createScheduleItemLocationTooLongOrEmpty(String passedInValue) {
+
+        CreateCalenderItemRequest request = new CreateCalenderItemRequest();
+        request.setTitle("title");
+        request.setLocation(passedInValue);
+        request.setStartTime(LocalDateTime.now().plusMinutes(10));
+        request.setEndTime(LocalDateTime.now().plusHours(1));
+        UserEntity userEntity = new UserEntity();
+        userEntity.setId(1L);
+        userEntity.setUsername("username");
+        userEntity.setPassword("password");
+        userEntity.setUserRoles(null);
+        when(userRepository.findById(any())).thenReturn(java.util.Optional.of(userEntity));
+        when(requestAccessToken.getUserId()).thenReturn(1L);
+
+        ArgumentLengthException exception = assertThrows(ArgumentLengthException.class, () -> {
+            scheduleService.createScheduleItem(request);
+        });
+        //assert
+        verify(calenderItemRepository, never()).save(any(CalenderItem.class));
+        if (passedInValue.length() > 200) {
+            assertEquals("LOCATION_IS_TOO_LONG", exception.getReason());
+        } else {
+            assertEquals("LOCATION_IS_EMPTY", exception.getReason());
+        }
+    }
+
+    @Test
+    void createScheduleItemStartDateInPast() {
+        CreateCalenderItemRequest request = new CreateCalenderItemRequest();
+        request.setTitle("title");
+        request.setLocation("location");
+        request.setStartTime(LocalDateTime.now().minusDays(10));
+        request.setEndTime(LocalDateTime.now().plusHours(1).minusDays(10));
+        UserEntity userEntity = new UserEntity();
+        userEntity.setId(1L);
+        userEntity.setUsername("username");
+        userEntity.setPassword("password");
+        userEntity.setUserRoles(null);
+        when(userRepository.findById(any())).thenReturn(java.util.Optional.of(userEntity));
+        when(requestAccessToken.getUserId()).thenReturn(1L);
+
+        DateException exception = assertThrows(DateException.class, () -> {
+            scheduleService.createScheduleItem(request);
+        });
+
+        verify(calenderItemRepository, never()).save(any(CalenderItem.class));
+        assertEquals("START_DATE_IN_PAST", exception.getReason());
+
+    }
+
+    @Test
+    void createScheduleItemStartDateAfterEndDate() {
+        CreateCalenderItemRequest request = new CreateCalenderItemRequest();
+        request.setTitle("title");
+        request.setLocation("location");
+        request.setStartTime(LocalDateTime.now().plusHours(2));
+        request.setEndTime(LocalDateTime.now().plusHours(1));
+        UserEntity userEntity = new UserEntity();
+        userEntity.setId(1L);
+        userEntity.setUsername("username");
+        userEntity.setPassword("password");
+        userEntity.setUserRoles(null);
+        when(userRepository.findById(any())).thenReturn(java.util.Optional.of(userEntity));
+        when(requestAccessToken.getUserId()).thenReturn(1L);
+
+        DateException exception = assertThrows(DateException.class, () -> {
+            scheduleService.createScheduleItem(request);
+        });
+
+        verify(calenderItemRepository, never()).save(any(CalenderItem.class));
+        assertEquals("START_DATE_AFTER_END_DATE", exception.getReason());
+    }
+
+    @Test
+    void createScheduleItemStartDateEqualsEndDate() {
+
+        CreateCalenderItemRequest request = new CreateCalenderItemRequest();
+        request.setTitle("title");
+        request.setLocation("location");
+        request.setStartTime(LocalDateTime.now().plusHours(2));
+        request.setEndTime(LocalDateTime.now().plusHours(2));
+        UserEntity userEntity = new UserEntity();
+        userEntity.setId(1L);
+        userEntity.setUsername("username");
+        userEntity.setPassword("password");
+        userEntity.setUserRoles(null);
+        when(userRepository.findById(any())).thenReturn(java.util.Optional.of(userEntity));
+        when(requestAccessToken.getUserId()).thenReturn(1L);
+
+        DateException exception = assertThrows(DateException.class, () -> {
+            scheduleService.createScheduleItem(request);
+        });
+
+        verify(calenderItemRepository, never()).save(any(CalenderItem.class));
+        assertEquals("START_DATE_EQUALS_END_DATE", exception.getReason());
+    }
+}

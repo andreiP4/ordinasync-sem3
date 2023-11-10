@@ -3,6 +3,7 @@ import '../services/LoginService'
 import { useNavigate } from 'react-router-dom';
 import Header from '../components/Header';
 import LoginService from '../services/LoginService';
+import {Link} from 'react-router-dom';
 
 const LoginPage = () => {
   const [formData, setFormData] = useState({ name: '', password: '' });
@@ -54,6 +55,9 @@ const LoginPage = () => {
           />
         </div>
         <button type="submit">Login</button>
+          <Link to="/RegisterPage">
+              <button>Register</button>
+          </Link>
       </form>
     </div>
   );

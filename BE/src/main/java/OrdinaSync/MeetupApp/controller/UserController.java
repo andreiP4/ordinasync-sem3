@@ -16,18 +16,5 @@ import org.springframework.web.bind.annotation.RequestMapping;
 @Controller
 @RequestMapping("/users")
 public class UserController{
-    private final IUserService userService;
-
-    @PostMapping("/login")
-    public ResponseEntity<LoginResponse> login(@RequestBody LoginRequest request){
-        LoginResponse response = userService.login(request);
-        if(response != null){
-            return ResponseEntity.ok(response);
-        }
-        else {
-            return ResponseEntity.badRequest().build();
-        }
-    }
-
 
 }

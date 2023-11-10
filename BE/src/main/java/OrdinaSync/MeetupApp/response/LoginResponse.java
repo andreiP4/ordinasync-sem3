@@ -1,14 +1,11 @@
 package OrdinaSync.MeetupApp.response;
 
-import lombok.Getter;
-import lombok.Setter;
+import lombok.*;
+import org.aspectj.internal.lang.annotation.ajcDeclareEoW;
 
-@Setter
-@Getter
+@Data
+@Builder
+@AllArgsConstructor
 public class LoginResponse {
-    private String name;
-
-    public LoginResponse(String name) {
-        this.name = name;
-    }
+    private String accessToken;
 }

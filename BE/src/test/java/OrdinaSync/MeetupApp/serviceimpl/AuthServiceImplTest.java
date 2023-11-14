@@ -13,6 +13,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 
+
 import org.junit.jupiter.params.provider.ValueSource;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
@@ -44,7 +45,7 @@ class AuthServiceImplTest {
     @BeforeEach
     void setup(){
         autoCloseable = MockitoAnnotations.openMocks(this);
-        authService = new AuthServiceImpl(userRepository,passwordEncoder,accessTokenEncoder,requestAccessToken);
+        authService = new AuthServiceImpl(userRepository,passwordEncoder,accessTokenEncoder);
     }
     @AfterEach
     void tearDown() throws Exception{

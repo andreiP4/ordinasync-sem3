@@ -40,3 +40,36 @@
 .read-the-docs {
   color: #888;
 }
+
+
+
+.header {
+  background-color: #333;
+  color: #fff;
+  padding: 10px 0;
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+}
+
+.header-left{
+  display: flex;
+  justify-content: space-between;
+  flex-direction: row;
+}
+
+.header-link{
+  text-decoration: none;
+  color: #fff;
+  margin: 0 10px;
+}
+
+.header-right {
+  background-color: red;
+  color: #fff;
+  border: none;
+  padding: 5px 10px;
+  cursor: pointer;
+}

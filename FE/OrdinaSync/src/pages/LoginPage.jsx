@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
 import '../services/LoginService'
 import { useNavigate } from 'react-router-dom';
+import Header from '../components/Header';
 import LoginService from '../services/LoginService';
 
 const LoginPage = () => {
-  const [formData, setFormData] = useState({ name: '', password: '' });
+  const [formData, setFormData] = useState({ username: '', password: '' });
   const navigate = useNavigate();
 
   const handleChange = (e) => {
@@ -17,7 +18,8 @@ const LoginPage = () => {
     LoginService.postLogin(formData)
       .then((response) => {
         if(response.status == 200){
-            navigate("/MainPage")
+          //TODO put the name of oyur page below instead of "/". to set up name for your page see App.jsx
+            navigate("/")
         }
       })
       .catch((error) => {
@@ -25,16 +27,17 @@ const LoginPage = () => {
   };
 
   return (
+    
     <div>
       <h2>Login</h2>
       <form onSubmit={handleSubmit}>
         <div>
-          <label htmlFor="name">Username:</label>
+          <label htmlFor="username">Username:</label>
           <input
             type="text"
-            id="name"
-            name="name"
-            value={formData.name}
+            id="username"
+            name="username"
+            value={formData.username}
             onChange={handleChange}
           />
         </div>

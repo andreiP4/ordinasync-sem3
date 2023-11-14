@@ -18,8 +18,8 @@ public class CalenderItem {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne
-    private UserEntity owner;
+    @Column
+    private Long ownerId;
 
     @Column(length = 100)
     private String title;

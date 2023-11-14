@@ -75,7 +75,7 @@ public class ScheduleServiceImpl implements ScheduleService {
         }
 
         //get the calenderItems
-        List<CalenderItem> calenderItems = calenderItemRepository.getAllByStartTimeAfterAndStartTimeBeforeAAndId(request.getStartTime(), request.getEndTime(), request.getUserIdToGetScheduleFrom());
+        List<CalenderItem> calenderItems = calenderItemRepository.getAllByStartTimeAfterAndStartTimeBeforeAndOwnerId(request.getStartTime(), request.getEndTime(), request.getUserIdToGetScheduleFrom());
 
         //build the response
         return GetCalenderItemsResponse.builder()

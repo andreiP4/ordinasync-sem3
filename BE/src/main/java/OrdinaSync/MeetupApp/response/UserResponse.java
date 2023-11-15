@@ -1,12 +1,10 @@
 package OrdinaSync.MeetupApp.response;
 
-import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 
-@Data
 @Builder
-@AllArgsConstructor
+@Data
 public class UserResponse {
     private long id;
     private String username;

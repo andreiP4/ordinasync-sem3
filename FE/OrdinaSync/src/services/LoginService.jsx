@@ -3,13 +3,20 @@ import axios from 'axios';
 const BASE_URL = 'http://localhost:8080';
 
 const LoginService = {
-  postLogin: (data) => {
-    response = axios.post(`${BASE_URL}/auth/login`, data);
-    if(response.data.status === 200){
-      localStorage.setItem("accessToken", response.data.token);
-    }
+  postLogin: async (data) => {
+    try {
+      const response = await axios.post(`${BASE_URL}/auth/login`, data);
+      
+      if (response.status === 200) {
+        localStorage.setItem("accessToken", response.data.accessToken);
+      }
 
-    return response;
+      return response;
+    } catch (error) {
+      // Handle error if needed
+      console.error("An error occurred during login:", error);
+      throw error;
+    }
   },
 };
 

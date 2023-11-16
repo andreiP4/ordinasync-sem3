@@ -3,6 +3,8 @@ import './pages/LoginPage';
 import './App.css'
 import LoginPage from './pages/LoginPage';
 import RegisterPage from "./pages/RegisterPage.jsx";
+import Header from "./components/Header.jsx";
+import 'bootstrap/dist/css/bootstrap.min.css';
 
 function App() {
   return(

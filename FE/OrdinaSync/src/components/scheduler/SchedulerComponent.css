@@ -5,9 +5,7 @@
 
 }
 
-.calender button{
-  z-index: 1;
-}
+
 
 .event {
   background-color: #007bff;
@@ -28,6 +26,3 @@
   font-size: 14px;
 }
 
-.appointmentform form{
-  z-index: 99999999999999;
-}

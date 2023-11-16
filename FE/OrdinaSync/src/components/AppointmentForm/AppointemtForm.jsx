@@ -1,24 +1,22 @@
 import React, { useState } from 'react';
 import './AppointmentForm.css';
+import SchdeulerService from '../../services/SchedulerService';
 
 class AppointmentForm extends React.Component {
   constructor(props) {
     super(props);
     this.state = {
       title: '',
-      owner: '',
       location: '',
       startTime: '',
       endTime: '',
     };
   }
 
+  token = localStorage.getItem("accessToken");
+
   handleTitleChange = (e) => {
     this.setState({ title: e.target.value });
-  };
-
-  handleOwnerChange = (e) => {
-    this.setState({ owner: e.target.value });
   };
 
   handleLocationChange = (e) => {
@@ -34,15 +32,22 @@ class AppointmentForm extends React.Component {
   };
 
   handleCreate = () => {
-    const { title, owner, location, startTime, endTime } = this.state;
-    if (title && owner && location && startTime && endTime) {
+    const { title, location, startTime, endTime } = this.state;
+    if (title && location && startTime && endTime) {
+
+      SchdeulerService.postSchedule(this.state, this.token)
+      .then((response) => {
+        if(response.status == 200){
+          //navigate("/scheduler")
+        }
+      })
       // Send a POST request to your backend API to create the appointment
       // Implement the API call here
 
       // Once the appointment is successfully created, handle it in the SchedulerComponent
 
-      this.props.onCreate({ title, owner, location, startTime, endTime });
-      this.setState({ title: '', owner: '', location: '', startTime: '', endTime: '' });
+      this.props.onCreate({ title, location, startTime, endTime });
+      this.setState({ title: '', location: '', startTime: '', endTime: '' });
     }
   }
 
@@ -57,14 +62,6 @@ class AppointmentForm extends React.Component {
               type="text"
               value={this.state.title}
               onChange={this.handleTitleChange}
-            />
-          </div>
-          <div>
-            <label>Owner:</label>
-            <input
-              type="text"
-              value={this.state.owner}
-              onChange={this.handleOwnerChange}
             />
           </div>
           <div>

@@ -15,6 +15,21 @@ const SchedulerService = {
             console.error("An error occurred:", error);
             throw error;
         }      
+    },
+
+    postSchedule: async (data, token) =>{
+        try{
+          const response = await axios.post(`${BASE_URL}/schedule/create`, data, {
+            headers : {
+              'Authorization': `Bearer ${token}`
+            }
+          });
+          return response;
+        } catch (error){
+          console.error("An error occurred:", error);
+          throw error;
+        }
     }
 }
 
+export default SchedulerService

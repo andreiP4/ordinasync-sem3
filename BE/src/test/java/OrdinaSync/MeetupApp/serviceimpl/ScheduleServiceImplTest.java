@@ -6,9 +6,11 @@ import OrdinaSync.MeetupApp.entity.UserEntity;
 import OrdinaSync.MeetupApp.repository.CalenderItemRepository;
 import OrdinaSync.MeetupApp.repository.UserRepository;
 import OrdinaSync.MeetupApp.request.CreateCalenderItemRequest;
+import OrdinaSync.MeetupApp.request.GetCalenderItemsRequest;
+import OrdinaSync.MeetupApp.response.GetCalenderItemsResponse;
 import OrdinaSync.MeetupApp.serviceimpl.exception.ArgumentLengthException;
 import OrdinaSync.MeetupApp.serviceimpl.exception.DateException;
-import jakarta.persistence.*;
+import jakarta.persistence.EntityNotFoundException;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -195,5 +197,173 @@ class ScheduleServiceImplTest {
 
         verify(calenderItemRepository, never()).save(any(CalenderItem.class));
         assertEquals("START_DATE_EQUALS_END_DATE", exception.getReason());
+    }
+
+
+    @Test
+    void getScheduleItemsHappy() {
+
+        CalenderItem calenderItem = new CalenderItem();
+        calenderItem.setId(1L);
+        calenderItem.setTitle("title");
+        calenderItem.setLocation("location");
+        calenderItem.setStartTime(LocalDateTime.now().plusMinutes(10));
+        calenderItem.setEndTime(LocalDateTime.now().plusHours(1));
+        calenderItem.setOwnerId(1L);
+
+
+        CalenderItem calenderItem2 = new CalenderItem();
+        calenderItem2.setId(2L);
+        calenderItem2.setTitle("title 2");
+        calenderItem2.setLocation("location 2");
+        calenderItem2.setStartTime(LocalDateTime.now().plusMinutes(100));
+        calenderItem2.setEndTime(LocalDateTime.now().plusHours(3));
+        calenderItem2.setOwnerId(1L);
+
+        UserEntity userEntity = new UserEntity();
+        userEntity.setId(1L);
+        userEntity.setUsername("username");
+        userEntity.setPassword("password");
+        userEntity.setUserRoles(null);
+        when(userRepository.findById(any())).thenReturn(java.util.Optional.of(userEntity));
+
+        when(calenderItemRepository.getAllByStartTimeAfterAndStartTimeBeforeAndOwnerId(any(), any(), any())).thenReturn(java.util.List.of(calenderItem, calenderItem2));
+
+        GetCalenderItemsRequest request = new GetCalenderItemsRequest();
+        request.setUserIdToGetScheduleFrom(1L);
+        request.setStartTime(LocalDateTime.now().minusDays(1));
+        request.setEndTime(LocalDateTime.now().plusDays(1));
+        GetCalenderItemsResponse response = scheduleService.getScheduleItems(request);
+
+        verify(calenderItemRepository, atMostOnce()).getAllByStartTimeAfterAndStartTimeBeforeAndOwnerId(any(), any(), any());
+
+        //check if there are 2 items in the response list
+        assertEquals(2, response.getCalenderItems().size());
+    }
+
+    @Test
+    void getScheduleItemsNonExistentUser() {
+
+        CalenderItem calenderItem = new CalenderItem();
+        calenderItem.setId(1L);
+        calenderItem.setTitle("title");
+        calenderItem.setLocation("location");
+        calenderItem.setStartTime(LocalDateTime.now().plusMinutes(10));
+        calenderItem.setEndTime(LocalDateTime.now().plusHours(1));
+        calenderItem.setOwnerId(1L);
+
+
+        CalenderItem calenderItem2 = new CalenderItem();
+        calenderItem2.setId(2L);
+        calenderItem2.setTitle("title 2");
+        calenderItem2.setLocation("location 2");
+        calenderItem2.setStartTime(LocalDateTime.now().plusMinutes(100));
+        calenderItem2.setEndTime(LocalDateTime.now().plusHours(3));
+        calenderItem2.setOwnerId(1L);
+
+        when(userRepository.findById(any())).thenReturn(java.util.Optional.empty());
+
+        GetCalenderItemsRequest request = new GetCalenderItemsRequest();
+        request.setUserIdToGetScheduleFrom(1L);
+        request.setStartTime(LocalDateTime.now().minusDays(1));
+        request.setEndTime(LocalDateTime.now().plusDays(1));
+
+
+
+        EntityNotFoundException exception = assertThrows(EntityNotFoundException.class, () -> {
+            scheduleService.getScheduleItems(request);
+        });
+
+        verify(calenderItemRepository, never()).getAllByStartTimeAfterAndStartTimeBeforeAndOwnerId(any(), any(), any());
+        assertEquals("USER_NOT_FOUND", exception.getMessage());
+    }
+
+
+
+    @Test
+    void getScheduleItemsEndDateBeforeStartDate() {
+
+
+        CalenderItem calenderItem = new CalenderItem();
+        calenderItem.setId(1L);
+        calenderItem.setTitle("title");
+        calenderItem.setLocation("location");
+        calenderItem.setStartTime(LocalDateTime.now().plusMinutes(10));
+        calenderItem.setEndTime(LocalDateTime.now().plusHours(1));
+        calenderItem.setOwnerId(1L);
+
+
+        CalenderItem calenderItem2 = new CalenderItem();
+        calenderItem2.setId(2L);
+        calenderItem2.setTitle("title 2");
+        calenderItem2.setLocation("location 2");
+        calenderItem2.setStartTime(LocalDateTime.now().plusMinutes(100));
+        calenderItem2.setEndTime(LocalDateTime.now().plusHours(3));
+        calenderItem2.setOwnerId(1L);
+
+        UserEntity userEntity = new UserEntity();
+        userEntity.setId(1L);
+        userEntity.setUsername("username");
+        userEntity.setPassword("password");
+        userEntity.setUserRoles(null);
+        when(userRepository.findById(any())).thenReturn(java.util.Optional.of(userEntity));
+
+
+
+        GetCalenderItemsRequest request = new GetCalenderItemsRequest();
+        request.setUserIdToGetScheduleFrom(1L);
+        request.setStartTime(LocalDateTime.now().minusDays(1));
+        request.setEndTime(LocalDateTime.now().minusDays(2));
+
+        DateException exception = assertThrows(DateException.class, () -> {
+            scheduleService.getScheduleItems(request);
+        });
+
+        verify(calenderItemRepository, never()).getAllByStartTimeAfterAndStartTimeBeforeAndOwnerId(any(), any(), any());
+        assertEquals("START_DATE_AFTER_END_DATE", exception.getReason());
+    }
+
+
+    @Test
+    void getScheduleItemsEndDateEqualToStartDate() {
+
+
+        CalenderItem calenderItem = new CalenderItem();
+        calenderItem.setId(1L);
+        calenderItem.setTitle("title");
+        calenderItem.setLocation("location");
+        calenderItem.setStartTime(LocalDateTime.now().plusMinutes(10));
+        calenderItem.setEndTime(LocalDateTime.now().plusHours(1));
+        calenderItem.setOwnerId(1L);
+
+
+        CalenderItem calenderItem2 = new CalenderItem();
+        calenderItem2.setId(2L);
+        calenderItem2.setTitle("title 2");
+        calenderItem2.setLocation("location 2");
+        calenderItem2.setStartTime(LocalDateTime.now().plusMinutes(100));
+        calenderItem2.setEndTime(LocalDateTime.now().plusHours(3));
+        calenderItem2.setOwnerId(1L);
+
+        UserEntity userEntity = new UserEntity();
+        userEntity.setId(1L);
+        userEntity.setUsername("username");
+        userEntity.setPassword("password");
+        userEntity.setUserRoles(null);
+        when(userRepository.findById(any())).thenReturn(java.util.Optional.of(userEntity));
+
+
+
+        GetCalenderItemsRequest request = new GetCalenderItemsRequest();
+        request.setUserIdToGetScheduleFrom(1L);
+        request.setStartTime(LocalDateTime.now().minusDays(1));
+        request.setEndTime(LocalDateTime.now().minusDays(1));
+
+        DateException exception = assertThrows(DateException.class, () -> {
+            scheduleService.getScheduleItems(request);
+        });
+
+        verify(calenderItemRepository, never()).getAllByStartTimeAfterAndStartTimeBeforeAndOwnerId(any(), any(), any());
+        assertEquals("START_DATE_EQUAL_TO_END_DATE", exception.getReason());
     }
 }

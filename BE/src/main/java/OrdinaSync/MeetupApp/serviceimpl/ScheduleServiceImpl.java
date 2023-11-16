@@ -6,16 +6,18 @@ import OrdinaSync.MeetupApp.entity.UserEntity;
 import OrdinaSync.MeetupApp.repository.CalenderItemRepository;
 import OrdinaSync.MeetupApp.repository.UserRepository;
 import OrdinaSync.MeetupApp.request.CreateCalenderItemRequest;
+import OrdinaSync.MeetupApp.request.GetCalenderItemsRequest;
 import OrdinaSync.MeetupApp.response.CreateCalenderItemResponse;
+import OrdinaSync.MeetupApp.response.GetCalenderItemsResponse;
 import OrdinaSync.MeetupApp.service.ScheduleService;
 import OrdinaSync.MeetupApp.serviceimpl.exception.ArgumentLengthException;
 import OrdinaSync.MeetupApp.serviceimpl.exception.DateException;
 import OrdinaSync.MeetupApp.serviceimpl.exception.UnauthorizedDataAccessException;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.AllArgsConstructor;
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -43,7 +45,7 @@ public class ScheduleServiceImpl implements ScheduleService {
         //validate the calenderItem
         CalenderItem calenderItem = CalenderItem.builder()
                 .title(request.getTitle())
-                .owner(userEntity.get())
+                .ownerId(requestAccessToken.getUserId())
                 .location(request.getLocation())
                 .startTime(request.getStartTime())
                 .endTime(request.getEndTime())
@@ -56,6 +58,30 @@ public class ScheduleServiceImpl implements ScheduleService {
         return null;
     }
 
+    @Override
+    public GetCalenderItemsResponse getScheduleItems(GetCalenderItemsRequest request) {
+        //get the user
+        Optional<UserEntity> userEntity = userRepository.findById(request.getUserIdToGetScheduleFrom());
+        if (userEntity.isEmpty()) {
+            throw new EntityNotFoundException("USER_NOT_FOUND");
+        }
+
+        //make sure startdate isnt before enddate
+        if (request.getStartTime().isAfter(request.getEndTime())) {
+            throw new DateException("START_DATE_AFTER_END_DATE");
+        }
+        if (request.getStartTime().isEqual(request.getEndTime())) {
+            throw new DateException("START_DATE_EQUAL_TO_END_DATE");
+        }
+
+        //get the calenderItems
+        List<CalenderItem> calenderItems = calenderItemRepository.getAllByStartTimeAfterAndStartTimeBeforeAndOwnerId(request.getStartTime(), request.getEndTime(), request.getUserIdToGetScheduleFrom());
+
+        //build the response
+        return GetCalenderItemsResponse.builder()
+                .calenderItems(calenderItems)
+                .build();
+    }
 
 
     private void calenderItemValidator(CalenderItem calenderItem) {

@@ -1,5 +1,6 @@
 package OrdinaSync.MeetupApp.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -20,6 +21,7 @@ public class UserEntity {
     @Column
     private String username;
     @Column
+    @JsonIgnore
     private String password;
 
     @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER)

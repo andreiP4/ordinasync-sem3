@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Calendar, momentLocalizer } from 'react-big-calendar';
 import moment from 'moment';
 import 'react-big-calendar/lib/css/react-big-calendar.css';
@@ -6,55 +6,52 @@ import ModalComponent from '../modal/ModalComponent';
 import AppointmentForm from '../AppointmentForm/AppointemtForm';
 import './SchedulerComponent.css'
 
-const localizer = momentLocalizer(moment);
-
 const SchedulerComponent = () => {
-  const [events, setEvents] = useState([]);
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [scheduleData, setScheduleData] = useState([]);
+  const [token, setToken] = useState(''); // You need to set the token appropriately
 
-  const [selectedSlot, setSelectedSlot] = useState(null);
+  useEffect(() => {
+    // Load schedule data when the component mounts
+    loadSchedule();
+  }, []);
 
-  const handleSelectSlot = (slotInfo) => {
-    // Store the selected slot information
-    setSelectedSlot(slotInfo);
-
-    // Open the modal when a slot is clicked
-    setIsModalOpen(true);
+  const loadSchedule = async () => {
+    try {
+      const response = await SchedulerService.getSchedule(token);
+      setScheduleData(response.data); // Assuming the schedule data is in the response data
+    } catch (error) {
+      console.error("An error occurred while loading the schedule:", error);
+    }
   };
 
-  const handleAppointmentCreate = (appointment) => {
-    // Add the appointment to the events array or save it to the data source
-    setEvents([...events, appointment]);
-
-    // Close the modal
-    setIsModalOpen(false);
+  const handleAppointmentCreate = async (newAppointment) => {
+    // Handle the creation of the new appointment
+    // You may need to implement a separate service method for creating appointments
+    try {
+      // Example: await SchedulerService.createAppointment(token, newAppointment);
+      console.log('Appointment created:', newAppointment);
+      // Refresh the schedule after creating the appointment
+      loadSchedule();
+    } catch (error) {
+      console.error("An error occurred while creating the appointment:", error);
+    }
   };
 
-  const handleCloseModal = () => {
-    // Close the modal without creating an appointment
-    setIsModalOpen(false);
+  const handleAppointmentCancel = () => {
+    // Handle the cancellation of creating a new appointment
+    // You may add any necessary logic here
   };
 
   return (
-    <div style={{ height: '600px' }}>
-      <Calendar
-        localizer={localizer}
-        events={events}
-        startAccessor="start"
-        endAccessor="end"
-        selectable
-        onSelectSlot={handleSelectSlot}
+    <div>
+      <Scheduler
+        data={scheduleData}
+        // other scheduler props...
       />
-      <ModalComponent
-        isOpen={isModalOpen}
-        onRequestClose={handleCloseModal}
-        onAppointmentCreate={handleAppointmentCreate}
-      >
-        <AppointmentForm
-          onCreate={handleAppointmentCreate}
-          onCancel={handleCloseModal}
-        />
-      </ModalComponent>
+      <AppointmentForm
+        onCreate={handleAppointmentCreate}
+        onCancel={handleAppointmentCancel}
+      />
     </div>
   );
 };

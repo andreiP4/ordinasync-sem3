@@ -13,8 +13,8 @@ const SchedulerService = {
             return response;
         }catch (error) {
             console.error("An error occurred:", error);
-            throw error;
-        }      
+            throw error;
+        }      
     }
 }
 

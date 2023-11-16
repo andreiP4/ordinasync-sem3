@@ -2,6 +2,11 @@
   display: flex;
   flex-direction: row;
   gap: 10px;
+
+}
+
+.calender button{
+  z-index: 1;
 }
 
 .event {
@@ -21,4 +26,8 @@
 
 .event-time {
   font-size: 14px;
+}
+
+.appointmentform form{
+  z-index: 99999999999999;
 }

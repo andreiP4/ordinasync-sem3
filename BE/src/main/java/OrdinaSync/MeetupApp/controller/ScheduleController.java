@@ -2,6 +2,7 @@ package OrdinaSync.MeetupApp.controller;
 
 
 import OrdinaSync.MeetupApp.request.CreateCalenderItemRequest;
+import OrdinaSync.MeetupApp.request.UpdateCalenderItemRequest;
 import OrdinaSync.MeetupApp.serviceimpl.ScheduleServiceImpl;
 import lombok.AllArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -23,5 +24,12 @@ public class ScheduleController {
         scheduleService.createScheduleItem(request);
         return ResponseEntity.ok().build();
 
+    }
+
+    @PostMapping("/update")
+    public  ResponseEntity updateSchedule(@RequestBody UpdateCalenderItemRequest request){
+        System.out.println("Update schedule item");
+        scheduleService.updateScheduleItem(request);
+        return ResponseEntity.ok().build();
     }
 }

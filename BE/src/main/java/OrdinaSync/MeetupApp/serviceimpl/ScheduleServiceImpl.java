@@ -6,14 +6,15 @@ import OrdinaSync.MeetupApp.entity.UserEntity;
 import OrdinaSync.MeetupApp.repository.CalenderItemRepository;
 import OrdinaSync.MeetupApp.repository.UserRepository;
 import OrdinaSync.MeetupApp.request.CreateCalenderItemRequest;
+import OrdinaSync.MeetupApp.request.UpdateCalenderItemRequest;
 import OrdinaSync.MeetupApp.response.CreateCalenderItemResponse;
+import OrdinaSync.MeetupApp.response.UpdateCalenderItemResponse;
 import OrdinaSync.MeetupApp.service.ScheduleService;
 import OrdinaSync.MeetupApp.serviceimpl.exception.ArgumentLengthException;
 import OrdinaSync.MeetupApp.serviceimpl.exception.DateException;
 import OrdinaSync.MeetupApp.serviceimpl.exception.UnauthorizedDataAccessException;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.AllArgsConstructor;
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.Optional;
@@ -54,6 +55,41 @@ public class ScheduleServiceImpl implements ScheduleService {
         //save the calenderItem
         calenderItemRepository.save(calenderItem);
         return null;
+    }
+
+    @Override
+    public UpdateCalenderItemResponse updateScheduleItem(UpdateCalenderItemRequest request) {
+        // Retrieve the user
+        Optional<UserEntity> userEntity = userRepository.findById(requestAccessToken.getUserId());
+        if (userEntity.isEmpty()) {
+            throw new EntityNotFoundException("USER_NOT_FOUND");
+        }
+
+        // Retrieve the existing calendar item
+        Optional<CalenderItem> existingItemOptional = calenderItemRepository.findById(request.getId());
+        if (existingItemOptional.isEmpty()) {
+            throw new EntityNotFoundException("CALENDAR_ITEM_NOT_FOUND");
+        }
+
+        CalenderItem existingItem = existingItemOptional.get();
+
+        // Check if the user is the owner of the calendar item
+        if (!existingItem.getOwner().equals(userEntity.get())) {
+            throw new UnauthorizedDataAccessException("NOT_OWN_CALENDAR");
+        }
+
+        // Update the calendar item fields
+        existingItem.setLocation(request.getLocation());
+        existingItem.setStartTime(request.getStartTime());
+        existingItem.setEndTime(request.getEndTime());
+
+        // Validate the updated calendar item
+        calenderItemValidator(existingItem);
+
+        // Save the updated calendar item
+        calenderItemRepository.save(existingItem);
+
+        return UpdateCalenderItemResponse.builder().message("CALENDAR_ITEM_UPDATED").build();
     }
 
 

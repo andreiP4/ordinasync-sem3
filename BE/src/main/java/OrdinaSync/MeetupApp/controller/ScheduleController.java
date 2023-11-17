@@ -5,6 +5,7 @@ import OrdinaSync.MeetupApp.request.CreateCalenderItemRequest;
 import OrdinaSync.MeetupApp.request.GetCalenderItemsRequest;
 import OrdinaSync.MeetupApp.response.CreateCalenderItemResponse;
 import OrdinaSync.MeetupApp.response.GetCalenderItemsResponse;
+import OrdinaSync.MeetupApp.request.UpdateCalenderItemRequest;
 import OrdinaSync.MeetupApp.serviceimpl.ScheduleServiceImpl;
 import lombok.AllArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -36,5 +37,12 @@ public class ScheduleController {
     public ResponseEntity<GetCalenderItemsResponse> getOwnSchedule(@RequestParam(name = "startTime")LocalDateTime startTime, @RequestParam(name = "endTime") LocalDateTime endTime ) {
         GetCalenderItemsRequest request = new GetCalenderItemsRequest(startTime, endTime);
         return ResponseEntity.ok().body(scheduleService.getOwnScheduleItems(request));
+    }
+
+    @PostMapping("/update")
+    public  ResponseEntity updateSchedule(@RequestBody UpdateCalenderItemRequest request){
+        System.out.println("Update schedule item");
+        scheduleService.updateScheduleItem(request);
+        return ResponseEntity.ok().build();
     }
 }

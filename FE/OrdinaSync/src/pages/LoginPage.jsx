@@ -18,8 +18,8 @@ const LoginPage = () => {
     LoginService.postLogin(formData)
       .then((response) => {
         if(response.status == 200){
-          //TODO put the name of oyur page below instead of "/". to set up name for your page see App.jsx
-            navigate("/")
+          //TODO put the name of your page below instead of "/". to set up name for your page see App.jsx
+            navigate("/scheduler")
         }
       })
       .catch((error) => {

@@ -12,5 +12,4 @@ import java.time.LocalDateTime;
 public class GetCalenderItemsRequest {
     private LocalDateTime startTime;
     private LocalDateTime endTime;
-    private long userIdToGetScheduleFrom;
 }

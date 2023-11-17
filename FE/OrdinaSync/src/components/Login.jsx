@@ -9,7 +9,7 @@ import SignUp from "../components/SignUp.jsx";
 import TemplateDesign from "./TemplateDesign.jsx";
 
 const Login = () => {
-    const [formData, setFormData] = useState({name: '', password: ''});
+    const [formData, setFormData] = useState({username: '', password: ''});
     const navigate = useNavigate();
 
     const handleChange = (e) => {
@@ -22,7 +22,7 @@ const Login = () => {
         LoginService.postLogin(formData)
             .then((response) => {
                 if (response.status == 200) {
-                    navigate("/MainPage")
+                    navigate("/scheduler")
                 }
             })
             .catch((error) => {
@@ -35,12 +35,12 @@ const Login = () => {
             <h2>Login</h2>
             <form onSubmit={handleSubmit}>
                 <div>
-                    <label htmlFor="name" className={styles.text}>Username:</label>
+                    <label htmlFor="username" className={styles.text}>Username:</label>
                     <input
                         type="text"
-                        id="name"
-                        name="name"
-                        value={formData.name}
+                        id="username"
+                        name="username"
+                        value={formData.username}
                         onChange={handleChange}
                     />
                 </div>

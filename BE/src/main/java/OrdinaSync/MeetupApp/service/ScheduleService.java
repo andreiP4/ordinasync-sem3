@@ -9,5 +9,6 @@ import OrdinaSync.MeetupApp.response.GetCalenderItemsResponse;
 public interface ScheduleService {
     CreateCalenderItemResponse createScheduleItem(CreateCalenderItemRequest request);
 
-    GetCalenderItemsResponse getScheduleItems(GetCalenderItemsRequest request);
+    GetCalenderItemsResponse getOwnScheduleItems(GetCalenderItemsRequest request);
+    GetCalenderItemsResponse getUserScheduleItems(long userId, GetCalenderItemsRequest request);
 }

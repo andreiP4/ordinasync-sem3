@@ -3,6 +3,7 @@ import "./SearchBar.css";
 import SearchIcon from '@mui/icons-material/SearchOutlined';
 import CloseIcon from '@mui/icons-material/CloseOutlined';
 import SearchUserService from "../../services/SearchUserService";
+import SchedulerPage from "../../pages/SchedulerPage";
 
 function SearchBar({placeholder}) {
 
@@ -20,6 +21,10 @@ function SearchBar({placeholder}) {
         setFilteredData([]);
         setWordEntered("");
     }
+
+    // const loadSchedule = (userId) => {
+    //     return (<SchedulerPage userId={userId}/>)
+    // }
 
     return (
         <div className="search">

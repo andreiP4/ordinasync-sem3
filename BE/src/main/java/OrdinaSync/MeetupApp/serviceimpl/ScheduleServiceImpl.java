@@ -55,13 +55,15 @@ public class ScheduleServiceImpl implements ScheduleService {
 
         //save the calenderItem
         calenderItemRepository.save(calenderItem);
-        return null;
+        return CreateCalenderItemResponse.builder()
+                .message( calenderItem.getStartTime() + " - " + calenderItem.getEndTime() + ": " + calenderItem.getTitle() + " ~ " + calenderItem.getLocation())
+                .build();
     }
 
     @Override
-    public GetCalenderItemsResponse getScheduleItems(GetCalenderItemsRequest request) {
+    public GetCalenderItemsResponse getOwnScheduleItems(GetCalenderItemsRequest request) {
         //get the user
-        Optional<UserEntity> userEntity = userRepository.findById(request.getUserIdToGetScheduleFrom());
+        Optional<UserEntity> userEntity = userRepository.findById(requestAccessToken.getUserId());
         if (userEntity.isEmpty()) {
             throw new EntityNotFoundException("USER_NOT_FOUND");
         }
@@ -75,7 +77,32 @@ public class ScheduleServiceImpl implements ScheduleService {
         }
 
         //get the calenderItems
-        List<CalenderItem> calenderItems = calenderItemRepository.getAllByStartTimeAfterAndStartTimeBeforeAndOwnerId(request.getStartTime(), request.getEndTime(), request.getUserIdToGetScheduleFrom());
+        List<CalenderItem> calenderItems = calenderItemRepository.getAllByStartTimeAfterAndEndTimeBeforeAndOwnerId(request.getStartTime(), request.getEndTime(), requestAccessToken.getUserId());
+
+        //build the response
+        return GetCalenderItemsResponse.builder()
+                .calenderItems(calenderItems)
+                .build();
+    }
+
+    @Override
+    public GetCalenderItemsResponse getUserScheduleItems(long userId, GetCalenderItemsRequest request) {
+        //get the user
+        Optional<UserEntity> userEntity = userRepository.findById(userId);
+        if (userEntity.isEmpty()) {
+            throw new EntityNotFoundException("USER_NOT_FOUND");
+        }
+
+        //make sure startdate isnt before enddate
+        if (request.getStartTime().isAfter(request.getEndTime())) {
+            throw new DateException("START_DATE_AFTER_END_DATE");
+        }
+        if (request.getStartTime().isEqual(request.getEndTime())) {
+            throw new DateException("START_DATE_EQUAL_TO_END_DATE");
+        }
+
+        //get the calenderItems
+        List<CalenderItem> calenderItems = calenderItemRepository.getAllByStartTimeAfterAndEndTimeBeforeAndOwnerId(request.getStartTime(), request.getEndTime(), userId);
 
         //build the response
         return GetCalenderItemsResponse.builder()

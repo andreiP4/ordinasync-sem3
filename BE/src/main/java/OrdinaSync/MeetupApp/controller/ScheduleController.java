@@ -3,14 +3,15 @@ package OrdinaSync.MeetupApp.controller;
 
 import OrdinaSync.MeetupApp.request.CreateCalenderItemRequest;
 import OrdinaSync.MeetupApp.request.GetCalenderItemsRequest;
+import OrdinaSync.MeetupApp.response.CreateCalenderItemResponse;
+import OrdinaSync.MeetupApp.response.GetCalenderItemsResponse;
 import OrdinaSync.MeetupApp.serviceimpl.ScheduleServiceImpl;
 import lombok.AllArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.*;
+
+import java.time.LocalDateTime;
 
 @AllArgsConstructor
 @Controller
@@ -20,14 +21,20 @@ public class ScheduleController {
     ScheduleServiceImpl scheduleService;
 
     @PostMapping("/create")
-    public ResponseEntity createSchedule(@RequestBody CreateCalenderItemRequest request){
-        scheduleService.createScheduleItem(request);
-        return ResponseEntity.ok().build();
+    public ResponseEntity<CreateCalenderItemResponse> createSchedule( @RequestBody CreateCalenderItemRequest request){
+        return ResponseEntity.ok().body(scheduleService.createScheduleItem(request));
     }
 
-    @GetMapping
-    public ResponseEntity getSchedule(@RequestBody GetCalenderItemsRequest request){
+    @GetMapping("{userId}")
+    public ResponseEntity<GetCalenderItemsResponse> getUserSchedule( @PathVariable(value = "userId") final long userId, @RequestParam(value = "startTime")LocalDateTime startTime, @RequestParam(value = "endTime") LocalDateTime endTime ){
 
-        return ResponseEntity.ok(scheduleService.getScheduleItems(request));
+        GetCalenderItemsRequest request = new GetCalenderItemsRequest(startTime, endTime);
+        return ResponseEntity.ok().body(scheduleService.getUserScheduleItems(userId, request));
+    }
+
+    @GetMapping()
+    public ResponseEntity<GetCalenderItemsResponse> getOwnSchedule(@RequestParam(name = "startTime")LocalDateTime startTime, @RequestParam(name = "endTime") LocalDateTime endTime ) {
+        GetCalenderItemsRequest request = new GetCalenderItemsRequest(startTime, endTime);
+        return ResponseEntity.ok().body(scheduleService.getOwnScheduleItems(request));
     }
 }

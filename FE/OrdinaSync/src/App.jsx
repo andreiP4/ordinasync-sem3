@@ -10,7 +10,7 @@ function App() {
       <BrowserRouter>
         <Routes>
           <Route path="/" index element={<LoginPage/>}/>
-          <Route path="/scheduler" element={<SchedulerPage/>} />
+          <Route path="/scheduler" element={<SchedulerPage userId={""}/>} />
         </Routes>
       </BrowserRouter>
     </div>

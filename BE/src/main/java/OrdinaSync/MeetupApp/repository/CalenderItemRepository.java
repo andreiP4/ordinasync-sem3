@@ -11,5 +11,5 @@ import java.util.List;
 public interface CalenderItemRepository extends JpaRepository<CalenderItem, Long> {
 
 
-    List<CalenderItem> getAllByStartTimeAfterAndStartTimeBeforeAndOwnerId(LocalDateTime startTime, LocalDateTime endTime, Long ownerId);
+    List<CalenderItem> getAllByStartTimeAfterAndEndTimeBeforeAndOwnerId(LocalDateTime startTime, LocalDateTime endTime, Long ownerId);
 }

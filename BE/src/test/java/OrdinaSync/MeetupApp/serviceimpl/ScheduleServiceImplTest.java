@@ -227,15 +227,14 @@ class ScheduleServiceImplTest {
         userEntity.setUserRoles(null);
         when(userRepository.findById(any())).thenReturn(java.util.Optional.of(userEntity));
 
-        when(calenderItemRepository.getAllByStartTimeAfterAndStartTimeBeforeAndOwnerId(any(), any(), any())).thenReturn(java.util.List.of(calenderItem, calenderItem2));
+        when(calenderItemRepository.getAllByStartTimeAfterAndEndTimeBeforeAndOwnerId(any(), any(), any())).thenReturn(java.util.List.of(calenderItem, calenderItem2));
 
         GetCalenderItemsRequest request = new GetCalenderItemsRequest();
-        request.setUserIdToGetScheduleFrom(1L);
         request.setStartTime(LocalDateTime.now().minusDays(1));
         request.setEndTime(LocalDateTime.now().plusDays(1));
-        GetCalenderItemsResponse response = scheduleService.getScheduleItems(request);
+        GetCalenderItemsResponse response = scheduleService.getUserScheduleItems(1L, request);
 
-        verify(calenderItemRepository, atMostOnce()).getAllByStartTimeAfterAndStartTimeBeforeAndOwnerId(any(), any(), any());
+        verify(calenderItemRepository, atMostOnce()).getAllByStartTimeAfterAndEndTimeBeforeAndOwnerId(any(), any(), any());
 
         //check if there are 2 items in the response list
         assertEquals(2, response.getCalenderItems().size());
@@ -264,17 +263,16 @@ class ScheduleServiceImplTest {
         when(userRepository.findById(any())).thenReturn(java.util.Optional.empty());
 
         GetCalenderItemsRequest request = new GetCalenderItemsRequest();
-        request.setUserIdToGetScheduleFrom(1L);
         request.setStartTime(LocalDateTime.now().minusDays(1));
         request.setEndTime(LocalDateTime.now().plusDays(1));
 
 
 
         EntityNotFoundException exception = assertThrows(EntityNotFoundException.class, () -> {
-            scheduleService.getScheduleItems(request);
+            scheduleService.getUserScheduleItems(1L, request);
         });
 
-        verify(calenderItemRepository, never()).getAllByStartTimeAfterAndStartTimeBeforeAndOwnerId(any(), any(), any());
+        verify(calenderItemRepository, never()).getAllByStartTimeAfterAndEndTimeBeforeAndOwnerId(any(), any(), any());
         assertEquals("USER_NOT_FOUND", exception.getMessage());
     }
 
@@ -311,15 +309,14 @@ class ScheduleServiceImplTest {
 
 
         GetCalenderItemsRequest request = new GetCalenderItemsRequest();
-        request.setUserIdToGetScheduleFrom(1L);
         request.setStartTime(LocalDateTime.now().minusDays(1));
         request.setEndTime(LocalDateTime.now().minusDays(2));
 
         DateException exception = assertThrows(DateException.class, () -> {
-            scheduleService.getScheduleItems(request);
+            scheduleService.getUserScheduleItems(1L, request);
         });
 
-        verify(calenderItemRepository, never()).getAllByStartTimeAfterAndStartTimeBeforeAndOwnerId(any(), any(), any());
+        verify(calenderItemRepository, never()).getAllByStartTimeAfterAndEndTimeBeforeAndOwnerId(any(), any(), any());
         assertEquals("START_DATE_AFTER_END_DATE", exception.getReason());
     }
 
@@ -355,15 +352,14 @@ class ScheduleServiceImplTest {
 
 
         GetCalenderItemsRequest request = new GetCalenderItemsRequest();
-        request.setUserIdToGetScheduleFrom(1L);
         request.setStartTime(LocalDateTime.now().minusDays(1));
         request.setEndTime(LocalDateTime.now().minusDays(1));
 
         DateException exception = assertThrows(DateException.class, () -> {
-            scheduleService.getScheduleItems(request);
+            scheduleService.getUserScheduleItems(1L, request);
         });
 
-        verify(calenderItemRepository, never()).getAllByStartTimeAfterAndStartTimeBeforeAndOwnerId(any(), any(), any());
+        verify(calenderItemRepository, never()).getAllByStartTimeAfterAndEndTimeBeforeAndOwnerId(any(), any(), any());
         assertEquals("START_DATE_EQUAL_TO_END_DATE", exception.getReason());
     }
 }

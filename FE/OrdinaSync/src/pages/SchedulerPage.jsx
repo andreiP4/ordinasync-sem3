@@ -2,14 +2,14 @@ import React from 'react';
 import SchedulerComponent from '../components/scheduler/SchedulerComponent';
 import SearchBar from '../components/SearchBar/SearchBar';
 
-const SchedulerPage = () => {
+const SchedulerPage = ({userId}) => {
   return (
       <div>
         <h1>Scheduler Page</h1>
         <div className="scheduler">
           <SearchBar placeholder="Start typing a username..."/>
           <br></br>
-          <SchedulerComponent />
+          <SchedulerComponent userId={userId} />
         </div>
       </div>
   );

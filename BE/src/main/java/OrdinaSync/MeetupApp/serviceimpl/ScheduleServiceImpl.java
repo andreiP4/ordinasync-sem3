@@ -79,7 +79,7 @@ public class ScheduleServiceImpl implements ScheduleService {
         CalenderItem existingItem = existingItemOptional.get();
 
         // Check if the user is the owner of the calendar item
-        if (!existingItem.getOwner().equals(userEntity.get())) {
+        if (!existingItem.getOwnerId().equals(userEntity.get().getId())) {
             throw new UnauthorizedDataAccessException("NOT_OWN_CALENDAR");
         }
 

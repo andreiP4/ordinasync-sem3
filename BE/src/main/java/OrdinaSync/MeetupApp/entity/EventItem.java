@@ -17,7 +17,12 @@ public class EventItem {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;    @Column(length = 100)
+    private Long id;
+
+    @Column
+    private Long ownerId;
+
+    @Column(length = 100)
     private String title;
 
     @Column(length = 200)

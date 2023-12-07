@@ -76,7 +76,7 @@ public class InvitationServiceImpl implements InvitationService {
         if (userEntity.get().getId() != invitation.get().getReceiverId()) {
             throw new UnauthorizedDataAccessException("NOT_OWN_INVITATION");
         }
-        if (request.getStatus() != StatusEnum.ACCEPTED || request.getStatus() != StatusEnum.REJECTED) {
+        if (request.getStatus() != StatusEnum.ACCEPTED && request.getStatus() != StatusEnum.REJECTED) {
             throw new InvalidArgumentException("INVALID_STATUS");
         }
         invitation.get().setStatus(request.getStatus());

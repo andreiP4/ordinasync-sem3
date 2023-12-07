@@ -7,8 +7,11 @@ import OrdinaSync.MeetupApp.repository.CalenderItemRepository;
 import OrdinaSync.MeetupApp.repository.UserRepository;
 import OrdinaSync.MeetupApp.request.CreateCalenderItemRequest;
 import OrdinaSync.MeetupApp.request.GetCalenderItemsRequest;
+import OrdinaSync.MeetupApp.request.JoinCalenderItemRequest;
 import OrdinaSync.MeetupApp.response.GetCalenderItemsResponse;
+import OrdinaSync.MeetupApp.response.JoinCalenderItemResponse;
 import OrdinaSync.MeetupApp.serviceimpl.exception.ArgumentLengthException;
+import OrdinaSync.MeetupApp.serviceimpl.exception.CalenderException;
 import OrdinaSync.MeetupApp.serviceimpl.exception.DateException;
 import jakarta.persistence.EntityNotFoundException;
 import org.junit.jupiter.api.AfterEach;
@@ -20,6 +23,9 @@ import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 
 import java.time.LocalDateTime;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
@@ -362,4 +368,135 @@ class ScheduleServiceImplTest {
         verify(calenderItemRepository, never()).getAllByStartTimeAfterAndEndTimeBeforeAndOwnerId(any(), any(), any());
         assertEquals("START_DATE_EQUAL_TO_END_DATE", exception.getReason());
     }
+
+
+    @Test
+    void JoinCalenderHappyFLow() {
+
+        UserEntity user1 = new UserEntity();
+        user1.setId(1L);
+        user1.setUsername("admin");
+        user1.setPassword("admin");
+        user1.setUserRoles(null);
+
+        UserEntity user2 = new UserEntity();
+        user2.setId(2L);
+        user2.setUsername("username");
+        user2.setPassword("password");
+        user2.setUserRoles(null);
+
+        CalenderItem calenderItem = new CalenderItem();
+        calenderItem.setId(1L);
+        calenderItem.setTitle("title");
+        calenderItem.setLocation("location");
+        calenderItem.setStartTime(LocalDateTime.now().plusMinutes(10));
+        calenderItem.setEndTime(LocalDateTime.now().plusHours(1));
+        calenderItem.setOwnerId(1L);
+        calenderItem.setAttendees(List.of(user1));
+
+        when(requestAccessToken.getUserId()).thenReturn(2L);
+        when(userRepository.findById(2L)).thenReturn(Optional.of(user2));
+        when(calenderItemRepository.findById(1L)).thenReturn(Optional.of(calenderItem));
+        JoinCalenderItemRequest request = new JoinCalenderItemRequest(1L, 2L);
+
+        JoinCalenderItemResponse response = scheduleService.joinCalenderItem(request);
+
+        assertNotNull(response);
+        assertEquals("JOINED", response.getMessage());
+        assertTrue(calenderItem.getAttendees().contains(user2));
+        verify(calenderItemRepository).save(calenderItem);
+    }
+
+    @Test
+    void JoinCalenderUserNotFound() {
+
+        UserEntity user1 = new UserEntity();
+        user1.setId(1L);
+        user1.setUsername("admin");
+        user1.setPassword("admin");
+        user1.setUserRoles(null);
+
+
+        CalenderItem calenderItem = new CalenderItem();
+        calenderItem.setId(1L);
+        calenderItem.setTitle("title");
+        calenderItem.setLocation("location");
+        calenderItem.setStartTime(LocalDateTime.now().plusMinutes(10));
+        calenderItem.setEndTime(LocalDateTime.now().plusHours(1));
+        calenderItem.setOwnerId(1L);
+        calenderItem.setAttendees(List.of(user1));
+
+        when(requestAccessToken.getUserId()).thenReturn(2L);
+        when(userRepository.findById(2L)).thenReturn(Optional.empty());
+        when(calenderItemRepository.findById(1L)).thenReturn(Optional.of(calenderItem));
+        JoinCalenderItemRequest request = new JoinCalenderItemRequest(1L, 2L);
+
+        EntityNotFoundException exception = assertThrows(EntityNotFoundException.class, () -> {
+            scheduleService.joinCalenderItem(request);
+        });
+
+        assertEquals("USER_NOT_FOUND", exception.getMessage());
+        verify(calenderItemRepository, never()).save(calenderItem);
+    }
+
+    @Test
+    void JoinCalenderCalenderItemNotFound() {
+
+
+        UserEntity user2 = new UserEntity();
+        user2.setId(2L);
+        user2.setUsername("username");
+        user2.setPassword("password");
+        user2.setUserRoles(null);
+
+        when(requestAccessToken.getUserId()).thenReturn(2L);
+        when(userRepository.findById(2L)).thenReturn(Optional.of(user2));
+        when(calenderItemRepository.findById(1L)).thenReturn(Optional.empty());
+        JoinCalenderItemRequest request = new JoinCalenderItemRequest(1L, 2L);
+
+        EntityNotFoundException exception = assertThrows(EntityNotFoundException.class, () -> {
+            scheduleService.joinCalenderItem(request);
+        });
+
+        assertEquals("CALENDAR_ITEM_NOT_FOUND", exception.getMessage());
+        verify(calenderItemRepository, never()).save(any());
+    }
+
+    @Test
+    void JoinCalenderUserAlreadyInCalenderItem() {
+
+        UserEntity user1 = new UserEntity();
+        user1.setId(1L);
+        user1.setUsername("admin");
+        user1.setPassword("admin");
+        user1.setUserRoles(null);
+
+        UserEntity user2 = new UserEntity();
+        user2.setId(2L);
+        user2.setUsername("username");
+        user2.setPassword("password");
+        user2.setUserRoles(null);
+
+        CalenderItem calenderItem = new CalenderItem();
+        calenderItem.setId(1L);
+        calenderItem.setTitle("title");
+        calenderItem.setLocation("location");
+        calenderItem.setStartTime(LocalDateTime.now().plusMinutes(10));
+        calenderItem.setEndTime(LocalDateTime.now().plusHours(1));
+        calenderItem.setOwnerId(1L);
+        calenderItem.setAttendees(List.of(user1, user2));
+
+        when(requestAccessToken.getUserId()).thenReturn(2L);
+        when(userRepository.findById(2L)).thenReturn(Optional.of(user2));
+        when(calenderItemRepository.findById(1L)).thenReturn(Optional.of(calenderItem));
+        JoinCalenderItemRequest request = new JoinCalenderItemRequest(1L, 2L);
+
+        CalenderException exception = assertThrows(CalenderException.class, () -> {
+            scheduleService.joinCalenderItem(request);
+        });
+
+        assertEquals("USER_ALREADY_IN_CALENDAR_ITEM", exception.getReason());
+        verify(calenderItemRepository, never()).save(any());
+    }
+
 }

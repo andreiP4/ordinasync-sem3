@@ -6,6 +6,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Entity
 @Builder
@@ -18,8 +19,13 @@ public class CalenderItem {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+
     @Column
     private Long ownerId;
+
+    @ManyToMany
+    private List<UserEntity> attendees;
+
 
     @Column(length = 100)
     private String title;

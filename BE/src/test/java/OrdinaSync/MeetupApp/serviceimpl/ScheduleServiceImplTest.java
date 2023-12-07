@@ -122,9 +122,7 @@ class ScheduleServiceImplTest {
         when(userRepository.findById(any())).thenReturn(java.util.Optional.of(userEntity));
         when(requestAccessToken.getUserId()).thenReturn(1L);
 
-        ArgumentLengthException exception = assertThrows(ArgumentLengthException.class, () -> {
-            scheduleService.createScheduleItem(request);
-        });
+        ArgumentLengthException exception = assertThrows(ArgumentLengthException.class, () -> scheduleService.createScheduleItem(request));
         //assert
         verify(calenderItemRepository, never()).save(any(CalenderItem.class));
         if (passedInValue.length() > 200) {
@@ -149,9 +147,7 @@ class ScheduleServiceImplTest {
         when(userRepository.findById(any())).thenReturn(java.util.Optional.of(userEntity));
         when(requestAccessToken.getUserId()).thenReturn(1L);
 
-        DateException exception = assertThrows(DateException.class, () -> {
-            scheduleService.createScheduleItem(request);
-        });
+        DateException exception = assertThrows(DateException.class, () -> scheduleService.createScheduleItem(request));
 
         verify(calenderItemRepository, never()).save(any(CalenderItem.class));
         assertEquals("START_DATE_IN_PAST", exception.getReason());
@@ -173,9 +169,7 @@ class ScheduleServiceImplTest {
         when(userRepository.findById(any())).thenReturn(java.util.Optional.of(userEntity));
         when(requestAccessToken.getUserId()).thenReturn(1L);
 
-        DateException exception = assertThrows(DateException.class, () -> {
-            scheduleService.createScheduleItem(request);
-        });
+        DateException exception = assertThrows(DateException.class, () -> scheduleService.createScheduleItem(request));
 
         verify(calenderItemRepository, never()).save(any(CalenderItem.class));
         assertEquals("START_DATE_AFTER_END_DATE", exception.getReason());
@@ -197,9 +191,7 @@ class ScheduleServiceImplTest {
         when(userRepository.findById(any())).thenReturn(java.util.Optional.of(userEntity));
         when(requestAccessToken.getUserId()).thenReturn(1L);
 
-        DateException exception = assertThrows(DateException.class, () -> {
-            scheduleService.createScheduleItem(request);
-        });
+        DateException exception = assertThrows(DateException.class, () -> scheduleService.createScheduleItem(request));
 
         verify(calenderItemRepository, never()).save(any(CalenderItem.class));
         assertEquals("START_DATE_EQUALS_END_DATE", exception.getReason());
@@ -274,9 +266,7 @@ class ScheduleServiceImplTest {
 
 
 
-        EntityNotFoundException exception = assertThrows(EntityNotFoundException.class, () -> {
-            scheduleService.getUserScheduleItems(1L, request);
-        });
+        EntityNotFoundException exception = assertThrows(EntityNotFoundException.class, () -> scheduleService.getUserScheduleItems(1L, request));
 
         verify(calenderItemRepository, never()).getAllByStartTimeAfterAndEndTimeBeforeAndOwnerId(any(), any(), any());
         assertEquals("USER_NOT_FOUND", exception.getMessage());
@@ -318,9 +308,7 @@ class ScheduleServiceImplTest {
         request.setStartTime(LocalDateTime.now().minusDays(1));
         request.setEndTime(LocalDateTime.now().minusDays(2));
 
-        DateException exception = assertThrows(DateException.class, () -> {
-            scheduleService.getUserScheduleItems(1L, request);
-        });
+        DateException exception = assertThrows(DateException.class, () -> scheduleService.getUserScheduleItems(1L, request));
 
         verify(calenderItemRepository, never()).getAllByStartTimeAfterAndEndTimeBeforeAndOwnerId(any(), any(), any());
         assertEquals("START_DATE_AFTER_END_DATE", exception.getReason());
@@ -361,9 +349,7 @@ class ScheduleServiceImplTest {
         request.setStartTime(LocalDateTime.now().minusDays(1));
         request.setEndTime(LocalDateTime.now().minusDays(1));
 
-        DateException exception = assertThrows(DateException.class, () -> {
-            scheduleService.getUserScheduleItems(1L, request);
-        });
+        DateException exception = assertThrows(DateException.class, () -> scheduleService.getUserScheduleItems(1L, request));
 
         verify(calenderItemRepository, never()).getAllByStartTimeAfterAndEndTimeBeforeAndOwnerId(any(), any(), any());
         assertEquals("START_DATE_EQUAL_TO_END_DATE", exception.getReason());
@@ -431,9 +417,7 @@ class ScheduleServiceImplTest {
         when(calenderItemRepository.findById(1L)).thenReturn(Optional.of(calenderItem));
         JoinCalenderItemRequest request = new JoinCalenderItemRequest(1L, 2L);
 
-        EntityNotFoundException exception = assertThrows(EntityNotFoundException.class, () -> {
-            scheduleService.joinCalenderItem(request);
-        });
+        EntityNotFoundException exception = assertThrows(EntityNotFoundException.class, () -> scheduleService.joinCalenderItem(request));
 
         assertEquals("USER_NOT_FOUND", exception.getMessage());
         verify(calenderItemRepository, never()).save(calenderItem);
@@ -454,9 +438,7 @@ class ScheduleServiceImplTest {
         when(calenderItemRepository.findById(1L)).thenReturn(Optional.empty());
         JoinCalenderItemRequest request = new JoinCalenderItemRequest(1L, 2L);
 
-        EntityNotFoundException exception = assertThrows(EntityNotFoundException.class, () -> {
-            scheduleService.joinCalenderItem(request);
-        });
+        EntityNotFoundException exception = assertThrows(EntityNotFoundException.class, () -> scheduleService.joinCalenderItem(request));
 
         assertEquals("CALENDAR_ITEM_NOT_FOUND", exception.getMessage());
         verify(calenderItemRepository, never()).save(any());
@@ -491,9 +473,7 @@ class ScheduleServiceImplTest {
         when(calenderItemRepository.findById(1L)).thenReturn(Optional.of(calenderItem));
         JoinCalenderItemRequest request = new JoinCalenderItemRequest(1L, 2L);
 
-        CalenderException exception = assertThrows(CalenderException.class, () -> {
-            scheduleService.joinCalenderItem(request);
-        });
+        CalenderException exception = assertThrows(CalenderException.class, () -> scheduleService.joinCalenderItem(request));
 
         assertEquals("USER_ALREADY_IN_CALENDAR_ITEM", exception.getReason());
         verify(calenderItemRepository, never()).save(any());

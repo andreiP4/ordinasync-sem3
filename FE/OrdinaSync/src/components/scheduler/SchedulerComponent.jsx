@@ -82,6 +82,16 @@ const SchedulerComponent = ({ userId }) => {
   const handleAppointmentCreate = (appointment) => {
     // Close the modal
     setIsModalOpen(false);
+
+    // Update the events state with the newly created appointment
+    setEvents((prevEvents) => [
+      ...prevEvents,
+      {
+        title: appointment.title + " ~ " + appointment.location,
+        start: new Date(appointment.startTime),
+        end: new Date(appointment.endTime),
+      },
+    ]);
   };
 
   const handleCloseModal = () => {

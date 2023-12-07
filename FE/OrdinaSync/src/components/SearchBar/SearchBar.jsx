@@ -1,55 +1,76 @@
-import React, {useEffect, useState} from "react";
+import React, { useEffect, useState } from "react";
+import { NavLink, Link } from "react-router-dom";
 import "./SearchBar.css";
-import SearchIcon from '@mui/icons-material/SearchOutlined';
-import CloseIcon from '@mui/icons-material/CloseOutlined';
+import SearchIcon from "@mui/icons-material/SearchOutlined";
+import CloseIcon from "@mui/icons-material/CloseOutlined";
 import SearchUserService from "../../services/SearchUserService";
-import SchedulerPage from "../../pages/SchedulerPage";
+import SchedulerComponent from "../scheduler/SchedulerComponent";
 
-function SearchBar({placeholder}) {
+function SearchBar({ placeholder, onSelectUser }) {
+  const [filteredData, setFilteredData] = useState([]);
+  const [wordEntered, setWordEntered] = useState("");
 
-    const [filteredData, setFilteredData] = useState([]);
-    const [wordEntered, setWordEntered] = useState("");
+  const token = localStorage.getItem("accessToken");
 
-    const token = localStorage.getItem("accessToken");
+  useEffect(() => {
+    SearchUserService.getUsers(token).then((response) =>
+      setFilteredData(response.data)
+    );
+  }, [wordEntered]);
 
-    useEffect(() => {
-        SearchUserService.getUsers(token)
-        .then((response) => setFilteredData(response.data))
-    },[wordEntered])
+  const clearInput = () => {
+    setFilteredData([]);
+    setWordEntered("");
+  };
 
-    const clearInput = () => {
-        setFilteredData([]);
-        setWordEntered("");
-    }
+  const handleUserClick = (userId) => {
+    onSelectUser(userId);
+  };
 
-    // const loadSchedule = (userId) => {
-    //     return (<SchedulerPage userId={userId}/>)
-    // }
-
-    return (
-        <div className="search">
-            <div className="searchInputs">
-                <input type="text" placeholder={placeholder} value={wordEntered} onChange={(e) => setWordEntered(e.target.value)}></input>
-                <div className="searchIcon">
-                    {filteredData.length === 0 ? (<SearchIcon/>) : (<CloseIcon id="clearBtn" onClick={clearInput}/>
-                    )}
-                    </div>
-            </div>
-            <div className="dataResult">
-                {filteredData.filter((item) => {
-                    if (item.username.toLowerCase().includes(wordEntered.toLowerCase()) && wordEntered.length > 0) {
-                        return item
-                    }
-                })
-                .map((item) => {
-                    return <a className="dataItem" target="_blank" key={item.id}>
-                        <p>{item.username}</p>
-                    </a>
-                })
-                }
-            </div>
+  return (
+    <div className="search">
+      <div className="searchInputs">
+        <input
+          type="text"
+          placeholder={placeholder}
+          value={wordEntered}
+          onChange={(e) => setWordEntered(e.target.value)}
+        />
+        <div className="searchIcon">
+          {filteredData.length === 0 ? (
+            <SearchIcon />
+          ) : (
+            <CloseIcon id="clearBtn" onClick={clearInput} />
+          )}
         </div>
-    )
+      </div>
+      <div className="dataResult">
+        {filteredData
+          .filter((item) => {
+            if (
+              item.username.toLowerCase().includes(wordEntered.toLowerCase()) &&
+              wordEntered.length > 0
+            ) {
+              return item;
+            }
+          })
+          .map((item) => (
+            <Link
+              className="dataItem"
+              onClick={() => handleUserClick(item.id)}
+              key={item.id}
+            >
+              <p>{item.username}</p>
+            </Link>
+          ))}
+      </div>
+      {/* {selectedUserId && (
+        <div className="scheduleContainer">
+          <SchedulerComponent userId={selectedUserId} />
+        </div>
+      )} */}
+    </div>
+  );
 }
 
-export default SearchBar
+export default SearchBar;

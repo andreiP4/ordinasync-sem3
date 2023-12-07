@@ -1,15 +1,15 @@
-import React, { useState } from 'react';
-import './AppointmentForm.css';
-import SchdeulerService from '../../services/SchedulerService';
+import React, { useState } from "react";
+import "./AppointmentForm.css";
+import SchdeulerService from "../../services/SchedulerService";
 
 class AppointmentForm extends React.Component {
   constructor(props) {
     super(props);
     this.state = {
-      title: '',
-      location: '',
-      startTime: '',
-      endTime: '',
+      title: "",
+      location: "",
+      startTime: "",
+      endTime: "",
     };
   }
 
@@ -33,23 +33,30 @@ class AppointmentForm extends React.Component {
 
   handleCreate = () => {
     const { title, location, startTime, endTime } = this.state;
+
     if (title && location && startTime && endTime) {
-
-      SchdeulerService.postSchedule(this.state, this.token)
-      .then((response) => {
-        if(response.status == 200){
+      SchdeulerService.postSchedule(this.state, this.token).then((response) => {
+        if (response.status == 200) {
           //navigate("/scheduler")
-        }
-      })
-      // Send a POST request to your backend API to create the appointment
-      // Implement the API call here
+          const newAppointment = response.data;
 
-      // Once the appointment is successfully created, handle it in the SchedulerComponent
+          // Call the parent component's onCreate prop to handle the new appointment
+          this.props.onCreate(newAppointment);
+
+          // Clear the form fields
+          this.setState({
+            title: "",
+            location: "",
+            startTime: "",
+            endTime: "",
+          });
+        }
+      });
 
       this.props.onCreate({ title, location, startTime, endTime });
-      this.setState({ title: '', location: '', startTime: '', endTime: '' });
+      this.setState({ title: "", location: "", startTime: "", endTime: "" });
     }
-  }
+  };
 
   render() {
     return (

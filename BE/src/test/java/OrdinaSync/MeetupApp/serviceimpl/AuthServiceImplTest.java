@@ -53,7 +53,7 @@ class AuthServiceImplTest {
     }
 
     @Test
-    void registerUserHappyFlow() {
+    public void registerUserHappyFlow() {
         //given
         RegisterRequest registerRequest = new RegisterRequest();
         registerRequest.setUsername("username");
@@ -68,7 +68,7 @@ class AuthServiceImplTest {
 
     @ParameterizedTest
     @ValueSource(strings = {"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "pa"})
-    void registerUserPasswordTooLongOrShort(String password) {
+    public void registerUserPasswordTooLongOrShort(String password) {
         //given
         RegisterRequest registerRequest = new RegisterRequest();
         registerRequest.setUsername("username");
@@ -92,7 +92,7 @@ class AuthServiceImplTest {
 
     @ParameterizedTest
     @ValueSource(strings = {"a", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"})
-    void registerUserUsernameTooLongOrShort(String username) {
+    public void registerUserUsernameTooLongOrShort(String username) {
         //given
         RegisterRequest registerRequest = new RegisterRequest();
         registerRequest.setUsername(username);
@@ -111,7 +111,7 @@ class AuthServiceImplTest {
     }
 
     @Test
-    void registerUserAlreadyExists() {
+    public void registerUserAlreadyExists() {
         //given
         RegisterRequest registerRequest = new RegisterRequest();
         registerRequest.setUsername("username");

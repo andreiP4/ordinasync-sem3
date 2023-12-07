@@ -4,6 +4,6 @@ import OrdinaSync.MeetupApp.response.UserResponse;
 
 import java.util.List;
 
-public interface IUserService{
+public interface UserService {
     public List<UserResponse> getAll();
 }

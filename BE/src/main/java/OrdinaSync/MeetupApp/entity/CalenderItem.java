@@ -19,6 +19,7 @@ public class CalenderItem {
     private Long id;
 
     @Column
+    @JoinColumn(name = "id")
     private Long ownerId;
 
     @Column(length = 100)

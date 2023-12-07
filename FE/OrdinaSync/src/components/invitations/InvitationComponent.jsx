@@ -4,18 +4,18 @@ import InvitationService from '../../services/InvitationService';
 
 const InvitationComponent = () => {
     const token = localStorage.getItem("accessToken");
-    
+
     const [invitations, setInvitations] = useState([]);
     const [sentOrReceived, setSentOrReceived] = useState(false);
 
     useEffect(() => {
         if (sentOrReceived) {
             InvitationService.getSentInvitations(token)
-            .then((response) => setInvitations(response.data))
+            .then((response) => setInvitations(response.data.invitations))
         }
         else {
             InvitationService.getInvitations(token)
-        .then((response) => setInvitations(response.data))
+        .then((response) => setInvitations(response.data.invitations))
         }
     },[sentOrReceived])
 
@@ -24,16 +24,17 @@ const InvitationComponent = () => {
     }
 
     const handleResponse = (id, status) => {
-        let data = JSON.parse(`{"id": ${id}, "status": ${status}}`)
+        console.log("SUGI PULA REACT")
+        let data = JSON.parse(`{"id": ${id}, "status": "${status}"}`)
         InvitationService.updateInvitation(token, data)
         .then(() => {
             if (sentOrReceived) {
                 InvitationService.getSentInvitations(token)
-                .then((response) => setInvitations(response.data))
+                .then((response) => setInvitations(response.data.invitations))
             }
             else {
                 InvitationService.getInvitations(token)
-            .then((response) => setInvitations(response.data))
+            .then((response) => setInvitations(response.data.invitations))
             }
         })
     }
@@ -45,16 +46,17 @@ const InvitationComponent = () => {
                 <button onClick={handleFilter}>{sentOrReceived ? "Received" : "Sent"}</button>
             </div>
             {invitations.length > 0 ? 
-            <div className="dataResult">
-            {invitations
-            .map((item) => {
-                return (<p>{item.sender.id} invited you to {item.event.id} 
-                        <button onClick={handleResponse(item.id, "ACCEPTED")}>Accept</button>
-                        <button onClick={handleResponse(item.id, "REJECTED")}>Decline</button>
-                        </p>
-                )
-            })
-            }
+            <div>
+                <ul>{invitations
+                .map((item) => {
+                    return (<p>{item.senderId} invited you to {item.eventId} 
+                            <button onClick={() => handleResponse(item.id, "ACCEPTED")}>Accept</button>
+                            <button onClick={() => handleResponse(item.id, "REJECTED")}>Decline</button>
+                            </p>
+                    )
+                })
+                }   
+                </ul>
             </div>
             : <></>}
 

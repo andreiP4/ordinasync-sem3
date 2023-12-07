@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import "./AppointmentForm.css";
-import SchdeulerService from "../../services/SchedulerService";
+import SchedulerService from "../../services/SchedulerService";
 
 class AppointmentForm extends React.Component {
   constructor(props) {
@@ -35,7 +35,7 @@ class AppointmentForm extends React.Component {
     const { title, location, startTime, endTime } = this.state;
 
     if (title && location && startTime && endTime) {
-      SchdeulerService.postSchedule(this.state, this.token).then((response) => {
+      SchedulerService.postSchedule(this.state, this.token).then((response) => {
         if (response.status == 200) {
           //navigate("/scheduler")
           const newAppointment = response.data;

@@ -1,0 +1,17 @@
+.card {
+    background-color: #aaa;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 16px;
+    max-width: 400px;
+    width: 100%;
+    align-self: center;
+  }
+  
+  .card h2 {
+    color: #333;
+  }
+  
+  .card p {
+    margin: 8px 0;
+  }

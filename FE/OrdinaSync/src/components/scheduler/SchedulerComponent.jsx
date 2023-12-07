@@ -3,13 +3,14 @@ import moment from "moment";
 import { Calendar, momentLocalizer } from "react-big-calendar";
 import "react-big-calendar/lib/css/react-big-calendar.css";
 import ModalComponent from "../modal/ModalComponent";
-import AppointmentForm from "../AppointmentForm/AppointemtForm";
+import AppointmentForm from "../AppointmentForm/AppointmentForm";
 import "./SchedulerComponent.css";
 import SchedulerService from "../../services/SchedulerService";
+import AppointmentDetails from "../AppointmentDetails/AppointmentDetails";
 
 const localizer = momentLocalizer(moment);
 
-const SchedulerComponent = ({ userId }) => {
+const SchedulerComponent = ({ userId, onSelectAppointment }) => {
   let date = new Date();
   let start1 = moment(date).startOf("month").startOf("week").toString();
   let start1String = start1.substring(0, start1.length - 5);
@@ -21,8 +22,21 @@ const SchedulerComponent = ({ userId }) => {
   const [startTime, setStartTime] = useState(start1String);
   const [endTime, setEndTime] = useState(end1String);
   const [selectedSlot, setSelectedSlot] = useState(null);
+  const [selectedAppointment, setSelectedAppointment] = useState(null); // New state to store the selected appointment
 
   const token = localStorage.getItem("accessToken");
+
+  const handleAppointmentClick = (event) => {
+    // Store the selected appointment information
+    setSelectedAppointment(event);
+
+    setIsModalOpen(true);
+
+    // Call the provided callback to inform the parent component (SchedulerPage)
+    if (onSelectAppointment) {
+      onSelectAppointment(event);
+    }
+  };
 
   useEffect(() => {
     if (startTime !== "" && endTime !== "") {
@@ -97,6 +111,8 @@ const SchedulerComponent = ({ userId }) => {
   const handleCloseModal = () => {
     // Close the modal without creating an appointment
     setIsModalOpen(false);
+
+    setSelectedAppointment(null);
   };
 
   return (
@@ -108,6 +124,7 @@ const SchedulerComponent = ({ userId }) => {
         endAccessor="end"
         selectable
         onSelectSlot={handleSelectSlot}
+        onSelectEvent={handleAppointmentClick} // Handle appointment click
         onNavigate={(date, view) => {
           let start, end;
 
@@ -130,15 +147,42 @@ const SchedulerComponent = ({ userId }) => {
           setEndTime(end);
         }}
       />
-      <ModalComponent
+      {/* <ModalComponent
         isOpen={isModalOpen}
         onRequestClose={handleCloseModal}
-        onAppointmentCreate={handleAppointmentCreate}
+        //onAppointmentCreate={handleAppointmentCreate}
       >
         <AppointmentForm
           onCreate={handleAppointmentCreate}
           onCancel={handleCloseModal}
         />
+      </ModalComponent>
+
+      {selectedAppointment && ( // Render AppointmentDetails only if an appointment is selected
+        <ModalComponent isOpen={isModalOpen} onRequestClose={handleCloseModal}>
+          <AppointmentDetails
+            appointment={selectedAppointment}
+            onCancel={handleCloseModal}
+          />
+        </ModalComponent>
+      )} */}
+
+      <ModalComponent
+        isOpen={isModalOpen}
+        onRequestClose={handleCloseModal}
+        onAppointmentCreate={handleAppointmentCreate}
+      >
+        {selectedAppointment ? (
+          <AppointmentDetails
+            appointment={selectedAppointment}
+            onCancel={handleCloseModal}
+          />
+        ) : (
+          <AppointmentForm
+            onCreate={handleAppointmentCreate}
+            onCancel={handleCloseModal}
+          />
+        )}
       </ModalComponent>
     </div>
   );

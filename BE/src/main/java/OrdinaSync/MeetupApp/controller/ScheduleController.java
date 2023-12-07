@@ -40,7 +40,7 @@ public class ScheduleController {
         return ResponseEntity.ok().body(scheduleService.getOwnScheduleItems(request));
     }
 
-    @PostMapping("/update")
+    @PutMapping("/update")
     public  ResponseEntity updateSchedule(@RequestBody UpdateCalenderItemRequest request){
         System.out.println("Update schedule item");
         scheduleService.updateScheduleItem(request);

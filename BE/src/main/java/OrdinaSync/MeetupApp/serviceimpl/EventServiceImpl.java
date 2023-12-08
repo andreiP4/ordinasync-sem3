@@ -77,7 +77,7 @@ public class EventServiceImpl implements EventService {
             throw new DateException("START_DATE_EQUAL_TO_END_DATE");
         }
 
-        List<EventItem> eventItems = eventItemRepository.getAllByStartTimeAfterAndEndTimeBefore(request.getStartTime(), request.getStartTime());
+        List<EventItem> eventItems = eventItemRepository.getAllByStartTimeAfterAndEndTimeBefore(request.getStartTime(), request.getEndTime());
 
         return GetEventItemsResponse.builder()
                 .eventItems(eventItems)

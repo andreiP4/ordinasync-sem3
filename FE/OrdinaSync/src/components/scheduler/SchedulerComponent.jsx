@@ -7,6 +7,7 @@ import AppointmentForm from "../AppointmentForm/AppointmentForm";
 import "./SchedulerComponent.css";
 import SchedulerService from "../../services/SchedulerService";
 import AppointmentDetails from "../AppointmentDetails/AppointmentDetails";
+import EventsService from "../../services/EventsService";
 
 const localizer = momentLocalizer(moment);
 
@@ -22,23 +23,44 @@ const SchedulerComponent = ({ userId, onSelectAppointment }) => {
   const [startTime, setStartTime] = useState(start1String);
   const [endTime, setEndTime] = useState(end1String);
   const [selectedSlot, setSelectedSlot] = useState(null);
+  const [isSchedule, setIsSchedule] = useState(true);
   const [selectedAppointment, setSelectedAppointment] = useState(null); // New state to store the selected appointment
 
   const token = localStorage.getItem("accessToken");
 
   useEffect(() => {
     if (startTime !== "" && endTime !== "") {
-      if (userId === "") {
-        SchedulerService.getOwnSchedule(token, startTime, endTime).then(
-          (response) => {
-            //translate response to expected big calender format:
-            // Event {
-            //   title: string,
-            //   start: Date,
-            //   end: Date,
-            //   allDay?: boolean
-            //   resource?: any,
-            // }
+
+      if(!isSchedule){//show shifts
+
+        if (userId === "") {
+          SchedulerService.getOwnSchedule(token, startTime, endTime).then(
+            (response) => {
+              //translate response to expected big calender format:
+              // Event {
+              //   title: string,
+              //   start: Date,
+              //   end: Date,
+              //   allDay?: boolean
+              //   resource?: any,
+              // }
+              let newEvents = response.data.calenderItems.map(
+                ({ id, ownerId, title, location, startTime, endTime }) => ({
+                  title: title + " ~ " + location,
+                  start: new Date(startTime),
+                  end: new Date(endTime),
+                })
+              );
+              setEvents([...newEvents]);
+            }
+          );
+        } else {
+          SchedulerService.getUserSchedule(
+            userId,
+            token,
+            startTime,
+            endTime
+          ).then((response) => {
             let newEvents = response.data.calenderItems.map(
               ({ id, ownerId, title, location, startTime, endTime }) => ({
                 title: title + " ~ " + location,
@@ -47,27 +69,27 @@ const SchedulerComponent = ({ userId, onSelectAppointment }) => {
               })
             );
             setEvents([...newEvents]);
-          }
-        );
-      } else {
-        SchedulerService.getUserSchedule(
-          userId,
-          token,
-          startTime,
-          endTime
-        ).then((response) => {
-          let newEvents = response.data.map(
-            ({ id, ownerId, title, location, startTime, endTime }) => ({
-              title: title + " ~ " + location,
-              start: new Date(startTime),
-              end: new Date(endTime),
-            })
-          );
-          setEvents([...newEvents]);
-        });
+          });
+        }
+
       }
+      else{//show events
+        EventsService.getCorporateEvents(token, startTime, endTime).then(
+          (response) => {
+            let newEvents = response.data.eventItems.map(
+              ({ id, ownerId, title, location, startTime, endTime }) => ({
+                title: title + " ~ " + location,
+                start: new Date(startTime),
+                end: new Date(endTime),
+              })
+            );
+            setEvents([...newEvents]);
+          }
+        )
+      }
+      
     }
-  }, [userId, startTime, endTime]);
+  }, [userId, startTime, endTime, isSchedule]);
 
   const onRangeChange = (range) => {
     console.log("Range changed");
@@ -80,6 +102,11 @@ const SchedulerComponent = ({ userId, onSelectAppointment }) => {
     // Open the modal when a slot is clicked
     setIsModalOpen(true);
   };
+
+  const handleChangeLook = () => {
+    //change look from shifts to events
+    setIsSchedule(!isSchedule);
+  }
 
   const handleAppointmentCreate = (appointment) => {
     // Close the modal
@@ -165,6 +192,7 @@ const SchedulerComponent = ({ userId, onSelectAppointment }) => {
           />
         )}
       </ModalComponent>
+      <button onClick={handleChangeLook}>Change look</button>
     </div>
   );
 };

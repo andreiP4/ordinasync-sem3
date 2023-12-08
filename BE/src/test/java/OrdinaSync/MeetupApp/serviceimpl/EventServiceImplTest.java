@@ -14,7 +14,10 @@ import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 
 import javax.naming.AuthenticationException;
+import java.time.Instant;
 import java.time.LocalDateTime;
+import java.time.temporal.ChronoUnit;
+import java.util.Date;
 import java.util.HashSet;
 
 import static org.mockito.ArgumentMatchers.any;
@@ -45,8 +48,8 @@ public class EventServiceImplTest {
     void TestCreateSuccessfulEvent() throws AuthenticationException {
         CreateEventItemRequest request = CreateEventItemRequest.builder()
                 .title("title")
-                .startTime(LocalDateTime.now().plusMinutes(10))
-                .endTime(LocalDateTime.now().plusHours(1))
+                .startTime(Date.from(Instant.now().plus(5, ChronoUnit.MINUTES)))
+                .endTime(Date.from(Instant.now().plus(1, ChronoUnit.HOURS)))
                 .location("office")
                 .build();
 

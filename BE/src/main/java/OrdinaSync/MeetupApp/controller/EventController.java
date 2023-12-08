@@ -12,7 +12,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
 import javax.naming.AuthenticationException;
-import java.time.LocalDateTime;
+import java.util.Date;
 
 @Controller
 @AllArgsConstructor
@@ -26,8 +26,8 @@ public class EventController {
     }
 
     @GetMapping
-    public ResponseEntity<GetEventItemsResponse> getEventItems (@RequestParam(name = "startTime") LocalDateTime startTime, @RequestParam(name = "endTime") LocalDateTime endTime){
+    public ResponseEntity<GetEventItemsResponse> getEventItems (@RequestParam(name = "startTime") Date startTime, @RequestParam(name = "endTime") Date endTime){
         GetEventItemsRequest request = new GetEventItemsRequest(startTime, endTime);
-        return ResponseEntity.ok(eventService.getEvents(request));
+        return ResponseEntity.ok().body(eventService.getEvents(request));
     }
 }

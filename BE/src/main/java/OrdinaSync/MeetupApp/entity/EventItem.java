@@ -6,7 +6,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.time.LocalDateTime;
+import java.util.Date;
 
 @Entity
 @Builder
@@ -29,8 +29,8 @@ public class EventItem {
     private String location;
 
     @Column
-    private LocalDateTime startTime;
+    private Date startTime;
 
     @Column
-    private LocalDateTime endTime;
+    private Date endTime;
 }

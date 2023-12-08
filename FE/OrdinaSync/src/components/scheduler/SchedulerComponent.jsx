@@ -26,18 +26,6 @@ const SchedulerComponent = ({ userId, onSelectAppointment }) => {
 
   const token = localStorage.getItem("accessToken");
 
-  const handleAppointmentClick = (event) => {
-    // Store the selected appointment information
-    setSelectedAppointment(event);
-
-    setIsModalOpen(true);
-
-    // Call the provided callback to inform the parent component (SchedulerPage)
-    if (onSelectAppointment) {
-      onSelectAppointment(event);
-    }
-  };
-
   useEffect(() => {
     if (startTime !== "" && endTime !== "") {
       if (userId === "") {
@@ -115,6 +103,18 @@ const SchedulerComponent = ({ userId, onSelectAppointment }) => {
     setSelectedAppointment(null);
   };
 
+  const handleAppointmentClick = (event) => {
+    // Store the selected appointment information
+    setSelectedAppointment(event);
+
+    setIsModalOpen(true);
+
+    // Call the provided callback to inform the parent component (SchedulerPage)
+    if (onSelectAppointment) {
+      onSelectAppointment(event);
+    }
+  };
+
   return (
     <div style={{ height: "600px" }}>
       <Calendar
@@ -147,25 +147,6 @@ const SchedulerComponent = ({ userId, onSelectAppointment }) => {
           setEndTime(end);
         }}
       />
-      {/* <ModalComponent
-        isOpen={isModalOpen}
-        onRequestClose={handleCloseModal}
-        //onAppointmentCreate={handleAppointmentCreate}
-      >
-        <AppointmentForm
-          onCreate={handleAppointmentCreate}
-          onCancel={handleCloseModal}
-        />
-      </ModalComponent>
-
-      {selectedAppointment && ( // Render AppointmentDetails only if an appointment is selected
-        <ModalComponent isOpen={isModalOpen} onRequestClose={handleCloseModal}>
-          <AppointmentDetails
-            appointment={selectedAppointment}
-            onCancel={handleCloseModal}
-          />
-        </ModalComponent>
-      )} */}
 
       <ModalComponent
         isOpen={isModalOpen}
@@ -175,7 +156,7 @@ const SchedulerComponent = ({ userId, onSelectAppointment }) => {
         {selectedAppointment ? (
           <AppointmentDetails
             appointment={selectedAppointment}
-            onCancel={handleCloseModal}
+            onClose={handleCloseModal}
           />
         ) : (
           <AppointmentForm

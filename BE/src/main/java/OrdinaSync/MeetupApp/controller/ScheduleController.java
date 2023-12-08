@@ -15,6 +15,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDateTime;
+import java.util.Date;
 
 @AllArgsConstructor
 @Controller
@@ -29,19 +30,19 @@ public class ScheduleController {
     }
 
     @GetMapping("{userId}")
-    public ResponseEntity<GetCalenderItemsResponse> getUserSchedule( @PathVariable(value = "userId") final long userId, @RequestParam(value = "startTime")LocalDateTime startTime, @RequestParam(value = "endTime") LocalDateTime endTime ){
+    public ResponseEntity<GetCalenderItemsResponse> getUserSchedule( @PathVariable(value = "userId") final long userId, @RequestParam(value = "startTime") Date startTime, @RequestParam(value = "endTime") Date endTime ){
 
         GetCalenderItemsRequest request = new GetCalenderItemsRequest(startTime, endTime);
         return ResponseEntity.ok().body(scheduleService.getUserScheduleItems(userId, request));
     }
 
     @GetMapping()
-    public ResponseEntity<GetCalenderItemsResponse> getOwnSchedule(@RequestParam(name = "startTime")LocalDateTime startTime, @RequestParam(name = "endTime") LocalDateTime endTime ) {
+    public ResponseEntity<GetCalenderItemsResponse> getOwnSchedule(@RequestParam(name = "startTime")Date startTime, @RequestParam(name = "endTime") Date endTime ) {
         GetCalenderItemsRequest request = new GetCalenderItemsRequest(startTime, endTime);
         return ResponseEntity.ok().body(scheduleService.getOwnScheduleItems(request));
     }
 
-    @PostMapping("/update")
+    @PutMapping("/update")
     public  ResponseEntity updateSchedule(@RequestBody UpdateCalenderItemRequest request){
         System.out.println("Update schedule item");
         scheduleService.updateScheduleItem(request);

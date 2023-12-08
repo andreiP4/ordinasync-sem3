@@ -1,0 +1,47 @@
+.dropdown-container {
+  position: relative;
+  display: inline-block;
+}
+
+.icon {
+  cursor: pointer;
+  font-size: 24px;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 30px; /* Adjust the distance from the icon as needed */
+  right: 0;
+  background-color: #fff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+  padding: 10px;
+  min-width: 200px;
+}
+
+.menu-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.item-description {
+  flex-grow: 1;
+  margin-right: 10px;
+}
+
+.item-buttons button {
+  margin-left: 5px;
+  padding: 5px 10px;
+  background-color: #4caf50;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* Hover effect for buttons */
+.item-buttons button:hover {
+  background-color: #45a049;
+}

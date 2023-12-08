@@ -31,9 +31,8 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
+
 class ScheduleServiceImplTest {
-
-
     @Mock
     private UserRepository userRepository;
 
@@ -56,7 +55,7 @@ class ScheduleServiceImplTest {
     }
 
     @Test
-    void createScheduleItemHappy() {
+    public void createScheduleItemHappy() {
         CreateCalenderItemRequest request = new CreateCalenderItemRequest();
         request.setTitle("title");
         request.setLocation("location");
@@ -78,7 +77,7 @@ class ScheduleServiceImplTest {
 
     @ParameterizedTest
     @ValueSource(strings = {"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", ""})
-    void createScheduleItemTitleTooLongOrEmpty(String passedInValue) {
+    public void createScheduleItemTitleTooLongOrEmpty(String passedInValue) {
 
         CreateCalenderItemRequest request = new CreateCalenderItemRequest();
         request.setTitle(passedInValue);
@@ -107,7 +106,7 @@ class ScheduleServiceImplTest {
 
     @ParameterizedTest
     @ValueSource(strings = {"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", ""})
-    void createScheduleItemLocationTooLongOrEmpty(String passedInValue) {
+    public void createScheduleItemLocationTooLongOrEmpty(String passedInValue) {
 
         CreateCalenderItemRequest request = new CreateCalenderItemRequest();
         request.setTitle("title");
@@ -133,7 +132,7 @@ class ScheduleServiceImplTest {
     }
 
     @Test
-    void createScheduleItemStartDateInPast() {
+    public void createScheduleItemStartDateInPast() {
         CreateCalenderItemRequest request = new CreateCalenderItemRequest();
         request.setTitle("title");
         request.setLocation("location");
@@ -155,7 +154,7 @@ class ScheduleServiceImplTest {
     }
 
     @Test
-    void createScheduleItemStartDateAfterEndDate() {
+    public void createScheduleItemStartDateAfterEndDate() {
         CreateCalenderItemRequest request = new CreateCalenderItemRequest();
         request.setTitle("title");
         request.setLocation("location");
@@ -176,7 +175,7 @@ class ScheduleServiceImplTest {
     }
 
     @Test
-    void createScheduleItemStartDateEqualsEndDate() {
+    public void createScheduleItemStartDateEqualsEndDate() {
 
         CreateCalenderItemRequest request = new CreateCalenderItemRequest();
         request.setTitle("title");
@@ -199,7 +198,7 @@ class ScheduleServiceImplTest {
 
 
     @Test
-    void getScheduleItemsHappy() {
+    public void getScheduleItemsHappy() {
 
         CalenderItem calenderItem = new CalenderItem();
         calenderItem.setId(1L);
@@ -239,7 +238,7 @@ class ScheduleServiceImplTest {
     }
 
     @Test
-    void getScheduleItemsNonExistentUser() {
+    public void getScheduleItemsNonExistentUser() {
 
         CalenderItem calenderItem = new CalenderItem();
         calenderItem.setId(1L);
@@ -275,7 +274,7 @@ class ScheduleServiceImplTest {
 
 
     @Test
-    void getScheduleItemsEndDateBeforeStartDate() {
+    public void getScheduleItemsEndDateBeforeStartDate() {
 
 
         CalenderItem calenderItem = new CalenderItem();
@@ -316,7 +315,7 @@ class ScheduleServiceImplTest {
 
 
     @Test
-    void getScheduleItemsEndDateEqualToStartDate() {
+    public void getScheduleItemsEndDateEqualToStartDate() {
 
 
         CalenderItem calenderItem = new CalenderItem();

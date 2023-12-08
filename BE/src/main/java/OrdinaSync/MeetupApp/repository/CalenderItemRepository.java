@@ -5,11 +5,12 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 import java.time.LocalDateTime;
+import java.util.Date;
 import java.util.List;
 
 @Repository
 public interface CalenderItemRepository extends JpaRepository<CalenderItem, Long> {
 
 
-    List<CalenderItem> getAllByStartTimeAfterAndEndTimeBeforeAndOwnerId(LocalDateTime startTime, LocalDateTime endTime, Long ownerId);
+    List<CalenderItem> getAllByStartTimeAfterAndEndTimeBeforeAndOwnerId( Date startTime, Date endTime, Long ownerId);
 }

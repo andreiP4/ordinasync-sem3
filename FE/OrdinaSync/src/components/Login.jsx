@@ -55,7 +55,7 @@ const Login = () => {
                     />
                 </div>
                 <button type="submit">Login</button>
-                <Link to="/RegisterPage">
+                <Link to="/register">
                     <button>Register</button>
                 </Link>
             </form>

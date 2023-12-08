@@ -8,18 +8,17 @@ import Header from "./components/Header.jsx";
 import 'bootstrap/dist/css/bootstrap.min.css';
 
 function App() {
-  return(
+  return (
     <div>
       <BrowserRouter>
         <Routes>
           <Route path="/" index element={<LoginPage/>}/>
           <Route path="/scheduler" element={<SchedulerPage userId={""}/>} />
-            <Route path="/RegisterPage" index element={<RegisterPage/>}/>
+          <Route path="/register" index element={<RegisterPage/>}/>
         </Routes>
       </BrowserRouter>
     </div>
-  )
-  }
-  
+  );
+}
 
-export default App
+export default App;

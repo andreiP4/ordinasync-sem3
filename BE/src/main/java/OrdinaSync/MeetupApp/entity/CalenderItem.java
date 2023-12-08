@@ -5,8 +5,8 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Date;
 
 @Entity
 @Builder
@@ -21,6 +21,7 @@ public class CalenderItem {
 
 
     @Column
+    @JoinColumn(name = "id")
     private Long ownerId;
 
     @ManyToMany
@@ -34,10 +35,10 @@ public class CalenderItem {
     private String location;
 
     @Column
-    private LocalDateTime startTime;
+    private Date startTime;
 
     @Column
-    private LocalDateTime endTime;
+    private Date endTime;
 
     // No need for explicit constructors, getters, setters, equals, hashCode, or toString
     // Lombok's @Data annotation takes care of these.

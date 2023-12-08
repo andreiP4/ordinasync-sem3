@@ -19,6 +19,8 @@ import jakarta.persistence.EntityNotFoundException;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.time.Instant;
+import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 
@@ -106,10 +108,11 @@ public class ScheduleServiceImpl implements ScheduleService {
         }
 
         //make sure startdate isnt before enddate
-        if (request.getStartTime().isAfter(request.getEndTime())) {
+        if (request.getStartTime().after(request.getEndTime())) {
             throw new DateException("START_DATE_AFTER_END_DATE");
         }
-        if (request.getStartTime().isEqual(request.getEndTime())) {
+
+        if (request.getStartTime().compareTo(request.getEndTime()) == 0) {
             throw new DateException("START_DATE_EQUAL_TO_END_DATE");
         }
 
@@ -131,10 +134,10 @@ public class ScheduleServiceImpl implements ScheduleService {
         }
 
         //make sure startdate isnt before enddate
-        if (request.getStartTime().isAfter(request.getEndTime())) {
+        if (request.getStartTime().after(request.getEndTime())) {
             throw new DateException("START_DATE_AFTER_END_DATE");
         }
-        if (request.getStartTime().isEqual(request.getEndTime())) {
+        if (request.getStartTime().compareTo(request.getEndTime()) == 0) {
             throw new DateException("START_DATE_EQUAL_TO_END_DATE");
         }
 
@@ -151,14 +154,14 @@ public class ScheduleServiceImpl implements ScheduleService {
     private void calenderItemValidator(CalenderItem calenderItem) {
 
         //check if start date is in future
-        if (calenderItem.getStartTime().isBefore(java.time.LocalDateTime.now())) {
+        if (calenderItem.getStartTime().before(Date.from(Instant.now()))) {
             throw new DateException("START_DATE_IN_PAST");
         }
         //check if start date/time is not after end date
-        if (calenderItem.getEndTime().isBefore(calenderItem.getStartTime())) {
+        if (calenderItem.getEndTime().before(calenderItem.getStartTime())) {
             throw new DateException("START_DATE_AFTER_END_DATE");
         }
-        if (calenderItem.getEndTime().isEqual(calenderItem.getStartTime())) {
+        if (calenderItem.getEndTime().compareTo(calenderItem.getStartTime()) == 0) {
             throw new DateException("START_DATE_EQUALS_END_DATE");
         }
         //check if title is not empty or null

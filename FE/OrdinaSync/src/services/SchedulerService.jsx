@@ -39,9 +39,9 @@ const SchedulerService = {
         }
     },
 
-    postSchedule: async (data, token) =>{
+    postSchedule: async (scheduleData, token) =>{
         try{
-          const response = await axios.post(`${BASE_URL}/schedule/create`, data, {
+          const response = await axios.post(`${BASE_URL}/schedule/create`, scheduleData, {
             headers : {
               'Authorization': `Bearer ${token}`
             }

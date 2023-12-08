@@ -8,7 +8,7 @@ import Header from "./components/Header.jsx";
 import 'bootstrap/dist/css/bootstrap.min.css';
 
 function App() {
-  return(
+  return (
     <div>
       <BrowserRouter>
         <Routes>
@@ -18,8 +18,7 @@ function App() {
         </Routes>
       </BrowserRouter>
     </div>
-  )
-  }
-  
+  );
+}
 
-export default App
+export default App;

@@ -3,6 +3,7 @@ package OrdinaSync.MeetupApp.request;
 import lombok.*;
 
 import java.time.LocalDateTime;
+import java.util.Date;
 
 @Data
 @Builder
@@ -14,7 +15,7 @@ public class CreateCalenderItemRequest {
 
     private String location;
 
-    private LocalDateTime startTime;
+    private Date startTime;
 
-    private LocalDateTime endTime;
+    private Date endTime;
 }

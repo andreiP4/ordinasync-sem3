@@ -6,19 +6,23 @@ import OrdinaSync.MeetupApp.entity.UserEntity;
 import OrdinaSync.MeetupApp.repository.CalenderItemRepository;
 import OrdinaSync.MeetupApp.repository.UserRepository;
 import OrdinaSync.MeetupApp.request.CreateCalenderItemRequest;
+import OrdinaSync.MeetupApp.request.JoinCalenderItemRequest;
 import OrdinaSync.MeetupApp.request.UpdateCalenderItemRequest;
 import OrdinaSync.MeetupApp.request.GetCalenderItemsRequest;
 import OrdinaSync.MeetupApp.response.CreateCalenderItemResponse;
+import OrdinaSync.MeetupApp.response.JoinCalenderItemResponse;
 import OrdinaSync.MeetupApp.response.UpdateCalenderItemResponse;
 import OrdinaSync.MeetupApp.response.GetCalenderItemsResponse;
 import OrdinaSync.MeetupApp.service.ScheduleService;
 import OrdinaSync.MeetupApp.serviceimpl.exception.ArgumentLengthException;
+import OrdinaSync.MeetupApp.serviceimpl.exception.CalenderException;
 import OrdinaSync.MeetupApp.serviceimpl.exception.DateException;
 import OrdinaSync.MeetupApp.serviceimpl.exception.UnauthorizedDataAccessException;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.time.Instant;
 import java.util.Date;
 import java.util.List;
@@ -50,6 +54,7 @@ public class ScheduleServiceImpl implements ScheduleService {
         CalenderItem calenderItem = CalenderItem.builder()
                 .title(request.getTitle())
                 .ownerId(requestAccessToken.getUserId())
+                .attendees(List.of(userEntity.get()))
                 .location(request.getLocation())
                 .startTime(request.getStartTime())
                 .endTime(request.getEndTime())
@@ -116,6 +121,7 @@ public class ScheduleServiceImpl implements ScheduleService {
             throw new DateException("START_DATE_EQUAL_TO_END_DATE");
         }
 
+
         //get the calenderItems
         List<CalenderItem> calenderItems = calenderItemRepository.getAllByStartTimeAfterAndEndTimeBeforeAndOwnerId(request.getStartTime(), request.getEndTime(), requestAccessToken.getUserId());
 
@@ -147,6 +153,41 @@ public class ScheduleServiceImpl implements ScheduleService {
         //build the response
         return GetCalenderItemsResponse.builder()
                 .calenderItems(calenderItems)
+                .build();
+    }
+
+    @Override
+    public JoinCalenderItemResponse joinCalenderItem(JoinCalenderItemRequest request) {
+
+        //make sure the user that is being added is the user submitting the request
+        if (requestAccessToken.getUserId() != request.getUserid()) {
+            throw new UnauthorizedDataAccessException("NOT_OWN_CALENDAR");
+        }
+        //get the user
+        Optional<UserEntity> userEntity = userRepository.findById(requestAccessToken.getUserId());
+        if (userEntity.isEmpty()) {
+            throw new EntityNotFoundException("USER_NOT_FOUND");
+        }
+
+        //get the calenderItem
+        Optional<CalenderItem> calenderItem = calenderItemRepository.findById(request.getCalenderItemId());
+        if (calenderItem.isEmpty()) {
+            throw new EntityNotFoundException("CALENDAR_ITEM_NOT_FOUND");
+        }
+
+        //make sure the user is not already in the calenderItem
+        if (calenderItem.get().getAttendees().contains(userEntity.get())) {
+            throw new CalenderException("USER_ALREADY_IN_CALENDAR_ITEM");
+        }
+
+        //add the user to the calenderItem
+        List<UserEntity> attendees = new ArrayList<>(calenderItem.get().getAttendees());
+        attendees.add(userEntity.get());
+        calenderItem.get().setAttendees(attendees);
+        calenderItemRepository.save(calenderItem.get());
+
+        return JoinCalenderItemResponse.builder()
+                .message("JOINED")
                 .build();
     }
 

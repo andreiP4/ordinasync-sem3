@@ -10,9 +10,10 @@
   border-radius: 10px; /* Rounded corners */
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Box shadow for a subtle lift */
   position: absolute; /* Set the position to absolute */
-  top: 50%; /* Center the form vertically */
-  left: 50%; /* Center the form horizontally */
-  transform: translate(-50%, -50%); /* Adjust for centering */
+  top: 100%; /* Center the form vertically */
+  left: 37%; /* Center the form horizontally */
+  /* transform: translate(-50%, -50%); Adjust for centering */
+  color: #fff;
 }
 
 .card {

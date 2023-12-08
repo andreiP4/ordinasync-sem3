@@ -7,6 +7,7 @@ const InvitationComponent = () => {
 
     const [invitations, setInvitations] = useState([]);
     const [sentOrReceived, setSentOrReceived] = useState(false);
+    const [isDropdownOpen, setDropdownOpen] = useState(false);
 
     useEffect(() => {
         if (sentOrReceived) {
@@ -15,16 +16,19 @@ const InvitationComponent = () => {
         }
         else {
             InvitationService.getInvitations(token)
-        .then((response) => setInvitations(response.data.invitations))
+            .then((response) => setInvitations(response.data.invitations))
         }
     },[sentOrReceived])
 
+    const toggleDropdown = () => {
+        setDropdownOpen(!isDropdownOpen);
+    };
+
     const handleFilter = () => {
         setSentOrReceived(!sentOrReceived)
-    }
+    };
 
     const handleResponse = (id, status) => {
-        console.log("SUGI PULA REACT")
         let data = JSON.parse(`{"id": ${id}, "status": "${status}"}`)
         InvitationService.updateInvitation(token, data)
         .then(() => {
@@ -37,15 +41,37 @@ const InvitationComponent = () => {
             .then((response) => setInvitations(response.data.invitations))
             }
         })
-    }
+    };
 
     return (
-        <div>
-          <h3>Notifications<br/><span>{invitations.length} unread</span></h3>
+        <div>          
+            <div>
+                {sentOrReceived ? (
+                    <h3>You have sent {invitations.length} notifications</h3>
+                ) : (
+                    <h3>You have received {invitations.length} notifications</h3>
+                )
+                }
+            </div>
             <div>
                 <button onClick={handleFilter}>{sentOrReceived ? "Received" : "Sent"}</button>
             </div>
-            {invitations.length > 0 ? 
+            <div>
+                {invitations.map((item) => {
+                    return (<div className="menu-item">
+                        <div className="item-description">
+                            {item.sender.username} invited you to {item.event.title}
+                        </div>
+                        <div className="item-buttons">
+                            <button onClick={() => handleResponse(item.id, "ACCEPTED")}>Accept</button>
+                            <button onClick={() => handleResponse(item.id, "REJECTED")}>Decline</button>
+                        </div>
+                    </div>)
+                })
+                }
+            </div>
+            
+            {/* {invitations.length > 0 ? 
             <div>
                 <ul>{invitations
                 .map((item) => {
@@ -58,8 +84,7 @@ const InvitationComponent = () => {
                 }   
                 </ul>
             </div>
-            : <></>}
-
+            : <></>} */}
         </div>
     )
 };

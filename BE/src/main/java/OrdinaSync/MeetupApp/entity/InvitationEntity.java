@@ -19,14 +19,15 @@ public class InvitationEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @ManyToOne
     @JoinColumn(name = "sender_id")
-    private Long senderId;
-
+    private UserEntity sender;
+    @ManyToOne
     @JoinColumn(name = "receiver_id")
-    private Long receiverId;
-
+    private UserEntity receiver;
+    @ManyToOne
     @JoinColumn(name = "event_id")
-    private Long eventId;
+    private CalenderItem event;
 
     @Column
     @NotNull

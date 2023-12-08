@@ -26,6 +26,8 @@ public class UserEntity {
 
     @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
     @JoinColumn(name = "user_id")
+    @ToString.Exclude
+    @JsonIgnore
     private Set<UserRoleEntity> userRoles;
 
 }

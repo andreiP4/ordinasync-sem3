@@ -51,9 +51,9 @@ public class InvitationServiceImpl implements InvitationService {
         }
 
         InvitationEntity invitation = InvitationEntity.builder()
-                .senderId(sender.get().getId())
-                .receiverId(receiver.get().getId())
-                .eventId(calenderItem.get().getId())
+                .sender(sender.get())
+                .receiver(receiver.get())
+                .event(calenderItem.get())
                 .status(StatusEnum.PENDING)
                 .build();
 
@@ -73,7 +73,7 @@ public class InvitationServiceImpl implements InvitationService {
         if (invitation.isEmpty()) {
             throw new EntityNotFoundException("INVITATION_NOT_FOUND");
         }
-        if (userEntity.get().getId() != invitation.get().getReceiverId()) {
+        if (userEntity.get().getId() != invitation.get().getReceiver().getId()) {
             throw new UnauthorizedDataAccessException("NOT_OWN_INVITATION");
         }
         if (request.getStatus() != StatusEnum.ACCEPTED && request.getStatus() != StatusEnum.REJECTED) {

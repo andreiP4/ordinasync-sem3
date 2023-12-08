@@ -224,9 +224,9 @@ class InvitationServiceImplTest {
 
         InvitationEntity invitation = new InvitationEntity();
         invitation.setId(1L);
-        invitation.setSenderId(1L);
-        invitation.setReceiverId(2L);
-        invitation.setEventId(1L);
+        invitation.setSender(sender);
+        invitation.setReceiver(receiver);
+        invitation.setEvent(calendar);
         invitation.setStatus(StatusEnum.PENDING);
 
         when(requestAccessToken.getUserId()).thenReturn(2L);
@@ -267,9 +267,9 @@ class InvitationServiceImplTest {
 
         InvitationEntity invitation = new InvitationEntity();
         invitation.setId(1L);
-        invitation.setSenderId(1L);
-        invitation.setReceiverId(2L);
-        invitation.setEventId(1L);
+        invitation.setSender(sender);
+        invitation.setReceiver(receiver);
+        invitation.setEvent(calendar);
         invitation.setStatus(StatusEnum.PENDING);
 
         when(requestAccessToken.getUserId()).thenReturn(1L);
@@ -384,9 +384,9 @@ class InvitationServiceImplTest {
 
         InvitationEntity invitation = new InvitationEntity();
         invitation.setId(1L);
-        invitation.setSenderId(1L);
-        invitation.setReceiverId(2L);
-        invitation.setEventId(1L);
+        invitation.setSender(sender);
+        invitation.setReceiver(receiver);
+        invitation.setEvent(calendar);
         invitation.setStatus(StatusEnum.PENDING);
 
         when(invitationRepository.findById(1L)).thenReturn(Optional.of(invitation));
@@ -477,9 +477,9 @@ class InvitationServiceImplTest {
 
         InvitationEntity invitation = new InvitationEntity();
         invitation.setId(1L);
-        invitation.setSenderId(1L);
-        invitation.setReceiverId(2L);
-        invitation.setEventId(1L);
+        invitation.setSender(sender);
+        invitation.setReceiver(receiver);
+        invitation.setEvent(calendar);
         invitation.setStatus(StatusEnum.PENDING);
 
         when(invitationRepository.findById(1L)).thenReturn(Optional.of(invitation));

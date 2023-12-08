@@ -1,6 +1,5 @@
 package OrdinaSync.MeetupApp.serviceimpl;
 
-import OrdinaSync.MeetupApp.config.security.auth.token.AccessToken;
 import OrdinaSync.MeetupApp.config.security.auth.token.impl.AccessTokenEncoderDecoderImpl;
 import OrdinaSync.MeetupApp.entity.UserEntity;
 import OrdinaSync.MeetupApp.repository.UserRepository;
@@ -32,8 +31,6 @@ class AuthServiceImplTest {
     private PasswordEncoder passwordEncoder;
     @Mock
     private AccessTokenEncoderDecoderImpl accessTokenEncoder;
-    @Mock
-    private AccessToken requestAccessToken;
 
     private AutoCloseable autoCloseable;
 
@@ -74,9 +71,7 @@ class AuthServiceImplTest {
         registerRequest.setUsername("username");
         registerRequest.setPassword(password);
         //act
-        ArgumentLengthException exception = assertThrows(ArgumentLengthException.class, () -> {
-            authService.register(registerRequest);
-        });
+        ArgumentLengthException exception = assertThrows(ArgumentLengthException.class, () -> authService.register(registerRequest));
         //assert
         verify(userRepository, never()).save(any(UserEntity.class));
         if (password.length() > 100) {
@@ -98,9 +93,7 @@ class AuthServiceImplTest {
         registerRequest.setUsername(username);
         registerRequest.setPassword("password");
 
-        ArgumentLengthException exception = assertThrows(ArgumentLengthException.class, () -> {
-            authService.register(registerRequest);
-        });
+        ArgumentLengthException exception = assertThrows(ArgumentLengthException.class, () -> authService.register(registerRequest));
         //assert
         verify(userRepository, never()).save(any(UserEntity.class));
         if (username.length() > 50) {

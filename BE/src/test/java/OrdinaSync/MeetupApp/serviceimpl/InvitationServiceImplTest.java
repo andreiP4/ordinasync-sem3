@@ -17,8 +17,9 @@ import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 
-import javax.swing.text.html.parser.Entity;
-import java.time.LocalDateTime;
+import java.time.Instant;
+import java.time.temporal.ChronoUnit;
+import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
@@ -71,8 +72,8 @@ class InvitationServiceImplTest {
         calendar.setOwnerId(sender.getId());
         calendar.setTitle("Meeting");
         calendar.setLocation("Office 1");
-        calendar.setStartTime(LocalDateTime.now().plusMinutes(5));
-        calendar.setEndTime(LocalDateTime.now().plusMinutes(65));
+        calendar.setStartTime(Date.from(Instant.now().plus(5, ChronoUnit.MINUTES)));
+        calendar.setEndTime(Date.from(Instant.now().plus(35, ChronoUnit.MINUTES)));
 
         when(requestAccessToken.getUserId()).thenReturn(1L);
         when(userRepository.findById(1L)).thenReturn(Optional.of(sender));
@@ -110,8 +111,8 @@ class InvitationServiceImplTest {
         calendar.setOwnerId(sender.getId());
         calendar.setTitle("Meeting");
         calendar.setLocation("Office 1");
-        calendar.setStartTime(LocalDateTime.now().plusMinutes(5));
-        calendar.setEndTime(LocalDateTime.now().plusMinutes(65));
+        calendar.setStartTime(Date.from(Instant.now().plus(5, ChronoUnit.MINUTES)));
+        calendar.setEndTime(Date.from(Instant.now().plus(35, ChronoUnit.MINUTES)));
 
         when(requestAccessToken.getUserId()).thenReturn(null);
         when(userRepository.findById(1L)).thenReturn(Optional.of(sender));
@@ -124,9 +125,7 @@ class InvitationServiceImplTest {
                 .event(calendar)
                 .build();
 
-        EntityNotFoundException exception = assertThrows(EntityNotFoundException.class, () -> {
-            invitationService.createInvitation(request);
-        });
+        EntityNotFoundException exception = assertThrows(EntityNotFoundException.class, () -> invitationService.createInvitation(request));
         verify(invitationRepository, never()).save(any());
     }
 
@@ -145,8 +144,8 @@ class InvitationServiceImplTest {
         calendar.setOwnerId(sender.getId());
         calendar.setTitle("Meeting");
         calendar.setLocation("Office 1");
-        calendar.setStartTime(LocalDateTime.now().plusMinutes(5));
-        calendar.setEndTime(LocalDateTime.now().plusMinutes(65));
+        calendar.setStartTime(Date.from(Instant.now().plus(5, ChronoUnit.MINUTES)));
+        calendar.setEndTime(Date.from(Instant.now().plus(35, ChronoUnit.MINUTES)));
 
         when(requestAccessToken.getUserId()).thenReturn(1L);
         when(userRepository.findById(1L)).thenReturn(Optional.of(sender));
@@ -158,9 +157,7 @@ class InvitationServiceImplTest {
                 .event(calendar)
                 .build();
 
-        EntityNotFoundException exception = assertThrows(EntityNotFoundException.class, () -> {
-            invitationService.createInvitation(request);
-        });
+        EntityNotFoundException exception = assertThrows(EntityNotFoundException.class, () -> invitationService.createInvitation(request));
         verify(invitationRepository, never()).save(any());
     }
 
@@ -192,9 +189,7 @@ class InvitationServiceImplTest {
                 .event(calendar)
                 .build();
 
-        EntityNotFoundException exception = assertThrows(EntityNotFoundException.class, () -> {
-            invitationService.createInvitation(request);
-        });
+        EntityNotFoundException exception = assertThrows(EntityNotFoundException.class, () -> invitationService.createInvitation(request));
         verify(invitationRepository, never()).save(any());
     }
 
@@ -219,8 +214,8 @@ class InvitationServiceImplTest {
         calendar.setOwnerId(sender.getId());
         calendar.setTitle("Meeting");
         calendar.setLocation("Office 1");
-        calendar.setStartTime(LocalDateTime.now().plusMinutes(5));
-        calendar.setEndTime(LocalDateTime.now().plusMinutes(65));
+        calendar.setStartTime(Date.from(Instant.now().plus(5, ChronoUnit.MINUTES)));
+        calendar.setEndTime(Date.from(Instant.now().plus(35, ChronoUnit.MINUTES)));
 
         InvitationEntity invitation = new InvitationEntity();
         invitation.setId(1L);
@@ -262,8 +257,8 @@ class InvitationServiceImplTest {
         calendar.setOwnerId(sender.getId());
         calendar.setTitle("Meeting");
         calendar.setLocation("Office 1");
-        calendar.setStartTime(LocalDateTime.now().plusMinutes(5));
-        calendar.setEndTime(LocalDateTime.now().plusMinutes(65));
+        calendar.setStartTime(Date.from(Instant.now().plus(5, ChronoUnit.MINUTES)));
+        calendar.setEndTime(Date.from(Instant.now().plus(35, ChronoUnit.MINUTES)));
 
         InvitationEntity invitation = new InvitationEntity();
         invitation.setId(1L);
@@ -304,8 +299,8 @@ class InvitationServiceImplTest {
         calendar.setOwnerId(sender.getId());
         calendar.setTitle("Meeting");
         calendar.setLocation("Office 1");
-        calendar.setStartTime(LocalDateTime.now().plusMinutes(5));
-        calendar.setEndTime(LocalDateTime.now().plusMinutes(65));
+        calendar.setStartTime(Date.from(Instant.now().plus(5, ChronoUnit.MINUTES)));
+        calendar.setEndTime(Date.from(Instant.now().plus(35, ChronoUnit.MINUTES)));
 
         when(requestAccessToken.getUserId()).thenReturn(2L);
         when(userRepository.findById(2L)).thenReturn(Optional.of(receiver));
@@ -339,8 +334,8 @@ class InvitationServiceImplTest {
         calendar.setOwnerId(sender.getId());
         calendar.setTitle("Meeting");
         calendar.setLocation("Office 1");
-        calendar.setStartTime(LocalDateTime.now().plusMinutes(5));
-        calendar.setEndTime(LocalDateTime.now().plusMinutes(65));
+        calendar.setStartTime(Date.from(Instant.now().plus(5, ChronoUnit.MINUTES)));
+        calendar.setEndTime(Date.from(Instant.now().plus(35, ChronoUnit.MINUTES)));
 
         when(requestAccessToken.getUserId()).thenReturn(1L);
         when(userRepository.findById(1L)).thenReturn(Optional.of(sender));
@@ -374,8 +369,8 @@ class InvitationServiceImplTest {
         calendar.setOwnerId(sender.getId());
         calendar.setTitle("Meeting");
         calendar.setLocation("Office 1");
-        calendar.setStartTime(LocalDateTime.now().plusMinutes(5));
-        calendar.setEndTime(LocalDateTime.now().plusMinutes(65));
+        calendar.setStartTime(Date.from(Instant.now().plus(5, ChronoUnit.MINUTES)));
+        calendar.setEndTime(Date.from(Instant.now().plus(35, ChronoUnit.MINUTES)));
 
         when(requestAccessToken.getUserId()).thenReturn(2L);
         when(userRepository.findById(1L)).thenReturn(Optional.of(sender));
@@ -422,15 +417,13 @@ class InvitationServiceImplTest {
         calendar.setOwnerId(sender.getId());
         calendar.setTitle("Meeting");
         calendar.setLocation("Office 1");
-        calendar.setStartTime(LocalDateTime.now().plusMinutes(5));
-        calendar.setEndTime(LocalDateTime.now().plusMinutes(65));
+        calendar.setStartTime(Date.from(Instant.now().plus(5, ChronoUnit.MINUTES)));
+        calendar.setEndTime(Date.from(Instant.now().plus(35, ChronoUnit.MINUTES)));
 
         when(requestAccessToken.getUserId()).thenReturn(2L);
         when(userRepository.findById(1L)).thenReturn(Optional.of(sender));
         when(userRepository.findById(2L)).thenReturn(Optional.of(receiver));
         when(calenderItemRepository.findById(any())).thenReturn(Optional.of(calendar));
-
-        InvitationEntity invitation = new InvitationEntity();
 
         when(invitationRepository.findById(1L)).thenReturn(Optional.empty());
 
@@ -439,9 +432,7 @@ class InvitationServiceImplTest {
                 .status(StatusEnum.ACCEPTED)
                 .build();
 
-        EntityNotFoundException exception = assertThrows(EntityNotFoundException.class, () -> {
-            invitationService.updateInvitation(updateRequest);
-        });
+        EntityNotFoundException exception = assertThrows(EntityNotFoundException.class, () -> invitationService.updateInvitation(updateRequest));
 
         verify(invitationRepository, never()).save(any());
     }
@@ -467,8 +458,8 @@ class InvitationServiceImplTest {
         calendar.setOwnerId(sender.getId());
         calendar.setTitle("Meeting");
         calendar.setLocation("Office 1");
-        calendar.setStartTime(LocalDateTime.now().plusMinutes(5));
-        calendar.setEndTime(LocalDateTime.now().plusMinutes(65));
+        calendar.setStartTime(Date.from(Instant.now().plus(5, ChronoUnit.MINUTES)));
+        calendar.setEndTime(Date.from(Instant.now().plus(35, ChronoUnit.MINUTES)));
 
         when(requestAccessToken.getUserId()).thenReturn(2L);
         when(userRepository.findById(1L)).thenReturn(Optional.of(sender));
@@ -489,9 +480,7 @@ class InvitationServiceImplTest {
                 .status(null)
                 .build();
 
-        InvalidArgumentException exception = assertThrows(InvalidArgumentException.class, () -> {
-            invitationService.updateInvitation(updateRequest);
-        });
+        InvalidArgumentException exception = assertThrows(InvalidArgumentException.class, () -> invitationService.updateInvitation(updateRequest));
 
         verify(invitationRepository, never()).save(any());
     }

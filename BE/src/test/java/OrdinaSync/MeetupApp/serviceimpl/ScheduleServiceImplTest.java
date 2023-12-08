@@ -22,8 +22,9 @@ import org.junit.jupiter.params.provider.ValueSource;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 
-import java.time.LocalDateTime;
-import java.util.HashSet;
+import java.time.Instant;
+import java.time.temporal.ChronoUnit;
+import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 
@@ -59,8 +60,8 @@ class ScheduleServiceImplTest {
         CreateCalenderItemRequest request = new CreateCalenderItemRequest();
         request.setTitle("title");
         request.setLocation("location");
-        request.setStartTime(LocalDateTime.now().plusMinutes(10));
-        request.setEndTime(LocalDateTime.now().plusHours(1));
+        request.setStartTime(Date.from(Instant.now().plus(5, ChronoUnit.MINUTES)));
+        request.setEndTime(Date.from(Instant.now().plus(35,ChronoUnit.MINUTES)));
         UserEntity userEntity = new UserEntity();
         userEntity.setId(1L);
         userEntity.setUsername("username");
@@ -82,8 +83,8 @@ class ScheduleServiceImplTest {
         CreateCalenderItemRequest request = new CreateCalenderItemRequest();
         request.setTitle(passedInValue);
         request.setLocation("location");
-        request.setStartTime(LocalDateTime.now().plusMinutes(10));
-        request.setEndTime(LocalDateTime.now().plusHours(1));
+        request.setStartTime(Date.from(Instant.now().plus(5, ChronoUnit.MINUTES)));
+        request.setEndTime(Date.from(Instant.now().plus(35,ChronoUnit.MINUTES)));
         UserEntity userEntity = new UserEntity();
         userEntity.setId(1L);
         userEntity.setUsername("username");
@@ -92,9 +93,7 @@ class ScheduleServiceImplTest {
         when(userRepository.findById(any())).thenReturn(java.util.Optional.of(userEntity));
         when(requestAccessToken.getUserId()).thenReturn(1L);
 
-        ArgumentLengthException exception = assertThrows(ArgumentLengthException.class, () -> {
-            scheduleService.createScheduleItem(request);
-        });
+        ArgumentLengthException exception = assertThrows(ArgumentLengthException.class, () -> scheduleService.createScheduleItem(request));
         //assert
         verify(calenderItemRepository, never()).save(any(CalenderItem.class));
         if (passedInValue.length() > 100) {
@@ -111,8 +110,8 @@ class ScheduleServiceImplTest {
         CreateCalenderItemRequest request = new CreateCalenderItemRequest();
         request.setTitle("title");
         request.setLocation(passedInValue);
-        request.setStartTime(LocalDateTime.now().plusMinutes(10));
-        request.setEndTime(LocalDateTime.now().plusHours(1));
+        request.setStartTime(Date.from(Instant.now().plus(5, ChronoUnit.MINUTES)));
+        request.setEndTime(Date.from(Instant.now().plus(35,ChronoUnit.MINUTES)));
         UserEntity userEntity = new UserEntity();
         userEntity.setId(1L);
         userEntity.setUsername("username");
@@ -136,8 +135,8 @@ class ScheduleServiceImplTest {
         CreateCalenderItemRequest request = new CreateCalenderItemRequest();
         request.setTitle("title");
         request.setLocation("location");
-        request.setStartTime(LocalDateTime.now().minusDays(10));
-        request.setEndTime(LocalDateTime.now().plusHours(1).minusDays(10));
+        request.setStartTime(Date.from(Instant.now().minus(10, ChronoUnit.DAYS)));
+        request.setEndTime(Date.from(Instant.now().minus(10, ChronoUnit.DAYS).plus(1, ChronoUnit.HOURS)));
         UserEntity userEntity = new UserEntity();
         userEntity.setId(1L);
         userEntity.setUsername("username");
@@ -158,8 +157,8 @@ class ScheduleServiceImplTest {
         CreateCalenderItemRequest request = new CreateCalenderItemRequest();
         request.setTitle("title");
         request.setLocation("location");
-        request.setStartTime(LocalDateTime.now().plusHours(2));
-        request.setEndTime(LocalDateTime.now().plusHours(1));
+        request.setStartTime(Date.from(Instant.now().plus(2, ChronoUnit.HOURS)));
+        request.setEndTime(Date.from(Instant.now().plus(1, ChronoUnit.HOURS)));
         UserEntity userEntity = new UserEntity();
         userEntity.setId(1L);
         userEntity.setUsername("username");
@@ -180,8 +179,8 @@ class ScheduleServiceImplTest {
         CreateCalenderItemRequest request = new CreateCalenderItemRequest();
         request.setTitle("title");
         request.setLocation("location");
-        request.setStartTime(LocalDateTime.now().plusHours(2));
-        request.setEndTime(LocalDateTime.now().plusHours(2));
+        request.setStartTime(Date.from(Instant.now().plus(1, ChronoUnit.HOURS)));
+        request.setEndTime(Date.from(Instant.now().plus(1, ChronoUnit.HOURS)));
         UserEntity userEntity = new UserEntity();
         userEntity.setId(1L);
         userEntity.setUsername("username");
@@ -204,8 +203,8 @@ class ScheduleServiceImplTest {
         calenderItem.setId(1L);
         calenderItem.setTitle("title");
         calenderItem.setLocation("location");
-        calenderItem.setStartTime(LocalDateTime.now().plusMinutes(10));
-        calenderItem.setEndTime(LocalDateTime.now().plusHours(1));
+        calenderItem.setStartTime(Date.from(Instant.now().plus(5, ChronoUnit.MINUTES)));
+        calenderItem.setEndTime(Date.from(Instant.now().plus(35, ChronoUnit.MINUTES)));
         calenderItem.setOwnerId(1L);
 
 
@@ -213,8 +212,8 @@ class ScheduleServiceImplTest {
         calenderItem2.setId(2L);
         calenderItem2.setTitle("title 2");
         calenderItem2.setLocation("location 2");
-        calenderItem2.setStartTime(LocalDateTime.now().plusMinutes(100));
-        calenderItem2.setEndTime(LocalDateTime.now().plusHours(3));
+        calenderItem2.setStartTime(Date.from(Instant.now().plus(100, ChronoUnit.MINUTES)));
+        calenderItem2.setEndTime(Date.from(Instant.now().plus(160, ChronoUnit.MINUTES)));
         calenderItem2.setOwnerId(1L);
 
         UserEntity userEntity = new UserEntity();
@@ -227,8 +226,8 @@ class ScheduleServiceImplTest {
         when(calenderItemRepository.getAllByStartTimeAfterAndEndTimeBeforeAndOwnerId(any(), any(), any())).thenReturn(java.util.List.of(calenderItem, calenderItem2));
 
         GetCalenderItemsRequest request = new GetCalenderItemsRequest();
-        request.setStartTime(LocalDateTime.now().minusDays(1));
-        request.setEndTime(LocalDateTime.now().plusDays(1));
+        request.setStartTime(Date.from(Instant.now().minus(1, ChronoUnit.DAYS)));
+        request.setEndTime(Date.from(Instant.now().plus(1, ChronoUnit.DAYS)));
         GetCalenderItemsResponse response = scheduleService.getUserScheduleItems(1L, request);
 
         verify(calenderItemRepository, atMostOnce()).getAllByStartTimeAfterAndEndTimeBeforeAndOwnerId(any(), any(), any());
@@ -244,8 +243,8 @@ class ScheduleServiceImplTest {
         calenderItem.setId(1L);
         calenderItem.setTitle("title");
         calenderItem.setLocation("location");
-        calenderItem.setStartTime(LocalDateTime.now().plusMinutes(10));
-        calenderItem.setEndTime(LocalDateTime.now().plusHours(1));
+        calenderItem.setStartTime(Date.from(Instant.now().plus(5, ChronoUnit.MINUTES)));
+        calenderItem.setEndTime(Date.from(Instant.now().plus(35, ChronoUnit.MINUTES)));
         calenderItem.setOwnerId(1L);
 
 
@@ -253,15 +252,15 @@ class ScheduleServiceImplTest {
         calenderItem2.setId(2L);
         calenderItem2.setTitle("title 2");
         calenderItem2.setLocation("location 2");
-        calenderItem2.setStartTime(LocalDateTime.now().plusMinutes(100));
-        calenderItem2.setEndTime(LocalDateTime.now().plusHours(3));
+        calenderItem2.setStartTime(Date.from(Instant.now().plus(100, ChronoUnit.MINUTES)));
+        calenderItem2.setEndTime(Date.from(Instant.now().plus(160, ChronoUnit.MINUTES)));
         calenderItem2.setOwnerId(1L);
 
         when(userRepository.findById(any())).thenReturn(java.util.Optional.empty());
 
         GetCalenderItemsRequest request = new GetCalenderItemsRequest();
-        request.setStartTime(LocalDateTime.now().minusDays(1));
-        request.setEndTime(LocalDateTime.now().plusDays(1));
+        request.setStartTime(Date.from(Instant.now().minus(1, ChronoUnit.DAYS)));
+        request.setEndTime(Date.from(Instant.now().plus(1, ChronoUnit.DAYS)));
 
 
 
@@ -281,8 +280,8 @@ class ScheduleServiceImplTest {
         calenderItem.setId(1L);
         calenderItem.setTitle("title");
         calenderItem.setLocation("location");
-        calenderItem.setStartTime(LocalDateTime.now().plusMinutes(10));
-        calenderItem.setEndTime(LocalDateTime.now().plusHours(1));
+        calenderItem.setStartTime(Date.from(Instant.now().plus(5, ChronoUnit.MINUTES)));
+        calenderItem.setEndTime(Date.from(Instant.now().plus(35, ChronoUnit.MINUTES)));
         calenderItem.setOwnerId(1L);
 
 
@@ -290,8 +289,8 @@ class ScheduleServiceImplTest {
         calenderItem2.setId(2L);
         calenderItem2.setTitle("title 2");
         calenderItem2.setLocation("location 2");
-        calenderItem2.setStartTime(LocalDateTime.now().plusMinutes(100));
-        calenderItem2.setEndTime(LocalDateTime.now().plusHours(3));
+        calenderItem2.setStartTime(Date.from(Instant.now().plus(100, ChronoUnit.MINUTES)));
+        calenderItem2.setEndTime(Date.from(Instant.now().plus(160, ChronoUnit.MINUTES)));
         calenderItem2.setOwnerId(1L);
 
         UserEntity userEntity = new UserEntity();
@@ -304,8 +303,8 @@ class ScheduleServiceImplTest {
 
 
         GetCalenderItemsRequest request = new GetCalenderItemsRequest();
-        request.setStartTime(LocalDateTime.now().minusDays(1));
-        request.setEndTime(LocalDateTime.now().minusDays(2));
+        request.setStartTime(Date.from(Instant.now().minus(1, ChronoUnit.DAYS)));
+        request.setEndTime(Date.from(Instant.now().minus(2, ChronoUnit.DAYS)));
 
         DateException exception = assertThrows(DateException.class, () -> scheduleService.getUserScheduleItems(1L, request));
 
@@ -322,8 +321,8 @@ class ScheduleServiceImplTest {
         calenderItem.setId(1L);
         calenderItem.setTitle("title");
         calenderItem.setLocation("location");
-        calenderItem.setStartTime(LocalDateTime.now().plusMinutes(10));
-        calenderItem.setEndTime(LocalDateTime.now().plusHours(1));
+        calenderItem.setStartTime(Date.from(Instant.now().plus(5, ChronoUnit.MINUTES)));
+        calenderItem.setEndTime(Date.from(Instant.now().plus(35, ChronoUnit.MINUTES)));
         calenderItem.setOwnerId(1L);
 
 
@@ -331,8 +330,8 @@ class ScheduleServiceImplTest {
         calenderItem2.setId(2L);
         calenderItem2.setTitle("title 2");
         calenderItem2.setLocation("location 2");
-        calenderItem2.setStartTime(LocalDateTime.now().plusMinutes(100));
-        calenderItem2.setEndTime(LocalDateTime.now().plusHours(3));
+        calenderItem2.setStartTime(Date.from(Instant.now().plus(100, ChronoUnit.MINUTES)));
+        calenderItem2.setEndTime(Date.from(Instant.now().plus(160, ChronoUnit.MINUTES)));
         calenderItem2.setOwnerId(1L);
 
         UserEntity userEntity = new UserEntity();
@@ -345,8 +344,8 @@ class ScheduleServiceImplTest {
 
 
         GetCalenderItemsRequest request = new GetCalenderItemsRequest();
-        request.setStartTime(LocalDateTime.now().minusDays(1));
-        request.setEndTime(LocalDateTime.now().minusDays(1));
+        request.setStartTime(Date.from(Instant.now().minus(1, ChronoUnit.DAYS)));
+        request.setEndTime(Date.from(Instant.now().minus(1, ChronoUnit.DAYS)));
 
         DateException exception = assertThrows(DateException.class, () -> scheduleService.getUserScheduleItems(1L, request));
 
@@ -374,8 +373,8 @@ class ScheduleServiceImplTest {
         calenderItem.setId(1L);
         calenderItem.setTitle("title");
         calenderItem.setLocation("location");
-        calenderItem.setStartTime(LocalDateTime.now().plusMinutes(10));
-        calenderItem.setEndTime(LocalDateTime.now().plusHours(1));
+        calenderItem.setStartTime(Date.from(Instant.now().plus(5, ChronoUnit.MINUTES)));
+        calenderItem.setEndTime(Date.from(Instant.now().plus(35, ChronoUnit.MINUTES)));
         calenderItem.setOwnerId(1L);
         calenderItem.setAttendees(List.of(user1));
 
@@ -406,8 +405,8 @@ class ScheduleServiceImplTest {
         calenderItem.setId(1L);
         calenderItem.setTitle("title");
         calenderItem.setLocation("location");
-        calenderItem.setStartTime(LocalDateTime.now().plusMinutes(10));
-        calenderItem.setEndTime(LocalDateTime.now().plusHours(1));
+        calenderItem.setStartTime(Date.from(Instant.now().plus(5, ChronoUnit.MINUTES)));
+        calenderItem.setEndTime(Date.from(Instant.now().plus(35, ChronoUnit.MINUTES)));
         calenderItem.setOwnerId(1L);
         calenderItem.setAttendees(List.of(user1));
 
@@ -462,8 +461,8 @@ class ScheduleServiceImplTest {
         calenderItem.setId(1L);
         calenderItem.setTitle("title");
         calenderItem.setLocation("location");
-        calenderItem.setStartTime(LocalDateTime.now().plusMinutes(10));
-        calenderItem.setEndTime(LocalDateTime.now().plusHours(1));
+        calenderItem.setStartTime(Date.from(Instant.now().plus(5, ChronoUnit.MINUTES)));
+        calenderItem.setEndTime(Date.from(Instant.now().plus(35, ChronoUnit.MINUTES)));
         calenderItem.setOwnerId(1L);
         calenderItem.setAttendees(List.of(user1, user2));
 

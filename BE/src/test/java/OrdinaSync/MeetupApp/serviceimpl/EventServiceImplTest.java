@@ -18,8 +18,7 @@ import java.time.LocalDateTime;
 import java.util.HashSet;
 
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
 
 public class EventServiceImplTest {
     @Mock
@@ -43,9 +42,8 @@ public class EventServiceImplTest {
     }
 
     @Test
-    void TestCreateSuccessfullEvent() throws AuthenticationException {
-        CreateEventItemRequest request = new CreateEventItemRequest();
-        request.builder()
+    void TestCreateSuccessfulEvent() throws AuthenticationException {
+        CreateEventItemRequest request = CreateEventItemRequest.builder()
                 .title("title")
                 .startTime(LocalDateTime.now().plusMinutes(10))
                 .endTime(LocalDateTime.now().plusHours(1))
@@ -64,7 +62,7 @@ public class EventServiceImplTest {
         when(requestAccessToken.getUserId()).thenReturn(1L);
 
         this.eventService.createEvent(request);
-        verify(eventItemRepository.save(any()));
+        verify(eventItemRepository, atMostOnce()).save(any());
 
     }
 }

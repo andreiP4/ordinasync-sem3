@@ -4,7 +4,6 @@ import {useNavigate} from 'react-router-dom';
 import Header from '../components/Header';
 import LoginService from '../services/LoginService';
 import {Link} from 'react-router-dom';
-import styles from '/src/pages/LoginPage.module.css'
 import SignUp from "../components/SignUp.jsx";
 import TemplateDesign from "./TemplateDesign.jsx";
 

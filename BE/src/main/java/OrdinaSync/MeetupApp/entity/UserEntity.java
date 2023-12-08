@@ -17,7 +17,7 @@ import java.util.Set;
 public class UserEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
+    private Long id;
     @Column
     private String username;
     @Column
@@ -26,6 +26,8 @@ public class UserEntity {
 
     @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
     @JoinColumn(name = "user_id")
+    @ToString.Exclude
+    @JsonIgnore
     private Set<UserRoleEntity> userRoles;
 
 }

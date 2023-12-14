@@ -1,13 +1,11 @@
 package OrdinaSync.MeetupApp.controller;
 
 
-import OrdinaSync.MeetupApp.request.CreateCalenderItemRequest;
-import OrdinaSync.MeetupApp.request.GetCalenderItemsRequest;
-import OrdinaSync.MeetupApp.request.JoinCalenderItemRequest;
+import OrdinaSync.MeetupApp.request.*;
 import OrdinaSync.MeetupApp.response.CreateCalenderItemResponse;
 import OrdinaSync.MeetupApp.response.GetCalenderItemsResponse;
-import OrdinaSync.MeetupApp.request.UpdateCalenderItemRequest;
 import OrdinaSync.MeetupApp.response.JoinCalenderItemResponse;
+import OrdinaSync.MeetupApp.response.LeaveCalenderItemResponse;
 import OrdinaSync.MeetupApp.serviceimpl.ScheduleServiceImpl;
 import lombok.AllArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -56,4 +54,10 @@ public class ScheduleController {
 
     }
 
+    @DeleteMapping("/leave")
+    public ResponseEntity<LeaveCalenderItemResponse> leaveCalenderItem(@RequestBody LeaveCalenderItemRequest request) {
+
+        return ResponseEntity.ok().body(scheduleService.leaveCalenderItem(request));
+
+    }
 }

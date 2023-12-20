@@ -4,6 +4,7 @@ import RegisterService from '../services/RegisterService';
 
 const SignUp = () => {
 
+    const token = localStorage.getItem("accessToken");
     const [formData, setFormData] = useState({email: '', username: '', password: ''});
     const navigate = useNavigate();
 
@@ -14,10 +15,10 @@ const SignUp = () => {
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        RegisterService.postRegister(formData)
+        RegisterService.postRegister(formData, token)
             .then((response) => {
                 if (response.status == 200) {
-                    navigate("/register")
+                    navigate("/")
                 }
             })
             .catch((error) => {

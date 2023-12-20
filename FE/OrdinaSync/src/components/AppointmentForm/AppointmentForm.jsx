@@ -5,11 +5,14 @@ import SchedulerService from "../../services/SchedulerService";
 class AppointmentForm extends React.Component {
   constructor(props) {
     super(props);
+    let date = this.props.slot.start;
+    let dateString = ('0' + date.getDate()).slice(-2) + '-' + ('0' + (date.getMonth()+1)).slice(-2) + '-' + date.getFullYear();
     this.state = {
-      title: "",
+      title: "Available",
       location: "",
-      startTime: "",
-      endTime: "",
+      date: date,
+      dateString: dateString,
+      timeslot: "",
     };
   }
 
@@ -20,26 +23,20 @@ class AppointmentForm extends React.Component {
   };
 
   handleLocationChange = (e) => {
-    this.setState({ location: e.target.value });
+    this.setState({ location: e.target.value});
   };
 
-  handleStartTimeChange = (e) => {
-    this.setState({ startTime: e.target.value });
-  };
-
-  handleEndTimeChange = (e) => {
-    this.setState({ endTime: e.target.value });
+  handleTimeslotChange = (e) => {
+    this.setState({ timeslot: e.target.value });
   };
 
   handleCreate = () => {
-    const { title, location, startTime, endTime } = this.state;
+    const { title, location, date, timeslot } = this.state;
 
-    if (title && location && startTime && endTime) {
+    if (title && location && date && timeslot) {
       SchedulerService.postSchedule(this.state, this.token).then((response) => {
         if (response.status == 200) {
-          //navigate("/scheduler")
           const newAppointment = response.data;
-
           // Call the parent component's onCreate prop to handle the new appointment
           this.props.onCreate(newAppointment);
 
@@ -47,14 +44,14 @@ class AppointmentForm extends React.Component {
           this.setState({
             title: "",
             location: "",
-            startTime: "",
-            endTime: "",
+            date: "",
+            timeslot: "",
           });
         }
       });
 
-      this.props.onCreate({ title, location, startTime, endTime });
-      this.setState({ title: "", location: "", startTime: "", endTime: "" });
+      this.props.onCreate({ title, location, date, timeslot });
+      this.setState({ title: "", location: "", date: "", timeslot: "", dateString: "" });
     }
   };
 
@@ -73,27 +70,31 @@ class AppointmentForm extends React.Component {
           </div>
           <div>
             <label>Location:</label>
+            <select value={this.state.location} onChange={this.handleLocationChange}>
+              <option value="">Select a location</option>
+              <option value="0">Office 1</option>  
+              <option value="1">Office 2</option>
+              <option value="2">Office 3</option>
+              <option value="3">Office 4</option>
+              <option value="4">Office 5</option>
+            </select>
+          </div>
+          <div>
+            <label>Date:</label>
             <input
-              type="text"
-              value={this.state.location}
-              onChange={this.handleLocationChange}
+              type="text" 
+              value={this.state.dateString}
+              readOnly
             />
           </div>
           <div>
-            <label>Start Time:</label>
-            <input
-              type="datetime-local"
-              value={this.state.startTime}
-              onChange={this.handleStartTimeChange}
-            />
-          </div>
-          <div>
-            <label>End Time:</label>
-            <input
-              type="datetime-local"
-              value={this.state.endTime}
-              onChange={this.handleEndTimeChange}
-            />
+            <label>Period:</label>
+            <select value={this.state.timeslot} onChange={this.handleTimeslotChange}>
+              <option value="">Select a timeslot</option>
+              <option value="0">Morning</option>  
+              <option value="1">Afternoon</option>
+              <option value="2">All Day</option>
+            </select>
           </div>
           <div>
             <button type="button" onClick={this.handleCreate}>

@@ -67,23 +67,24 @@ class InvitationServiceImplTest {
         receiver.setPassword("pass");
         receiver.setUserRoles(Set.of(userRole2));
 
-        CalenderItem calendar = new CalenderItem();
-        calendar.setId(1L);
-        calendar.setOwnerId(sender.getId());
-        calendar.setTitle("Meeting");
-        calendar.setLocation("Office 1");
-        calendar.setStartTime(Date.from(Instant.now().plus(5, ChronoUnit.MINUTES)));
-        calendar.setEndTime(Date.from(Instant.now().plus(35, ChronoUnit.MINUTES)));
+
+        CalenderItem calenderItem = new CalenderItem();
+        calenderItem.setId(1L);
+        calenderItem.setTitle("title");
+        calenderItem.setLocation(LocationEnum.Office_1);
+        calenderItem.setDate(Date.from(Instant.now().plus(5, ChronoUnit.MINUTES)));
+        calenderItem.setTime(ShiftEnum.MORNING);
+        calenderItem.setOwnerId(1L);
 
         when(requestAccessToken.getUserId()).thenReturn(1L);
         when(userRepository.findById(1L)).thenReturn(Optional.of(sender));
         when(userRepository.findById(2L)).thenReturn(Optional.of(receiver));
-        when(calenderItemRepository.findById(any())).thenReturn(Optional.of(calendar));
+        when(calenderItemRepository.findById(any())).thenReturn(Optional.of(calenderItem));
 
         CreateInvitationRequest request = CreateInvitationRequest.builder()
                 .sender(sender)
                 .receiver(receiver)
-                .event(calendar)
+                .event(calenderItem)
                 .build();
 
         invitationService.createInvitation(request);
@@ -106,23 +107,23 @@ class InvitationServiceImplTest {
         receiver.setPassword("pass");
         receiver.setUserRoles(Set.of(userRole2));
 
-        CalenderItem calendar = new CalenderItem();
-        calendar.setId(1L);
-        calendar.setOwnerId(sender.getId());
-        calendar.setTitle("Meeting");
-        calendar.setLocation("Office 1");
-        calendar.setStartTime(Date.from(Instant.now().plus(5, ChronoUnit.MINUTES)));
-        calendar.setEndTime(Date.from(Instant.now().plus(35, ChronoUnit.MINUTES)));
+        CalenderItem calenderItem = new CalenderItem();
+        calenderItem.setId(1L);
+        calenderItem.setTitle("title");
+        calenderItem.setLocation(LocationEnum.Office_1);
+        calenderItem.setDate(Date.from(Instant.now().plus(5, ChronoUnit.MINUTES)));
+        calenderItem.setTime(ShiftEnum.MORNING);
+        calenderItem.setOwnerId(1L);
 
         when(requestAccessToken.getUserId()).thenReturn(null);
         when(userRepository.findById(1L)).thenReturn(Optional.of(sender));
         when(userRepository.findById(2L)).thenReturn(Optional.of(receiver));
-        when(calenderItemRepository.findById(any())).thenReturn(Optional.of(calendar));
+        when(calenderItemRepository.findById(any())).thenReturn(Optional.of(calenderItem));
 
         CreateInvitationRequest request = CreateInvitationRequest.builder()
                 .sender(null)
                 .receiver(receiver)
-                .event(calendar)
+                .event(calenderItem)
                 .build();
 
         EntityNotFoundException exception = assertThrows(EntityNotFoundException.class, () -> invitationService.createInvitation(request));
@@ -139,22 +140,22 @@ class InvitationServiceImplTest {
         sender.setPassword("pass");
         sender.setUserRoles(Set.of(userRole1));
 
-        CalenderItem calendar = new CalenderItem();
-        calendar.setId(1L);
-        calendar.setOwnerId(sender.getId());
-        calendar.setTitle("Meeting");
-        calendar.setLocation("Office 1");
-        calendar.setStartTime(Date.from(Instant.now().plus(5, ChronoUnit.MINUTES)));
-        calendar.setEndTime(Date.from(Instant.now().plus(35, ChronoUnit.MINUTES)));
+        CalenderItem calenderItem = new CalenderItem();
+        calenderItem.setId(1L);
+        calenderItem.setTitle("title");
+        calenderItem.setLocation(LocationEnum.Office_1);
+        calenderItem.setDate(Date.from(Instant.now().plus(5, ChronoUnit.MINUTES)));
+        calenderItem.setTime(ShiftEnum.MORNING);
+        calenderItem.setOwnerId(1L);
 
         when(requestAccessToken.getUserId()).thenReturn(1L);
         when(userRepository.findById(1L)).thenReturn(Optional.of(sender));
-        when(calenderItemRepository.findById(any())).thenReturn(Optional.of(calendar));
+        when(calenderItemRepository.findById(any())).thenReturn(Optional.of(calenderItem));
 
         CreateInvitationRequest request = CreateInvitationRequest.builder()
                 .sender(sender)
                 .receiver(receiver)
-                .event(calendar)
+                .event(calenderItem)
                 .build();
 
         EntityNotFoundException exception = assertThrows(EntityNotFoundException.class, () -> invitationService.createInvitation(request));
@@ -209,19 +210,19 @@ class InvitationServiceImplTest {
         receiver.setPassword("pass");
         receiver.setUserRoles(Set.of(userRole2));
 
-        CalenderItem calendar = new CalenderItem();
-        calendar.setId(1L);
-        calendar.setOwnerId(sender.getId());
-        calendar.setTitle("Meeting");
-        calendar.setLocation("Office 1");
-        calendar.setStartTime(Date.from(Instant.now().plus(5, ChronoUnit.MINUTES)));
-        calendar.setEndTime(Date.from(Instant.now().plus(35, ChronoUnit.MINUTES)));
+        CalenderItem calenderItem = new CalenderItem();
+        calenderItem.setId(1L);
+        calenderItem.setTitle("title");
+        calenderItem.setLocation(LocationEnum.Office_1);
+        calenderItem.setDate(Date.from(Instant.now().plus(5, ChronoUnit.MINUTES)));
+        calenderItem.setTime(ShiftEnum.MORNING);
+        calenderItem.setOwnerId(1L);
 
         InvitationEntity invitation = new InvitationEntity();
         invitation.setId(1L);
         invitation.setSender(sender);
         invitation.setReceiver(receiver);
-        invitation.setEvent(calendar);
+        invitation.setEvent(calenderItem);
         invitation.setStatus(StatusEnum.PENDING);
 
         when(requestAccessToken.getUserId()).thenReturn(2L);
@@ -252,19 +253,19 @@ class InvitationServiceImplTest {
         receiver.setPassword("pass");
         receiver.setUserRoles(Set.of(userRole2));
 
-        CalenderItem calendar = new CalenderItem();
-        calendar.setId(1L);
-        calendar.setOwnerId(sender.getId());
-        calendar.setTitle("Meeting");
-        calendar.setLocation("Office 1");
-        calendar.setStartTime(Date.from(Instant.now().plus(5, ChronoUnit.MINUTES)));
-        calendar.setEndTime(Date.from(Instant.now().plus(35, ChronoUnit.MINUTES)));
+        CalenderItem calenderItem = new CalenderItem();
+        calenderItem.setId(1L);
+        calenderItem.setTitle("title");
+        calenderItem.setLocation(LocationEnum.Office_1);
+        calenderItem.setDate(Date.from(Instant.now().plus(5, ChronoUnit.MINUTES)));
+        calenderItem.setTime(ShiftEnum.MORNING);
+        calenderItem.setOwnerId(1L);
 
         InvitationEntity invitation = new InvitationEntity();
         invitation.setId(1L);
         invitation.setSender(sender);
         invitation.setReceiver(receiver);
-        invitation.setEvent(calendar);
+        invitation.setEvent(calenderItem);
         invitation.setStatus(StatusEnum.PENDING);
 
         when(requestAccessToken.getUserId()).thenReturn(1L);
@@ -294,13 +295,13 @@ class InvitationServiceImplTest {
         receiver.setPassword("pass");
         receiver.setUserRoles(Set.of(userRole2));
 
-        CalenderItem calendar = new CalenderItem();
-        calendar.setId(1L);
-        calendar.setOwnerId(sender.getId());
-        calendar.setTitle("Meeting");
-        calendar.setLocation("Office 1");
-        calendar.setStartTime(Date.from(Instant.now().plus(5, ChronoUnit.MINUTES)));
-        calendar.setEndTime(Date.from(Instant.now().plus(35, ChronoUnit.MINUTES)));
+        CalenderItem calenderItem = new CalenderItem();
+        calenderItem.setId(1L);
+        calenderItem.setTitle("title");
+        calenderItem.setLocation(LocationEnum.Office_1);
+        calenderItem.setDate(Date.from(Instant.now().plus(5, ChronoUnit.MINUTES)));
+        calenderItem.setTime(ShiftEnum.MORNING);
+        calenderItem.setOwnerId(1L);
 
         when(requestAccessToken.getUserId()).thenReturn(2L);
         when(userRepository.findById(2L)).thenReturn(Optional.of(receiver));
@@ -329,13 +330,13 @@ class InvitationServiceImplTest {
         receiver.setPassword("pass");
         receiver.setUserRoles(Set.of(userRole2));
 
-        CalenderItem calendar = new CalenderItem();
-        calendar.setId(1L);
-        calendar.setOwnerId(sender.getId());
-        calendar.setTitle("Meeting");
-        calendar.setLocation("Office 1");
-        calendar.setStartTime(Date.from(Instant.now().plus(5, ChronoUnit.MINUTES)));
-        calendar.setEndTime(Date.from(Instant.now().plus(35, ChronoUnit.MINUTES)));
+        CalenderItem calenderItem = new CalenderItem();
+        calenderItem.setId(1L);
+        calenderItem.setTitle("title");
+        calenderItem.setLocation(LocationEnum.Office_1);
+        calenderItem.setDate(Date.from(Instant.now().plus(5, ChronoUnit.MINUTES)));
+        calenderItem.setTime(ShiftEnum.MORNING);
+        calenderItem.setOwnerId(1L);
 
         when(requestAccessToken.getUserId()).thenReturn(1L);
         when(userRepository.findById(1L)).thenReturn(Optional.of(sender));
@@ -364,24 +365,24 @@ class InvitationServiceImplTest {
         receiver.setPassword("pass");
         receiver.setUserRoles(Set.of(userRole2));
 
-        CalenderItem calendar = new CalenderItem();
-        calendar.setId(1L);
-        calendar.setOwnerId(sender.getId());
-        calendar.setTitle("Meeting");
-        calendar.setLocation("Office 1");
-        calendar.setStartTime(Date.from(Instant.now().plus(5, ChronoUnit.MINUTES)));
-        calendar.setEndTime(Date.from(Instant.now().plus(35, ChronoUnit.MINUTES)));
+        CalenderItem calenderItem = new CalenderItem();
+        calenderItem.setId(1L);
+        calenderItem.setTitle("title");
+        calenderItem.setLocation(LocationEnum.Office_1);
+        calenderItem.setDate(Date.from(Instant.now().plus(5, ChronoUnit.MINUTES)));
+        calenderItem.setTime(ShiftEnum.MORNING);
+        calenderItem.setOwnerId(1L);
 
         when(requestAccessToken.getUserId()).thenReturn(2L);
         when(userRepository.findById(1L)).thenReturn(Optional.of(sender));
         when(userRepository.findById(2L)).thenReturn(Optional.of(receiver));
-        when(calenderItemRepository.findById(any())).thenReturn(Optional.of(calendar));
+        when(calenderItemRepository.findById(any())).thenReturn(Optional.of(calenderItem));
 
         InvitationEntity invitation = new InvitationEntity();
         invitation.setId(1L);
         invitation.setSender(sender);
         invitation.setReceiver(receiver);
-        invitation.setEvent(calendar);
+        invitation.setEvent(calenderItem);
         invitation.setStatus(StatusEnum.PENDING);
 
         when(invitationRepository.findById(1L)).thenReturn(Optional.of(invitation));
@@ -412,18 +413,18 @@ class InvitationServiceImplTest {
         receiver.setPassword("pass");
         receiver.setUserRoles(Set.of(userRole2));
 
-        CalenderItem calendar = new CalenderItem();
-        calendar.setId(1L);
-        calendar.setOwnerId(sender.getId());
-        calendar.setTitle("Meeting");
-        calendar.setLocation("Office 1");
-        calendar.setStartTime(Date.from(Instant.now().plus(5, ChronoUnit.MINUTES)));
-        calendar.setEndTime(Date.from(Instant.now().plus(35, ChronoUnit.MINUTES)));
+        CalenderItem calenderItem = new CalenderItem();
+        calenderItem.setId(1L);
+        calenderItem.setTitle("title");
+        calenderItem.setLocation(LocationEnum.Office_1);
+        calenderItem.setDate(Date.from(Instant.now().plus(5, ChronoUnit.MINUTES)));
+        calenderItem.setTime(ShiftEnum.MORNING);
+        calenderItem.setOwnerId(1L);
 
         when(requestAccessToken.getUserId()).thenReturn(2L);
         when(userRepository.findById(1L)).thenReturn(Optional.of(sender));
         when(userRepository.findById(2L)).thenReturn(Optional.of(receiver));
-        when(calenderItemRepository.findById(any())).thenReturn(Optional.of(calendar));
+        when(calenderItemRepository.findById(any())).thenReturn(Optional.of(calenderItem));
 
         when(invitationRepository.findById(1L)).thenReturn(Optional.empty());
 
@@ -453,24 +454,24 @@ class InvitationServiceImplTest {
         receiver.setPassword("pass");
         receiver.setUserRoles(Set.of(userRole2));
 
-        CalenderItem calendar = new CalenderItem();
-        calendar.setId(1L);
-        calendar.setOwnerId(sender.getId());
-        calendar.setTitle("Meeting");
-        calendar.setLocation("Office 1");
-        calendar.setStartTime(Date.from(Instant.now().plus(5, ChronoUnit.MINUTES)));
-        calendar.setEndTime(Date.from(Instant.now().plus(35, ChronoUnit.MINUTES)));
+        CalenderItem calenderItem = new CalenderItem();
+        calenderItem.setId(1L);
+        calenderItem.setTitle("title");
+        calenderItem.setLocation(LocationEnum.Office_1);
+        calenderItem.setDate(Date.from(Instant.now().plus(5, ChronoUnit.MINUTES)));
+        calenderItem.setTime(ShiftEnum.MORNING);
+        calenderItem.setOwnerId(1L);
 
         when(requestAccessToken.getUserId()).thenReturn(2L);
         when(userRepository.findById(1L)).thenReturn(Optional.of(sender));
         when(userRepository.findById(2L)).thenReturn(Optional.of(receiver));
-        when(calenderItemRepository.findById(any())).thenReturn(Optional.of(calendar));
+        when(calenderItemRepository.findById(any())).thenReturn(Optional.of(calenderItem));
 
         InvitationEntity invitation = new InvitationEntity();
         invitation.setId(1L);
         invitation.setSender(sender);
         invitation.setReceiver(receiver);
-        invitation.setEvent(calendar);
+        invitation.setEvent(calenderItem);
         invitation.setStatus(StatusEnum.PENDING);
 
         when(invitationRepository.findById(1L)).thenReturn(Optional.of(invitation));

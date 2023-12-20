@@ -23,7 +23,7 @@ const SchedulerComponent = ({ userId, onSelectAppointment }) => {
   const [startTime, setStartTime] = useState(start1String);
   const [endTime, setEndTime] = useState(end1String);
   const [selectedSlot, setSelectedSlot] = useState(null);
-  const [isSchedule, setIsSchedule] = useState(true);
+  const [isSchedule, setIsSchedule] = useState(false);
   const [selectedAppointment, setSelectedAppointment] = useState(null); // New state to store the selected appointment
 
   const token = localStorage.getItem("accessToken");
@@ -44,13 +44,35 @@ const SchedulerComponent = ({ userId, onSelectAppointment }) => {
               //   allDay?: boolean
               //   resource?: any,
               // }
-              let newEvents = response.data.calenderItems.map(
-                ({ id, ownerId, title, location, startTime, endTime }) => ({
+              let newEvents = response.data.calenderItems.map(({ id, ownerId, title, location, date, time }) => {
+                let startTime, endTime;
+                startTime = new Date(date);
+                endTime = new Date(date);
+                startTime.setMinutes(0);
+                startTime.setSeconds(0);
+                endTime.setMinutes(0);
+                endTime.setSeconds(0);
+                if(time === 'MORNING') {
+                  startTime.setHours(9);
+                  endTime.setHours(13);
+                  
+                } else if(time === 'AFTERNOON') {
+                  startTime.setHours(13);
+                  endTime.setHours(17);
+                  
+                } else if(time === 'ALL_DAY') {
+                  startTime.setHours(9);
+                  endTime.setHours(17);
+                  
+                }
+              
+                return {
                   title: title + " ~ " + location,
-                  start: new Date(startTime),
-                  end: new Date(endTime),
-                })
-              );
+                  start: startTime,
+                  end: endTime
+                }
+              });
+
               setEvents([...newEvents]);
             }
           );
@@ -61,13 +83,34 @@ const SchedulerComponent = ({ userId, onSelectAppointment }) => {
             startTime,
             endTime
           ).then((response) => {
-            let newEvents = response.data.calenderItems.map(
-              ({ id, ownerId, title, location, startTime, endTime }) => ({
+            let newEvents = response.data.calenderItems.map(({ id, ownerId, title, location, date, time }) => {
+              let startTime, endTime;
+                startTime = new Date(date);
+                endTime = new Date(date);
+                startTime.setMinutes(0);
+                startTime.setSeconds(0);
+                endTime.setMinutes(0);
+                endTime.setSeconds(0);
+                if(time === 'MORNING') {
+                  startTime.setHours(9);
+                  endTime.setHours(13);
+                  
+                } else if(time === 'AFTERNOON') {
+                  startTime.setHours(13);
+                  endTime.setHours(17);
+                  
+                } else if(time === 'ALL_DAY') {
+                  startTime.setHours(9);
+                  endTime.setHours(17);
+                  
+                }
+            
+              return {
                 title: title + " ~ " + location,
-                start: new Date(startTime),
-                end: new Date(endTime),
-              })
-            );
+                start: startTime,
+                end: endTime
+              }
+            });
             setEvents([...newEvents]);
           });
         }
@@ -76,29 +119,46 @@ const SchedulerComponent = ({ userId, onSelectAppointment }) => {
       else{//show events
         EventsService.getCorporateEvents(token, startTime, endTime).then(
           (response) => {
-            let newEvents = response.data.eventItems.map(
-              ({ id, ownerId, title, location, startTime, endTime }) => ({
+            let newEvents = response.data.eventItems.map(({ id, ownerId, title, location, date, time }) => {
+              let startTime, endTime;
+                startTime = new Date(date);
+                endTime = new Date(date);
+                startTime.setMinutes(0);
+                startTime.setSeconds(0);
+                endTime.setMinutes(0);
+                endTime.setSeconds(0);
+                if(time === 'MORNING') {
+                  startTime.setHours(9);
+                  endTime.setHours(13);
+                  
+                } else if(time === 'AFTERNOON') {
+                  startTime.setHours(13);
+                  endTime.setHours(17);
+                  
+                } else if(time === 'ALL_DAY') {
+                  startTime.setHours(9);
+                  endTime.setHours(17);
+                  
+                }
+            
+              return {
                 title: title + " ~ " + location,
-                start: new Date(startTime),
-                end: new Date(endTime),
-              })
-            );
+                start: startTime,
+                end: endTime
+              }
+            });
             setEvents([...newEvents]);
           }
         )
       }
       
     }
-  }, [userId, startTime, endTime, isSchedule]);
-
-  const onRangeChange = (range) => {
-    console.log("Range changed");
-  };
+  }, [userId, startTime, endTime, isSchedule, events]);
 
   const handleSelectSlot = (slotInfo) => {
     // Store the selected slot information
     setSelectedSlot(slotInfo);
-
+    setSelectedAppointment(null);
     // Open the modal when a slot is clicked
     setIsModalOpen(true);
   };
@@ -109,16 +169,35 @@ const SchedulerComponent = ({ userId, onSelectAppointment }) => {
   }
 
   const handleAppointmentCreate = (appointment) => {
+    let startTime, endTime;
+      startTime = new Date(date);
+      endTime = new Date(date);
+      startTime.setMinutes(0);
+      startTime.setSeconds(0);
+      endTime.setMinutes(0);
+      endTime.setSeconds(0);
+      if(appointment.time === 'MORNING') {
+        startTime.setHours(9);
+        endTime.setHours(13);
+        
+      } else if(appointment.time === 'AFTERNOON') {
+        startTime.setHours(13);
+        endTime.setHours(17);
+        
+      } else if(appointment.time === 'ALL_DAY') {
+        startTime.setHours(9);
+        endTime.setHours(17);
+        
+      }
     // Close the modal
     setIsModalOpen(false);
-
     // Update the events state with the newly created appointment
     setEvents((prevEvents) => [
       ...prevEvents,
       {
         title: appointment.title + " ~ " + appointment.location,
-        start: new Date(appointment.startTime),
-        end: new Date(appointment.endTime),
+        start: startTime,
+        end: endTime,
       },
     ]);
   };
@@ -126,14 +205,14 @@ const SchedulerComponent = ({ userId, onSelectAppointment }) => {
   const handleCloseModal = () => {
     // Close the modal without creating an appointment
     setIsModalOpen(false);
-
+    setSelectedSlot(null);
     setSelectedAppointment(null);
   };
 
   const handleAppointmentClick = (event) => {
     // Store the selected appointment information
     setSelectedAppointment(event);
-
+    setSelectedSlot(null);
     setIsModalOpen(true);
 
     // Call the provided callback to inform the parent component (SchedulerPage)
@@ -185,12 +264,14 @@ const SchedulerComponent = ({ userId, onSelectAppointment }) => {
             appointment={selectedAppointment}
             onClose={handleCloseModal}
           />
-        ) : (
+        ) : (<></> )}
+        {selectedSlot ? (
           <AppointmentForm
+            slot={selectedSlot}
             onCreate={handleAppointmentCreate}
             onCancel={handleCloseModal}
           />
-        )}
+        ) : (<></> )}
       </ModalComponent>
       <button onClick={handleChangeLook}>Change look</button>
     </div>

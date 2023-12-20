@@ -35,7 +35,7 @@ label {
   color: #fff; /* Text color for labels */
 }
 
-input {
+input, select {
   width: 100%;
   padding: 8px;
   box-sizing: border-box;

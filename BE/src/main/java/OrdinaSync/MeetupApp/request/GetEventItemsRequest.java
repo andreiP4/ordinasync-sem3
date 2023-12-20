@@ -12,6 +12,6 @@ import java.util.Date;
 @Builder
 @NoArgsConstructor
 public class GetEventItemsRequest {
-    private Date startTime;
-    private Date endTime;
+    private Date start;
+    private Date end;
 }

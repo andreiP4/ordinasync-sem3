@@ -260,6 +260,7 @@ const SchedulerComponent = ({ onSelectAppointment }) => {
         {selectedAppointment ? (
           <AppointmentDetails
             appointment={selectedAppointment}
+            onCreate={handleCloseModal}
             onClose={handleCloseModal}
           />
         ) : (<></> )}

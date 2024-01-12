@@ -45,9 +45,9 @@ public class EventServiceImpl implements EventService {
         boolean isAdmin = userEntity.get().getUserRoles()
                 .stream()
                 .anyMatch(userRoleEntity -> userRoleEntity.getRole() == RoleEnum.ADMIN);
-        if(!isAdmin){
-            throw new AuthenticationException("USER_IS_NOT_ADMIN");
-        }
+        //if(!isAdmin){
+        //    throw new AuthenticationException("USER_IS_NOT_ADMIN");
+        //}
 
         EventItem eventItem = EventItem.builder()
                 .title(request.getTitle())

@@ -46,6 +46,7 @@ const SchedulerComponent = ({ userId, onSelectAppointment }) => {
               // }
               let newEvents = response.data.calenderItems.map(
                 ({ id, ownerId, title, location, startTime, endTime }) => ({
+                    id: id,
                   title: title + " ~ " + location,
                   start: new Date(startTime),
                   end: new Date(endTime),
@@ -62,7 +63,8 @@ const SchedulerComponent = ({ userId, onSelectAppointment }) => {
             endTime
           ).then((response) => {
             let newEvents = response.data.calenderItems.map(
-              ({ id, ownerId, title, location, startTime, endTime }) => ({
+              ({ id, ownerId, title, location, startTime, endTime}) => ({
+                  id: id,
                 title: title + " ~ " + location,
                 start: new Date(startTime),
                 end: new Date(endTime),
@@ -78,6 +80,7 @@ const SchedulerComponent = ({ userId, onSelectAppointment }) => {
           (response) => {
             let newEvents = response.data.eventItems.map(
               ({ id, ownerId, title, location, startTime, endTime }) => ({
+                id: id,
                 title: title + " ~ " + location,
                 start: new Date(startTime),
                 end: new Date(endTime),
@@ -174,7 +177,9 @@ const SchedulerComponent = ({ userId, onSelectAppointment }) => {
           setEndTime(end);
         }}
       />
-
+        {/*new*/}
+        {/*<MyAgenda events={events} onButtonClick={handleButtonClick}/>*/}
+        {/*//new*/}
       <ModalComponent
         isOpen={isModalOpen}
         onRequestClose={handleCloseModal}
@@ -183,6 +188,7 @@ const SchedulerComponent = ({ userId, onSelectAppointment }) => {
         {selectedAppointment ? (
           <AppointmentDetails
             appointment={selectedAppointment}
+            onCreate={handleCloseModal}
             onClose={handleCloseModal}
           />
         ) : (
@@ -196,5 +202,33 @@ const SchedulerComponent = ({ userId, onSelectAppointment }) => {
     </div>
   );
 };
+
+/*new*/
+// const MyAgenda = ({events, onButtonClick}) => (
+//     <div>
+//         {events.map(event => (
+//             <div key={event.id} style={{display: 'flex', justifyContent: 'space-between', marginBottom: 10}}>
+//                 <div>
+//                     <p>{event.location}</p>
+//                 </div>
+//                 <div>
+//                     <strong>{event.title}</strong>
+//                 </div>
+//                 {/* Your additional column content goes here */}
+//                 <div>
+//                     <button onClick={() => onButtonClick(event)}>Your Button</button>
+//                 </div>
+//             </div>
+//         ))}
+//     </div>
+// );
+/*new*/
+
+
+// const handleButtonClick = (event) => {
+//     // Handle button click for the specific event
+//     console.log("F:", event);
+//     // Add your custom logic here
+// };
 
 export default SchedulerComponent;

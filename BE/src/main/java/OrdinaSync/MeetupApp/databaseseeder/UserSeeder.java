@@ -23,12 +23,6 @@ public class UserSeeder implements CommandLineRunner {
 
         BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
         // Populate the database with sample data
-//        UserEntity userEntity = new UserEntity();
-//        userEntity.setUsername("username");
-//        userEntity.setPassword(passwordEncoder.encode("password"));
-//        userEntity.setId(1L);
-//        userEntity.setUserRoles(new HashSet<>());
-//        userEntity.getUserRoles().add(new UserRoleEntity(1l,RoleEnum.USER, userEntity));
 
         UserEntity userEntity1 = new UserEntity();
         userEntity1.setUsername("admin");

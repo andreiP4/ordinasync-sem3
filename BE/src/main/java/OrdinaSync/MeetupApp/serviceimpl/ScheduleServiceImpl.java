@@ -2,7 +2,9 @@ package OrdinaSync.MeetupApp.serviceimpl;
 
 import OrdinaSync.MeetupApp.config.security.auth.token.AccessToken;
 import OrdinaSync.MeetupApp.entity.CalenderItem;
+import OrdinaSync.MeetupApp.entity.RoleEnum;
 import OrdinaSync.MeetupApp.entity.UserEntity;
+import OrdinaSync.MeetupApp.entity.UserRoleEntity;
 import OrdinaSync.MeetupApp.repository.CalenderItemRepository;
 import OrdinaSync.MeetupApp.repository.UserRepository;
 import OrdinaSync.MeetupApp.request.*;
@@ -16,11 +18,9 @@ import jakarta.persistence.EntityNotFoundException;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
+import java.time.LocalDate;
+import java.util.*;
 import java.time.Instant;
-import java.util.Date;
-import java.util.List;
-import java.util.Optional;
 
 @Service
 @AllArgsConstructor
@@ -41,7 +41,7 @@ public class ScheduleServiceImpl implements ScheduleService {
             throw new EntityNotFoundException("USER_NOT_FOUND");
         }
         //make sure the user can only edit their own calendar
-        if (requestAccessToken.getUserId() != userEntity.get().getId()) {
+        if (!Objects.equals(requestAccessToken.getUserId(), userEntity.get().getId())) {
             throw new UnauthorizedDataAccessException("NOT_OWN_CALENDAR");
         }
         //validate the calenderItem
@@ -50,8 +50,8 @@ public class ScheduleServiceImpl implements ScheduleService {
                 .ownerId(requestAccessToken.getUserId())
                 .attendees(List.of(userEntity.get()))
                 .location(request.getLocation())
-                .startTime(request.getStartTime())
-                .endTime(request.getEndTime())
+                .date(request.getDate())
+                .time(request.getTimeslot())
                 .build();
 
         calenderItemValidator(calenderItem);
@@ -59,7 +59,10 @@ public class ScheduleServiceImpl implements ScheduleService {
         //save the calenderItem
         calenderItemRepository.save(calenderItem);
         return CreateCalenderItemResponse.builder()
-                .message( calenderItem.getStartTime() + " - " + calenderItem.getEndTime() + ": " + calenderItem.getTitle() + " ~ " + calenderItem.getLocation())
+                .title(calenderItem.getTitle())
+                .location(calenderItem.getLocation())
+                .Date(calenderItem.getDate())
+                .timeslot(calenderItem.getTime())
                 .build();
     }
 
@@ -86,8 +89,8 @@ public class ScheduleServiceImpl implements ScheduleService {
 
         // Update the calendar item fields
         existingItem.setLocation(request.getLocation());
-        existingItem.setStartTime(request.getStartTime());
-        existingItem.setEndTime(request.getEndTime());
+        existingItem.setDate(request.getDate());
+        existingItem.setTime(request.getTimeslot());
 
         // Validate the updated calendar item
         calenderItemValidator(existingItem);
@@ -107,17 +110,17 @@ public class ScheduleServiceImpl implements ScheduleService {
         }
 
         //make sure startdate isnt before enddate
-        if (request.getStartTime().after(request.getEndTime())) {
+        if (request.getStart().after(request.getEnd())) {
             throw new DateException("START_DATE_AFTER_END_DATE");
         }
 
-        if (request.getStartTime().compareTo(request.getEndTime()) == 0) {
+        if (request.getStart().compareTo(request.getEnd()) == 0) {
             throw new DateException("START_DATE_EQUAL_TO_END_DATE");
         }
 
 
         //get the calenderItems
-        List<CalenderItem> calenderItems = calenderItemRepository.getAllByStartTimeAfterAndEndTimeBeforeAndOwnerId(request.getStartTime(), request.getEndTime(), requestAccessToken.getUserId());
+        List<CalenderItem> calenderItems = calenderItemRepository.getAllByDateBetweenAndOwnerId(request.getStart(), request.getEnd(), requestAccessToken.getUserId());
 
         //build the response
         return GetCalenderItemsResponse.builder()
@@ -126,23 +129,26 @@ public class ScheduleServiceImpl implements ScheduleService {
     }
 
     @Override
-    public GetCalenderItemsResponse getUserScheduleItems(long userId, GetCalenderItemsRequest request) {
+    public GetCalenderItemsResponse getUserScheduleItems(String username, GetCalenderItemsRequest request) {
         //get the user
-        Optional<UserEntity> userEntity = userRepository.findById(userId);
+        Optional<UserEntity> userEntity = Optional.of(userRepository.findByUsername(username));
         if (userEntity.isEmpty()) {
             throw new EntityNotFoundException("USER_NOT_FOUND");
         }
+        if (userRepository.findAllAdmins().contains(userEntity.get())) {
+            throw new UnauthorizedDataAccessException("ACCESS_FORBIDDEN");
+        }
 
         //make sure startdate isnt before enddate
-        if (request.getStartTime().after(request.getEndTime())) {
+        if (request.getStart().after(request.getEnd())) {
             throw new DateException("START_DATE_AFTER_END_DATE");
         }
-        if (request.getStartTime().compareTo(request.getEndTime()) == 0) {
+        if (request.getStart().compareTo(request.getEnd()) == 0) {
             throw new DateException("START_DATE_EQUAL_TO_END_DATE");
         }
 
         //get the calenderItems
-        List<CalenderItem> calenderItems = calenderItemRepository.getAllByStartTimeAfterAndEndTimeBeforeAndOwnerId(request.getStartTime(), request.getEndTime(), userId);
+        List<CalenderItem> calenderItems = calenderItemRepository.getAllByDateBetweenAndOwnerId(request.getStart(), request.getEnd(), userEntity.get().getId());
 
         //build the response
         return GetCalenderItemsResponse.builder()
@@ -222,16 +228,9 @@ public class ScheduleServiceImpl implements ScheduleService {
 
     private void calenderItemValidator(CalenderItem calenderItem) {
 
-        //check if start date is in future
-        if (calenderItem.getStartTime().before(Date.from(Instant.now()))) {
-            throw new DateException("START_DATE_IN_PAST");
-        }
-        //check if start date/time is not after end date
-        if (calenderItem.getEndTime().before(calenderItem.getStartTime())) {
-            throw new DateException("START_DATE_AFTER_END_DATE");
-        }
-        if (calenderItem.getEndTime().compareTo(calenderItem.getStartTime()) == 0) {
-            throw new DateException("START_DATE_EQUALS_END_DATE");
+        //check if date is in the past
+        if (calenderItem.getDate().before(Date.from(Instant.now()))) {
+            throw new DateException("DATE_IN_PAST");
         }
         //check if title is not empty or null
         if (calenderItem.getTitle() == null || calenderItem.getTitle().isEmpty()) {
@@ -240,11 +239,11 @@ public class ScheduleServiceImpl implements ScheduleService {
         if (calenderItem.getTitle().length() > 100) {
             throw new ArgumentLengthException("TITLE_IS_TOO_LONG");
         }
-        if (calenderItem.getLocation() == null || calenderItem.getLocation().isEmpty()) {
+        if (calenderItem.getLocation() == null) {
             throw new ArgumentLengthException("LOCATION_IS_EMPTY");
         }
-        if (calenderItem.getLocation().length() > 200) {
-            throw new ArgumentLengthException("LOCATION_IS_TOO_LONG");
+        if (calenderItem.getTime() == null) {
+            throw new ArgumentLengthException("TIMESLOT_IS_EMPTY");
         }
     }
 }

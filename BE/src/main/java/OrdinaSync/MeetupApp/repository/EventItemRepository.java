@@ -9,8 +9,5 @@ import java.util.Date;
 import java.util.List;
 
 public interface EventItemRepository extends JpaRepository<EventItem, Long> {
-    @Query(value = "SELECT * FROM event_item " +
-            "WHERE start_time > :startTime AND end_time < :endTime",
-            nativeQuery = true)
-    List<EventItem> getAllByStartTimeAfterAndEndTimeBefore(@Param("startTime") Date startTime, @Param("endTime") Date endTime);
+    List<EventItem> getAllByDateBetween(Date start, Date end);
 }

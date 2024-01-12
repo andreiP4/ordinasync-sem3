@@ -21,9 +21,9 @@ const SchedulerService = {
         }      
     },
 
-    getUserSchedule: async (userId, token, date1, date2) => {
+    getUserSchedule: async (username, token, date1, date2) => {
         try {
-          const response = await axios.get(`${BASE_URL}/schedule/${userId}`, {
+          const response = await axios.get(`${BASE_URL}/schedule/${username}`, {
             headers : {
               'Authorization': `Bearer ${token}`
             },

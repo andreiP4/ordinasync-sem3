@@ -11,6 +11,6 @@ import java.util.Date;
 @Setter
 @Getter
 public class GetCalenderItemsRequest {
-    private Date startTime;
-    private Date endTime;
+    private Date start;
+    private Date end;
 }

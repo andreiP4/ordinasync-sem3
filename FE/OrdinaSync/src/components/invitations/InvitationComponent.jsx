@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import './InvitationComponent.css';
 import InvitationService from '../../services/InvitationService';
+import Logout from '../Logout';
+import { Link } from 'react-router-dom';
 
 const InvitationComponent = () => {
     const token = localStorage.getItem("accessToken");
@@ -57,34 +59,28 @@ const InvitationComponent = () => {
                 <button onClick={handleFilter}>{sentOrReceived ? "Received" : "Sent"}</button>
             </div>
             <div>
-                {invitations.map((item) => {
+            {invitations.map((item) => {
                     return (<div className="menu-item">
-                        <div className="item-description">
-                            {item.sender.username} invited you to {item.event.title}
-                        </div>
-                        <div className="item-buttons">
-                            <button onClick={() => handleResponse(item.id, "ACCEPTED")}>Accept</button>
-                            <button onClick={() => handleResponse(item.id, "REJECTED")}>Decline</button>
-                        </div>
+                        {sentOrReceived ? (
+                            <div className="item-description">
+                                You invited {item.receiver.username} to {item.event.title}
+                            </div>
+                        ) : ( 
+                            <div className="item-description">
+                                {item.sender.username} invited you to {item.event.title}
+                                <div className="item-buttons">
+                                    <button onClick={() => handleResponse(item.id, "ACCEPTED")}>Accept</button>
+                                    <button onClick={() => handleResponse(item.id, "REJECTED")}>Decline</button>
+                                </div>
+                            </div>
+                        )}
                     </div>)
                 })
                 }
             </div>
-            
-            {/* {invitations.length > 0 ? 
             <div>
-                <ul>{invitations
-                .map((item) => {
-                    return (<p>{item.senderId} invited you to {item.eventId} 
-                            <button onClick={() => handleResponse(item.id, "ACCEPTED")}>Accept</button>
-                            <button onClick={() => handleResponse(item.id, "REJECTED")}>Decline</button>
-                            </p>
-                    )
-                })
-                }   
-                </ul>
+                <button><Link onClick={Logout} style={{color:"#ffffff"}}>Log Out</Link></button>
             </div>
-            : <></>} */}
         </div>
     )
 };

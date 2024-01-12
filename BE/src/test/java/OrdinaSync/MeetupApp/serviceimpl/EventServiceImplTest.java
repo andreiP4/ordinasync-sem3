@@ -1,9 +1,7 @@
 package OrdinaSync.MeetupApp.serviceimpl;
 
 import OrdinaSync.MeetupApp.config.security.auth.token.AccessToken;
-import OrdinaSync.MeetupApp.entity.RoleEnum;
-import OrdinaSync.MeetupApp.entity.UserEntity;
-import OrdinaSync.MeetupApp.entity.UserRoleEntity;
+import OrdinaSync.MeetupApp.entity.*;
 import OrdinaSync.MeetupApp.repository.EventItemRepository;
 import OrdinaSync.MeetupApp.repository.UserRepository;
 import OrdinaSync.MeetupApp.request.CreateEventItemRequest;
@@ -48,9 +46,9 @@ public class EventServiceImplTest {
     void TestCreateSuccessfulEvent() throws AuthenticationException {
         CreateEventItemRequest request = CreateEventItemRequest.builder()
                 .title("title")
-                .startTime(Date.from(Instant.now().plus(5, ChronoUnit.MINUTES)))
-                .endTime(Date.from(Instant.now().plus(1, ChronoUnit.HOURS)))
-                .location("office")
+                .date(Date.from(Instant.now().plus(5, ChronoUnit.MINUTES)))
+                .timeslot(ShiftEnum.MORNING)
+                .location(LocationEnum.Office_1)
                 .build();
 
         UserEntity userEntity = new UserEntity();

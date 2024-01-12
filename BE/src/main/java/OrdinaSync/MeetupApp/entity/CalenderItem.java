@@ -31,14 +31,14 @@ public class CalenderItem {
     @Column(length = 100)
     private String title;
 
-    @Column(length = 200)
-    private String location;
+    @Column
+    private LocationEnum location;
 
     @Column
-    private Date startTime;
+    private Date date;
 
     @Column
-    private Date endTime;
+    private ShiftEnum time;
 
     // No need for explicit constructors, getters, setters, equals, hashCode, or toString
     // Lombok's @Data annotation takes care of these.

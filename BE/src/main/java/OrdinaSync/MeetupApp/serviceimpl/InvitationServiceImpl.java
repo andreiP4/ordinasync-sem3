@@ -22,6 +22,7 @@ import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 
 @Service
@@ -46,7 +47,7 @@ public class InvitationServiceImpl implements InvitationService {
         if (calenderItem.isEmpty()) {
             throw new EntityNotFoundException("CALENDAR_ITEM_NOT_FOUND");
         }
-        if (requestAccessToken.getUserId() != calenderItem.get().getOwnerId()) {
+        if (!Objects.equals(requestAccessToken.getUserId(), calenderItem.get().getOwnerId())) {
             throw new UnauthorizedDataAccessException("NOT_OWN_CALENDAR");
         }
 
@@ -73,7 +74,7 @@ public class InvitationServiceImpl implements InvitationService {
         if (invitation.isEmpty()) {
             throw new EntityNotFoundException("INVITATION_NOT_FOUND");
         }
-        if (userEntity.get().getId() != invitation.get().getReceiver().getId()) {
+        if (!Objects.equals(userEntity.get().getId(), invitation.get().getReceiver().getId())) {
             throw new UnauthorizedDataAccessException("NOT_OWN_INVITATION");
         }
         if (request.getStatus() != StatusEnum.ACCEPTED && request.getStatus() != StatusEnum.REJECTED) {

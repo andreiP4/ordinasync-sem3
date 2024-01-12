@@ -11,10 +11,6 @@ const TemplateDesign = ({pageContent}) => {
             <Navbar bg="dark" variant="dark">
                 <Navbar.Brand href="#home"><img src={logo} width="200" height="60"
                                                 className="d-inline-block align-top"/></Navbar.Brand>
-                <Nav className="ms-auto">
-                    <Nav.Link href="/">Login</Nav.Link>
-                    <Nav.Link href="/RegisterPage">Sign Up</Nav.Link>
-                </Nav>
             </Navbar>
             <div className="content">
                 {pageContent}

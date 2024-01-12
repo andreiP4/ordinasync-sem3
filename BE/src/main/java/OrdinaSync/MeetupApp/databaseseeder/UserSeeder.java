@@ -30,16 +30,16 @@ public class UserSeeder implements CommandLineRunner {
 //        userEntity.setUserRoles(new HashSet<>());
 //        userEntity.getUserRoles().add(new UserRoleEntity(1l,RoleEnum.USER, userEntity));
 
-        UserEntity userEntity1 = new UserEntity();
-        userEntity1.setUsername("admin");
-        userEntity1.setPassword(passwordEncoder.encode("admin"));
-        userEntity1.setId(2L);
-        userEntity1.setUserRoles(new HashSet<>());
-        userEntity1.getUserRoles().add(new UserRoleEntity(2l,RoleEnum.ADMIN, userEntity1));
+//        UserEntity userEntity1 = new UserEntity();
+//        userEntity1.setUsername("admin");
+//        userEntity1.setPassword(passwordEncoder.encode("admin"));
+//        userEntity1.setId(2L);
+//        userEntity1.setUserRoles(new HashSet<>());
+//        userEntity1.getUserRoles().add(new UserRoleEntity(2l,RoleEnum.ADMIN, userEntity1));
 
 
         // Save the users to the database
-        userRepository.save(userEntity1);
+//        userRepository.save(userEntity1);
 //        userRepository.save(userEntity);
     }
 }

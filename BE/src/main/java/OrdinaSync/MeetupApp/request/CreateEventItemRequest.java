@@ -1,5 +1,7 @@
 package OrdinaSync.MeetupApp.request;
 
+import OrdinaSync.MeetupApp.entity.LocationEnum;
+import OrdinaSync.MeetupApp.entity.ShiftEnum;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -14,9 +16,9 @@ import java.util.Date;
 public class CreateEventItemRequest {
     private String title;
 
-    private String location;
+    private LocationEnum location;
 
-    private Date startTime;
+    private Date date;
 
-    private Date endTime;
+    private ShiftEnum timeslot;
 }

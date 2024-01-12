@@ -1,9 +1,11 @@
 import React, {useState} from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import RegisterService from '../services/RegisterService';
+import Logout from './Logout';
 
 const SignUp = () => {
 
+    const token = localStorage.getItem("accessToken");
     const [formData, setFormData] = useState({email: '', username: '', password: ''});
     const navigate = useNavigate();
 
@@ -14,10 +16,10 @@ const SignUp = () => {
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        RegisterService.postRegister(formData)
+        RegisterService.postRegister(formData, token)
             .then((response) => {
                 if (response.status == 200) {
-                    navigate("/register")
+                    navigate("/")
                 }
             })
             .catch((error) => {
@@ -25,9 +27,9 @@ const SignUp = () => {
     };
 
     return (
-        <div className="container d-flex align-items-center justify-content-center"
-             style={{background: '#EEB261', width: '300px', height: '380px', borderRadius: '10px', marginTop: 50}}>
-            <form onSubmit={handleSubmit}>
+        <div className="container d-flex align-items-center justify-content-center text-center"
+             style={{background: '#EEB261', width: '300px', height: '380px', borderRadius: '10px'}}>
+            <form onSubmit={handleSubmit} style={{alignItems: 'center'}}>
                 <div className="row justify-content-center">
                     <div className="col-md-12">
                         <div className="text-center mb-4">
@@ -56,6 +58,7 @@ const SignUp = () => {
                             </div>
                     </div>
                 </div>
+                <button><Link onClick={Logout} style={{color:"#ffffff"}}>Log Out</Link></button>
             </form>
         </div>
     );

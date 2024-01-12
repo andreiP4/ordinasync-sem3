@@ -13,7 +13,7 @@ function SearchBar({ placeholder, onSelectUser }) {
   const token = localStorage.getItem("accessToken");
 
   useEffect(() => {
-    SearchUserService.getUsers(token).then((response) =>
+    SearchUserService.getAllUsers(token).then((response) =>
       setFilteredData(response.data)
     );
   }, [wordEntered]);
@@ -21,10 +21,6 @@ function SearchBar({ placeholder, onSelectUser }) {
   const clearInput = () => {
     setFilteredData([]);
     setWordEntered("");
-  };
-
-  const handleUserClick = (userId) => {
-    onSelectUser(userId);
   };
 
   return (
@@ -57,8 +53,7 @@ function SearchBar({ placeholder, onSelectUser }) {
           .map((item) => (
             <Link
               className="dataItem"
-              onClick={() => handleUserClick(item.id)}
-              key={item.id}
+              to={`/schedule/${item.username}`}
             >
               <p>{item.username}</p>
             </Link>

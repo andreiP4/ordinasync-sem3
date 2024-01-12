@@ -18,4 +18,9 @@ public class UserServiceImpl implements UserService {
     public List<UserResponse> getAll() {
         return userRepository.findAll().stream().map(UserConvertor::convert).toList();
     }
+
+    @Override
+    public List<UserResponse> getAllUsers() {
+        return userRepository.findAllUsers().stream().map(UserConvertor::convert).toList();
+    }
 }

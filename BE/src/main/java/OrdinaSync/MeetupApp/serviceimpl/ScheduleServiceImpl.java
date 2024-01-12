@@ -2,7 +2,9 @@ package OrdinaSync.MeetupApp.serviceimpl;
 
 import OrdinaSync.MeetupApp.config.security.auth.token.AccessToken;
 import OrdinaSync.MeetupApp.entity.CalenderItem;
+import OrdinaSync.MeetupApp.entity.RoleEnum;
 import OrdinaSync.MeetupApp.entity.UserEntity;
+import OrdinaSync.MeetupApp.entity.UserRoleEntity;
 import OrdinaSync.MeetupApp.repository.CalenderItemRepository;
 import OrdinaSync.MeetupApp.repository.UserRepository;
 import OrdinaSync.MeetupApp.request.CreateCalenderItemRequest;
@@ -133,11 +135,14 @@ public class ScheduleServiceImpl implements ScheduleService {
     }
 
     @Override
-    public GetCalenderItemsResponse getUserScheduleItems(long userId, GetCalenderItemsRequest request) {
+    public GetCalenderItemsResponse getUserScheduleItems(String username, GetCalenderItemsRequest request) {
         //get the user
-        Optional<UserEntity> userEntity = userRepository.findById(userId);
+        Optional<UserEntity> userEntity = Optional.of(userRepository.findByUsername(username));
         if (userEntity.isEmpty()) {
             throw new EntityNotFoundException("USER_NOT_FOUND");
+        }
+        if (userRepository.findAllAdmins().contains(userEntity.get())) {
+            throw new UnauthorizedDataAccessException("ACCESS_FORBIDDEN");
         }
 
         //make sure startdate isnt before enddate
@@ -149,7 +154,7 @@ public class ScheduleServiceImpl implements ScheduleService {
         }
 
         //get the calenderItems
-        List<CalenderItem> calenderItems = calenderItemRepository.getAllByDateBetweenAndOwnerId(request.getStart(), request.getEnd(), userId);
+        List<CalenderItem> calenderItems = calenderItemRepository.getAllByDateBetweenAndOwnerId(request.getStart(), request.getEnd(), userEntity.get().getId());
 
         //build the response
         return GetCalenderItemsResponse.builder()

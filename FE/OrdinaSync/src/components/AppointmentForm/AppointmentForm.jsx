@@ -6,12 +6,15 @@ class AppointmentForm extends React.Component {
   constructor(props) {
     super(props);
     let date = this.props.slot.start;
+    let endDate = this.props.slot.end;
     let dateString = ('0' + date.getDate()).slice(-2) + '-' + ('0' + (date.getMonth()+1)).slice(-2) + '-' + date.getFullYear();
+    let endDateString = ('0' + (endDate.getDate()-1)).slice(-2) + '-' + ('0' + (endDate.getMonth()+1)).slice(-2) + '-' + endDate.getFullYear();
     this.state = {
       title: "Available",
       location: "",
       date: date,
       dateString: dateString,
+      endDateString: endDateString,
       timeslot: "",
     };
   }
@@ -81,11 +84,16 @@ class AppointmentForm extends React.Component {
           </div>
           <div>
             <label>Date:</label>
-            <input
-              type="text" 
-              value={this.state.dateString}
-              readOnly
-            />
+            {this.state.dateString === this.state.endDateString ? 
+            (<input
+            type="text" 
+            value={this.state.dateString}
+            readOnly
+          />) : (<input
+            type="text" 
+            value={this.state.dateString + " to " + this.state.endDateString}
+            readOnly
+          />)}
           </div>
           <div>
             <label>Period:</label>

@@ -13,7 +13,7 @@ public interface ScheduleService {
     CreateCalenderItemResponse createScheduleItem(CreateCalenderItemRequest request);
     UpdateCalenderItemResponse updateScheduleItem(UpdateCalenderItemRequest request);
     GetCalenderItemsResponse getOwnScheduleItems(GetCalenderItemsRequest request);
-    GetCalenderItemsResponse getUserScheduleItems(long userId, GetCalenderItemsRequest request);
+    GetCalenderItemsResponse getUserScheduleItems(String username, GetCalenderItemsRequest request);
 
     JoinCalenderItemResponse joinCalenderItem(JoinCalenderItemRequest request);
 }

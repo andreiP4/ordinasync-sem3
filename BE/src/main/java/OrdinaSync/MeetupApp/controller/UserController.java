@@ -17,9 +17,14 @@ public class UserController{
     private final UserService userService;
 
 
-    @GetMapping()
+    @GetMapping("/all")
     public ResponseEntity<List<UserResponse>> getAll() {
         return ResponseEntity.ok().body(userService.getAll());
+    }
+
+    @GetMapping()
+    public ResponseEntity<List<UserResponse>> getAllUsers() {
+        return ResponseEntity.ok().body(userService.getAllUsers());
     }
 
 }

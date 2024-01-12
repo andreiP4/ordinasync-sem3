@@ -5,7 +5,6 @@ import AppointmentDetails from "../components/AppointmentDetails/AppointmentDeta
 import InvitationComponent from '../components/invitations/InvitationComponent';
 
 const SchedulerPage = ({
-  userId,
   selectedAppointment: propSelectedAppointment,
 }) => {
   const [selectedAppointment, setSelectedAppointment] = useState(null);
@@ -28,15 +27,13 @@ const SchedulerPage = ({
       <div className="scheduler">
         <SearchBar
           placeholder="Start typing a username..."
-          onSelectAppointment={handleAppointmentSelect}
         />
         <br></br>
         <SchedulerComponent
-          userId={userId}
           onSelectAppointment={handleAppointmentSelect}
         />
           <br></br>
-          <InvitationComponent/>
+        <InvitationComponent/>
       </div>
     </div>
   );

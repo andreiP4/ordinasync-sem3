@@ -6,6 +6,7 @@ import LoginService from '../services/LoginService';
 import {Link} from 'react-router-dom';
 import SignUp from "../components/SignUp.jsx";
 import TemplateDesign from "./TemplateDesign.jsx";
+import {decodeToken} from "react-jwt";
 
 const Login = () => {
     const [formData, setFormData] = useState({username: '', password: ''});
@@ -21,7 +22,15 @@ const Login = () => {
         LoginService.postLogin(formData)
             .then((response) => {
                 if (response.status == 200) {
-                    navigate("/scheduler")
+                    let token = localStorage.getItem("accessToken");
+                    let role = decodeToken(token).roles[0];
+                    console.log(role);
+                    if (role == "ADMIN") {
+                        navigate("/admin/register");
+                    }
+                    else {
+                        navigate("/schedule/" + formData.username);
+                    }
                 }
             })
             .catch((error) => {
@@ -32,7 +41,7 @@ const Login = () => {
         <div className='text-center'>
         <div>
             <h2>Login</h2>
-            <form onSubmit={handleSubmit}>
+            <form onSubmit={handleSubmit} style={{alignItems: 'center'}}>
                 <div>
                     <label htmlFor="username">Username:</label>
                     <input
@@ -53,10 +62,9 @@ const Login = () => {
                         onChange={handleChange}
                     />
                 </div>
-                <button type="submit">Login</button>
-                <Link to="/register">
-                    <button>Register</button>
-                </Link>
+                <div>
+                    <button type="submit">Login</button>
+                </div>
             </form>
         </div>
         </div>

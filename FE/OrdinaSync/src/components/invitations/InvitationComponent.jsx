@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import './InvitationComponent.css';
 import InvitationService from '../../services/InvitationService';
+import Logout from '../Logout';
+import { Link } from 'react-router-dom';
 
 const InvitationComponent = () => {
     const token = localStorage.getItem("accessToken");
@@ -75,6 +77,9 @@ const InvitationComponent = () => {
                     </div>)
                 })
                 }
+            </div>
+            <div>
+                <button><Link onClick={Logout} style={{color:"#ffffff"}}>Log Out</Link></button>
             </div>
         </div>
     )

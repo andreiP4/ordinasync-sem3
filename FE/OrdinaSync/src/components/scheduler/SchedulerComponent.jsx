@@ -199,6 +199,40 @@ const SchedulerComponent = ({ onSelectAppointment }) => {
     ]);
   };
 
+  const handleEventCreate = (appointment) => {
+    let startTime, endTime;
+      startTime = new Date(date);
+      endTime = new Date(date);
+      startTime.setMinutes(0);
+      startTime.setSeconds(0);
+      endTime.setMinutes(0);
+      endTime.setSeconds(0);
+      if(appointment.time === 'MORNING') {
+        startTime.setHours(9);
+        endTime.setHours(13);
+        
+      } else if(appointment.time === 'AFTERNOON') {
+        startTime.setHours(13);
+        endTime.setHours(17);
+        
+      } else if(appointment.time === 'ALL_DAY') {
+        startTime.setHours(9);
+        endTime.setHours(17);
+        
+      }
+    // Close the modal
+    setIsModalOpen(false);
+    // Update the events state with the newly created appointment
+    setEvents((prevEvents) => [
+      ...prevEvents,
+      {
+        title: appointment.title + " ~ " + appointment.location,
+        start: startTime,
+        end: endTime,
+      },
+    ]);
+  };
+
   const handleCloseModal = () => {
     // Close the modal without creating an appointment
     setIsModalOpen(false);
@@ -255,7 +289,7 @@ const SchedulerComponent = ({ onSelectAppointment }) => {
       <ModalComponent
         isOpen={isModalOpen}
         onRequestClose={handleCloseModal}
-        onAppointmentCreate={handleAppointmentCreate}
+        onAppointmentCreate={isSchedule ? handleAppointmentCreate : handleEventCreate}
       >
         {selectedAppointment ? (
           <AppointmentDetails
@@ -266,6 +300,7 @@ const SchedulerComponent = ({ onSelectAppointment }) => {
         {selectedSlot ? (
           <AppointmentForm
             slot={selectedSlot}
+            isSchedule={isSchedule}
             onCreate={handleAppointmentCreate}
             onCancel={handleCloseModal}
           />

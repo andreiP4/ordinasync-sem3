@@ -7,6 +7,7 @@ import RegisterPage from "./pages/RegisterPage.jsx";
 import Header from "./components/Header.jsx";
 import 'bootstrap/dist/css/bootstrap.min.css';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
+import EventCreatePage from './pages/EventCreatePage';
 
 function App() {
   return (
@@ -19,6 +20,7 @@ function App() {
           </Route>
           <Route path="/admin" element={<ProtectedRoute isAllowed={["ADMIN"]}/>}>
             <Route path="/admin/register" element={<RegisterPage/>}/>
+            <Route path = "/admin/createevent" element ={<EventCreatePage/>}/>
           </Route>
         </Routes>
       </BrowserRouter>

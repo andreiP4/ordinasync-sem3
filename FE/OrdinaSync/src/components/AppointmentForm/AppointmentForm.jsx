@@ -1,11 +1,13 @@
 import React, { useState } from "react";
 import "./AppointmentForm.css";
 import SchedulerService from "../../services/SchedulerService";
+import EventsService from "../../services/EventsService";
 
 class AppointmentForm extends React.Component {
   constructor(props) {
     super(props);
     let date = this.props.slot.start;
+    let isSchedule = this.props.isSchedule;
     let endDate = this.props.slot.end;
     let dateString = ('0' + date.getDate()).slice(-2) + '-' + ('0' + (date.getMonth()+1)).slice(-2) + '-' + date.getFullYear();
     let endDateString = ('0' + (endDate.getDate()-1)).slice(-2) + '-' + ('0' + (endDate.getMonth()+1)).slice(-2) + '-' + endDate.getFullYear();
@@ -36,26 +38,52 @@ class AppointmentForm extends React.Component {
   handleCreate = () => {
     const { title, location, date, timeslot } = this.state;
 
-    if (title && location && date && timeslot) {
-      SchedulerService.postSchedule(this.state, this.token).then((response) => {
-        if (response.status == 200) {
-          const newAppointment = response.data;
-          // Call the parent component's onCreate prop to handle the new appointment
-          this.props.onCreate(newAppointment);
-
-          // Clear the form fields
-          this.setState({
-            title: "",
-            location: "",
-            date: "",
-            timeslot: "",
-          });
-        }
-      });
-
-      this.props.onCreate({ title, location, date, timeslot });
-      this.setState({ title: "", location: "", date: "", timeslot: "", dateString: "" });
+    if(isSchedule == true){//schedule item creation
+      if (title && location && date && timeslot) {
+        SchedulerService.postSchedule(this.state, this.token).then((response) => {
+          if (response.status == 200) {
+            const newAppointment = response.data;
+            // Call the parent component's onCreate prop to handle the new appointment
+            this.props.onCreate(newAppointment);
+  
+            // Clear the form fields
+            this.setState({
+              title: "",
+              location: "",
+              date: "",
+              timeslot: "",
+            });
+          }
+        });
+  
+        this.props.onCreate({ title, location, date, timeslot });
+        this.setState({ title: "", location: "", date: "", timeslot: "", dateString: "" });
+      }
     }
+
+    else{//event creation
+      if (title && location && date && timeslot) {
+        SchedulerService.postEvent(this.state, this.token).then((response) => {
+          if (response.status == 200) {
+            const newAppointment = response.data;
+            // Call the parent component's onCreate prop to handle the new appointment
+            this.props.onCreate(newAppointment);
+  
+            // Clear the form fields
+            this.setState({
+              title: "",
+              location: "",
+              date: "",
+              timeslot: "",
+            });
+          }
+        });
+  
+        this.props.onCreate({ title, location, date, timeslot });
+        this.setState({ title: "", location: "", date: "", timeslot: "", dateString: "" });
+      }
+    }
+    
   };
 
   render() {

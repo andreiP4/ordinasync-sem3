@@ -19,7 +19,21 @@ const EventsService = {
             console.error("An error occurred:", error);
             throw error;
         } 
-    }
+    },
+
+    postEvent: async (eventData, token) =>{
+      try{
+        const response = await axios.post(`${BASE_URL}/events/create`, eventData, {
+          headers : {
+            'Authorization': `Bearer ${token}`
+          }
+        });
+        return response;
+      } catch (error){
+        console.error("An error occurred:", error);
+        throw error;
+      }
+  }
 }
 
 export default EventsService;

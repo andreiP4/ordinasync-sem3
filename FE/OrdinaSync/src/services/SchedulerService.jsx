@@ -51,6 +51,20 @@ const SchedulerService = {
           console.error("An error occurred:", error);
           throw error;
         }
+    },
+
+    joinSchedule: async (joinScheduleData, token) => {
+        try {
+            const response = await axios.post(`${BASE_URL}/schedule/join`, joinScheduleData, {
+                headers: {
+                    'Authorization': `Bearer ${token}`
+                }
+            });
+            return response;
+        } catch (error) {
+            console.error("An error occurred:", error);
+            throw error;
+        }
     }
 }
 

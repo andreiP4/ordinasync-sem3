@@ -7,14 +7,8 @@ import OrdinaSync.MeetupApp.entity.UserEntity;
 import OrdinaSync.MeetupApp.entity.UserRoleEntity;
 import OrdinaSync.MeetupApp.repository.CalenderItemRepository;
 import OrdinaSync.MeetupApp.repository.UserRepository;
-import OrdinaSync.MeetupApp.request.CreateCalenderItemRequest;
-import OrdinaSync.MeetupApp.request.JoinCalenderItemRequest;
-import OrdinaSync.MeetupApp.request.UpdateCalenderItemRequest;
-import OrdinaSync.MeetupApp.request.GetCalenderItemsRequest;
-import OrdinaSync.MeetupApp.response.CreateCalenderItemResponse;
-import OrdinaSync.MeetupApp.response.JoinCalenderItemResponse;
-import OrdinaSync.MeetupApp.response.UpdateCalenderItemResponse;
-import OrdinaSync.MeetupApp.response.GetCalenderItemsResponse;
+import OrdinaSync.MeetupApp.request.*;
+import OrdinaSync.MeetupApp.response.*;
 import OrdinaSync.MeetupApp.service.ScheduleService;
 import OrdinaSync.MeetupApp.serviceimpl.exception.ArgumentLengthException;
 import OrdinaSync.MeetupApp.serviceimpl.exception.CalenderException;
@@ -197,6 +191,40 @@ public class ScheduleServiceImpl implements ScheduleService {
                 .build();
     }
 
+    @Override
+    public LeaveCalenderItemResponse leaveCalenderItem(LeaveCalenderItemRequest request) {
+
+        //make sure the user that is being added is the user submitting the request
+        if (requestAccessToken.getUserId() != request.getUserid()) {
+            throw new UnauthorizedDataAccessException("NOT_OWN_CALENDAR");
+        }
+        //get the user
+        Optional<UserEntity> userEntity = userRepository.findById(requestAccessToken.getUserId());
+        if (userEntity.isEmpty()) {
+            throw new EntityNotFoundException("USER_NOT_FOUND");
+        }
+
+        //get the calenderItem
+        Optional<CalenderItem> calenderItem = calenderItemRepository.findById(request.getCalenderItemId());
+        if (calenderItem.isEmpty()) {
+            throw new EntityNotFoundException("CALENDAR_ITEM_NOT_FOUND");
+        }
+
+        //make sure the user is not already in the calenderItem
+        if (!calenderItem.get().getAttendees().contains(userEntity.get())) {
+            throw new CalenderException("USER_NOT_IN_CALENDAR_ITEM");
+        }
+
+        //add the user to the calenderItem
+        List<UserEntity> attendees = new ArrayList<>(calenderItem.get().getAttendees());
+        attendees.remove(userEntity.get());
+        calenderItem.get().setAttendees(attendees);
+        calenderItemRepository.delete(calenderItem.get());
+
+        return LeaveCalenderItemResponse.builder()
+                .message("LEFT" + " " + "username: " + userEntity.get().getUsername())
+                .build();
+    }
 
     private void calenderItemValidator(CalenderItem calenderItem) {
 

@@ -120,8 +120,11 @@ public class ScheduleServiceImpl implements ScheduleService {
 
 
         //get the calenderItems
-        List<CalenderItem> calenderItems = calenderItemRepository.getAllByDateBetweenAndOwnerId(request.getStart(), request.getEnd(), requestAccessToken.getUserId());
+        System.out.println(requestAccessToken.getUserId());
 
+        List<CalenderItem> calenderItems = calenderItemRepository.getAllOwnCalendarItems(request.getStart(), request.getEnd(), requestAccessToken.getUserId());
+
+        System.out.println(calenderItems);
         //build the response
         return GetCalenderItemsResponse.builder()
                 .calenderItems(calenderItems)
@@ -148,7 +151,8 @@ public class ScheduleServiceImpl implements ScheduleService {
         }
 
         //get the calenderItems
-        List<CalenderItem> calenderItems = calenderItemRepository.getAllByDateBetweenAndOwnerId(request.getStart(), request.getEnd(), userEntity.get().getId());
+        //TODO Change this to also pull items where im attending.
+        List<CalenderItem> calenderItems = calenderItemRepository.getAllOwnCalendarItems(request.getStart(), request.getEnd(), userEntity.get().getId());
 
         //build the response
         return GetCalenderItemsResponse.builder()

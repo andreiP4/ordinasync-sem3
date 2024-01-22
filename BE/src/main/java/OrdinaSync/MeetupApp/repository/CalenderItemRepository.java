@@ -2,6 +2,8 @@ package OrdinaSync.MeetupApp.repository;
 
 import OrdinaSync.MeetupApp.entity.CalenderItem;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.time.LocalDateTime;
@@ -12,5 +14,15 @@ import java.util.List;
 public interface CalenderItemRepository extends JpaRepository<CalenderItem, Long> {
 
 
-    List<CalenderItem> getAllByDateBetweenAndOwnerId( Date start, Date end, Long ownerId);
+
+
+    @Query("SELECT ci " +
+            "FROM CalenderItem ci " +
+            "WHERE (ci.ownerId = :ownerId OR :ownerId IN (SELECT u.id FROM UserEntity u JOIN ci.attendees a WHERE u = a)) " +
+            "AND ci.date BETWEEN :start AND :end")
+    List<CalenderItem> getAllOwnCalendarItems(
+            @Param("start") Date start,
+            @Param("end") Date end,
+            @Param("ownerId") Long ownerId
+    );
 }

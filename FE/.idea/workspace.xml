@@ -5,8 +5,11 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="cdb79eb1-973c-4c7b-b8d7-faf5d6f3aa82" name="Changes" comment="Added Register button that redirects to registerPage">
-      <change beforePath="$PROJECT_DIR$/../.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../BE/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/../BE/src/main/resources/application.properties" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/OrdinaSync/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/OrdinaSync/package-lock.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/OrdinaSync/src/components/AppointmentForm/AppointmentForm.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/OrdinaSync/src/components/AppointmentForm/AppointmentForm.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/OrdinaSync/src/components/scheduler/SchedulerComponent.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/OrdinaSync/src/components/scheduler/SchedulerComponent.jsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -34,21 +37,21 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "RunOnceActivity.OpenProjectViewOnStart": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "WebServerToolWindowFactoryState": "false",
-    "git-widget-placeholder": "leaveEvent",
-    "last_opened_file_path": "D:/Fontys University of Applied Science/Sem 3/Group Project/Sprint D/s3-g3-ordinasync/FE/OrdinaSync",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;WebServerToolWindowFactoryState&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;develop&quot;,
+    &quot;last_opened_file_path&quot;: &quot;D:/Fontys University of Applied Science/Sem 3/Group Project/Sprint D/s3-g3-ordinasync/FE/OrdinaSync&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RunManager">
     <configuration default="true" type="JetRunConfigurationType">
       <module name="FE" />
@@ -70,6 +73,7 @@
       <workItem from="1699954844671" duration="16000" />
       <workItem from="1700126651483" duration="634000" />
       <workItem from="1702396097192" duration="1455000" />
+      <workItem from="1705920813231" duration="1389000" />
     </task>
     <task id="LOCAL-00001" summary="Added Register button that redirects to registerPage">
       <option name="closed" value="true" />

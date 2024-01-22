@@ -34,7 +34,7 @@ public class ScheduleController {
         return ResponseEntity.ok().body(scheduleService.createScheduleItem(request));
     }
 
-    @RolesAllowed({"USER"})
+    @RolesAllowed({"USER", "ADMIN"})
     @GetMapping("{username}")
     public ResponseEntity<GetCalenderItemsResponse> getUserSchedule( @PathVariable(value = "username") final String username, @RequestParam(value = "startTime") Date startTime, @RequestParam(value = "endTime") Date endTime ){
         try {
@@ -46,7 +46,7 @@ public class ScheduleController {
         }
     }
 
-    @RolesAllowed({"USER"})
+    @RolesAllowed({"USER", "ADMIN"})
     @GetMapping()
     public ResponseEntity<GetCalenderItemsResponse> getOwnSchedule(@RequestParam(name = "startTime")Date startTime, @RequestParam(name = "endTime") Date endTime ) {
         GetCalenderItemsRequest request = new GetCalenderItemsRequest(startTime, endTime);

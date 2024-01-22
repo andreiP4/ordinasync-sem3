@@ -30,7 +30,9 @@ public class UserSeeder implements CommandLineRunner {
         userEntity1.setUserRoles(new HashSet<>());
         userEntity1.getUserRoles().add(new UserRoleEntity(2l,RoleEnum.ADMIN, userEntity1));
 
-
+        if (userRepository.findByUsername(userEntity1.getUsername()) != null) {
+            return;
+        }
         // Save the users to the database
        userRepository.save(userEntity1);
     }

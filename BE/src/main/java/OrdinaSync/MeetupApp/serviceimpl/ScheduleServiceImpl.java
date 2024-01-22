@@ -120,11 +120,9 @@ public class ScheduleServiceImpl implements ScheduleService {
 
 
         //get the calenderItems
-        System.out.println(requestAccessToken.getUserId());
 
         List<CalenderItem> calenderItems = calenderItemRepository.getAllOwnCalendarItems(request.getStart(), request.getEnd(), requestAccessToken.getUserId());
 
-        System.out.println(calenderItems);
         //build the response
         return GetCalenderItemsResponse.builder()
                 .calenderItems(calenderItems)

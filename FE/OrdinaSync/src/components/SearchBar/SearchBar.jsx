@@ -54,6 +54,7 @@ function SearchBar({ placeholder, onSelectUser }) {
             <Link
               className="dataItem"
               to={`/schedule/${item.username}`}
+              onClick={clearInput}
             >
               <p>{item.username}</p>
             </Link>

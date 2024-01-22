@@ -5,10 +5,8 @@ import OrdinaSync.MeetupApp.request.RegisterRequest;
 import OrdinaSync.MeetupApp.response.LoginResponse;
 import OrdinaSync.MeetupApp.response.RegisterResponse;
 import OrdinaSync.MeetupApp.service.AuthService;
-import OrdinaSync.MeetupApp.serviceimpl.AuthServiceImpl;
 import jakarta.annotation.security.RolesAllowed;
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
@@ -19,7 +17,7 @@ import org.springframework.web.bind.annotation.*;
 @RequiredArgsConstructor
 public class AuthController {
 
-    private final AuthServiceImpl authService;
+    private final AuthService authService;
 
     @RolesAllowed("ADMIN")
     @PostMapping("/register")

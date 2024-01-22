@@ -18,6 +18,7 @@ class AppointmentForm extends React.Component {
       dateString: dateString,
       endDateString: endDateString,
       timeslot: "",
+      isSchedule: isSchedule,
     };
   }
 
@@ -38,7 +39,7 @@ class AppointmentForm extends React.Component {
   handleCreate = () => {
     const { title, location, date, timeslot } = this.state;
 
-    if(isSchedule == true){//schedule item creation
+    if(this.isSchedule == true){//schedule item creation
       if (title && location && date && timeslot) {
         SchedulerService.postSchedule(this.state, this.token).then((response) => {
           if (response.status == 200) {
@@ -63,7 +64,7 @@ class AppointmentForm extends React.Component {
 
     else{//event creation
       if (title && location && date && timeslot) {
-        SchedulerService.postEvent(this.state, this.token).then((response) => {
+        SchedulerService.postSchedule(this.state, this.token).then((response) => {
           if (response.status == 200) {
             const newAppointment = response.data;
             // Call the parent component's onCreate prop to handle the new appointment

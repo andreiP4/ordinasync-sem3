@@ -66,7 +66,8 @@ const SchedulerComponent = ({ onSelectAppointment }) => {
                 return {
                   title: title + " ~ " + location,
                   start: startTime,
-                  end: endTime
+                  end: endTime,
+                  id: id
                 }
               });
 
@@ -105,7 +106,8 @@ const SchedulerComponent = ({ onSelectAppointment }) => {
                 return {
                   title: title + " ~ " + location,
                   start: startTime,
-                  end: endTime
+                  end: endTime,
+                  id: id
                 }
               });
               setEvents([...newEvents]);
@@ -141,7 +143,8 @@ const SchedulerComponent = ({ onSelectAppointment }) => {
               return {
                 title: title + " ~ " + location,
                 start: startTime,
-                end: endTime
+                end: endTime,
+                id: id
               }
             });
             setEvents([...newEvents]);
@@ -245,6 +248,7 @@ const SchedulerComponent = ({ onSelectAppointment }) => {
     setSelectedAppointment(event);
     setSelectedSlot(null);
     setIsModalOpen(true);
+    console.log(event);
 
     // Call the provided callback to inform the parent component (SchedulerPage)
     if (onSelectAppointment) {

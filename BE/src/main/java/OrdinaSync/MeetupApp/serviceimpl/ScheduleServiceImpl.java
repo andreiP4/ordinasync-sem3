@@ -223,7 +223,13 @@ public class ScheduleServiceImpl implements ScheduleService {
         List<UserEntity> attendees = new ArrayList<>(calenderItem.get().getAttendees());
         attendees.remove(userEntity.get());
         calenderItem.get().setAttendees(attendees);
-        calenderItemRepository.delete(calenderItem.get());
+        if (attendees.isEmpty()) {
+            calenderItemRepository.delete(calenderItem.get());
+            return LeaveCalenderItemResponse.builder()
+                    .message("LEFT" + " " + "username: " + userEntity.get().getUsername() + " " + "CALENDAR_ITEM_DELETED")
+                    .build();
+        }
+        calenderItemRepository.save(calenderItem.get());
 
         return LeaveCalenderItemResponse.builder()
                 .message("LEFT" + " " + "username: " + userEntity.get().getUsername())

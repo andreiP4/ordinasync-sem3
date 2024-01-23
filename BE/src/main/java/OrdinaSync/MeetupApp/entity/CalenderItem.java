@@ -40,6 +40,9 @@ public class CalenderItem {
     @Column
     private ShiftEnum time;
 
+    @Column
+    private boolean isEvent;
+
     // No need for explicit constructors, getters, setters, equals, hashCode, or toString
     // Lombok's @Data annotation takes care of these.
 }

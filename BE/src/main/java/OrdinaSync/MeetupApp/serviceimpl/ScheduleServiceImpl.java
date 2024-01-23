@@ -45,14 +45,31 @@ public class ScheduleServiceImpl implements ScheduleService {
             throw new UnauthorizedDataAccessException("NOT_OWN_CALENDAR");
         }
         //validate the calenderItem
-        CalenderItem calenderItem = CalenderItem.builder()
-                .title(request.getTitle())
-                .ownerId(requestAccessToken.getUserId())
-                .attendees(List.of(userEntity.get()))
-                .location(request.getLocation())
-                .date(request.getDate())
-                .time(request.getTimeslot())
-                .build();
+        CalenderItem calenderItem = new CalenderItem();
+        if (requestAccessToken.hasRole("ADMIN")) {
+            calenderItem = CalenderItem.builder()
+                    .title(request.getTitle())
+                    .ownerId(requestAccessToken.getUserId())
+                    .attendees(userRepository.findAllUsers())
+                    .location(request.getLocation())
+                    .date(request.getDate())
+                    .time(request.getTimeslot())
+                    .isEvent(true)
+                    .build();
+
+        }
+        else {
+            calenderItem = CalenderItem.builder()
+                    .title(request.getTitle())
+                    .ownerId(requestAccessToken.getUserId())
+                    .attendees(null)
+                    .location(request.getLocation())
+                    .date(request.getDate())
+                    .time(request.getTimeslot())
+                    .isEvent(false)
+                    .build();
+
+        }
 
         calenderItemValidator(calenderItem);
 
@@ -63,6 +80,7 @@ public class ScheduleServiceImpl implements ScheduleService {
                 .location(calenderItem.getLocation())
                 .Date(calenderItem.getDate())
                 .timeslot(calenderItem.getTime())
+                .isEvent(calenderItem.isEvent())
                 .build();
     }
 

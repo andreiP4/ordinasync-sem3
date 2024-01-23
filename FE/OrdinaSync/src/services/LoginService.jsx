@@ -8,7 +8,7 @@ const   LoginService = {
       const response = await axios.post(`${BASE_URL}/auth/login`, data);
       
       if (response.status === 200) {
-        localStorage.setItem("accessToken", response.data.accessToken);
+        sessionStorage.setItem("accessToken", response.data.accessToken);
       }
 
       return response;

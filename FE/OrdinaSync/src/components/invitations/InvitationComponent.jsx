@@ -5,7 +5,7 @@ import Logout from '../Logout';
 import { Link } from 'react-router-dom';
 
 const InvitationComponent = () => {
-    const token = localStorage.getItem("accessToken");
+    const token = sessionStorage.getItem("accessToken");
 
     const [invitations, setInvitations] = useState([]);
     const [sentOrReceived, setSentOrReceived] = useState(false);

@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import SchedulerComponent from "../scheduler/SchedulerComponent";
 import SearchBar from "../SearchBar/SearchBar";
-// import AppointmentDetails from "../components/AppointmentDetails/AppointmentDetails";
 import InvitationComponent from "../invitations/InvitationComponent";
 
 const SchedulerPageContent = ({

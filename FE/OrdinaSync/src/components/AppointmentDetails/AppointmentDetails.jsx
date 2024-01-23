@@ -5,7 +5,7 @@ import {decodeToken} from 'react-jwt';
 
 class AppointmentDetails extends React.Component {
 
-  token = localStorage.getItem("accessToken");
+  token = sessionStorage.getItem("accessToken");
   decodedToken = decodeToken(this.token);
 
   constructor(props) {
@@ -17,7 +17,9 @@ class AppointmentDetails extends React.Component {
       location: split[1],
       startTime: this.props.appointment.start.toLocaleString(),
       endTime: this.props.appointment.end.toLocaleString(),
+      inPast: this.props.appointment.start <= new Date() && this.props.appointment.end <= new Date(),
     };
+    console.log(this.state.inPast);
   }
 
   render() {
@@ -37,11 +39,13 @@ class AppointmentDetails extends React.Component {
                     Close
                   </button>
                 </div>
+                {this.state.inPast === false &&
                 <div className="div2">
                   <button type="button" onClick={this.handleButtonClick}>
                     Join
                   </button>
                 </div>
+                }
               </div>
             </div>
           </div>
@@ -55,7 +59,6 @@ class AppointmentDetails extends React.Component {
   handleButtonClick = () => {
     const currentUserId = this.decodedToken.userId;
     const calendarId = this.state.id;
-    console.log("calendar id" + calendarId);
     if (this.state.id) {
       SchedulerService.joinSchedule({calenderItemId: calendarId, userid: currentUserId}, this.token).then((response) => {
         if (response.status == 200) {
@@ -74,7 +77,6 @@ class AppointmentDetails extends React.Component {
       });
 
       this.props.onCreate({id: this.state.id, userid: currentUserId});
-      console.log(this.state.id, currentUserId);
     }
   };
 }

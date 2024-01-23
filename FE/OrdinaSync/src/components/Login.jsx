@@ -1,11 +1,7 @@
 import React, {useState} from 'react';
 import '../services/LoginService'
 import {useNavigate} from 'react-router-dom';
-import Header from '../components/Header';
 import LoginService from '../services/LoginService';
-import {Link} from 'react-router-dom';
-import SignUp from "../components/SignUp.jsx";
-import TemplateDesign from "./TemplateDesign.jsx";
 import {decodeToken} from "react-jwt";
 
 const Login = () => {
@@ -22,9 +18,8 @@ const Login = () => {
         LoginService.postLogin(formData)
             .then((response) => {
                 if (response.status == 200) {
-                    let token = localStorage.getItem("accessToken");
+                    let token = sessionStorage.getItem("accessToken");
                     let role = decodeToken(token).roles[0];
-                    console.log(role);
                     if (role == "ADMIN") {
                         navigate("/admin/register");
                     }
@@ -34,14 +29,15 @@ const Login = () => {
                 }
             })
             .catch((error) => {
+                alert("Invalid credentials! Please try again.")
             });
     };
 
     return (
         <div className='text-center'>
         <div>
-            <h2>Login</h2>
             <form onSubmit={handleSubmit} style={{alignItems: 'center'}}>
+            <h2>Login to OrdinaSync</h2>
                 <div>
                     <label htmlFor="username">Username:</label>
                     <input

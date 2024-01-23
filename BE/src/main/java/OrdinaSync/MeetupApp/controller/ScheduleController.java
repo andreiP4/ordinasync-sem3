@@ -28,7 +28,7 @@ public class ScheduleController {
 
     ScheduleServiceImpl scheduleService;
 
-    @RolesAllowed({"USER"})
+    @RolesAllowed({"USER", "ADMIN"})
     @PostMapping("/create")
     public ResponseEntity<CreateCalenderItemResponse> createSchedule( @RequestBody CreateCalenderItemRequest request){
         return ResponseEntity.ok().body(scheduleService.createScheduleItem(request));

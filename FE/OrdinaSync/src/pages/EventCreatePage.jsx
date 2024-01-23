@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
-import axios from 'axios';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
-import EventsService from '../services/EventsService';
+import SchedulerService from '../services/SchedulerService';
 import { Link } from 'react-router-dom';
 
 const EventCreatePage = () => {
@@ -33,7 +32,7 @@ const EventCreatePage = () => {
       };
 
       try {
-        await EventsService.postEvent(eventData, localStorage.getItem("accessToken"));
+        await SchedulerService.postSchedule(eventData, sessionStorage.getItem("accessToken"));
         alert("success");
 
         // Clear the form fields

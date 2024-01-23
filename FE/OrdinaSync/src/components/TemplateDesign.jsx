@@ -12,7 +12,7 @@ const TemplateDesign = ({ pageContent }) => {
       style={{ background: "linear-gradient(#F7BE6A, #BA722E)" }}
     >
       <Navbar bg="dark" variant="dark">
-        <Navbar.Brand href="#home">
+        <Navbar.Brand href="https://ordina.com">
           <img
             src={logo}
             width="200"

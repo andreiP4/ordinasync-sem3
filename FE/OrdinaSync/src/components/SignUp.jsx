@@ -5,7 +5,7 @@ import Logout from './Logout';
 
 const SignUp = () => {
 
-    const token = localStorage.getItem("accessToken");
+    const token = sessionStorage.getItem("accessToken");
     const [formData, setFormData] = useState({email: '', username: '', password: ''});
     const navigate = useNavigate();
 

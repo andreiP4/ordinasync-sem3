@@ -4,13 +4,12 @@ import "./SearchBar.css";
 import SearchIcon from "@mui/icons-material/SearchOutlined";
 import CloseIcon from "@mui/icons-material/CloseOutlined";
 import SearchUserService from "../../services/SearchUserService";
-import SchedulerComponent from "../scheduler/SchedulerComponent";
 
-function SearchBar({ placeholder, onSelectUser }) {
+function SearchBar({ placeholder }) {
   const [filteredData, setFilteredData] = useState([]);
   const [wordEntered, setWordEntered] = useState("");
 
-  const token = localStorage.getItem("accessToken");
+  const token = sessionStorage.getItem("accessToken");
 
   useEffect(() => {
     SearchUserService.getAllUsers(token).then((response) =>
@@ -33,7 +32,7 @@ function SearchBar({ placeholder, onSelectUser }) {
           onChange={(e) => setWordEntered(e.target.value)}
         />
         <div className="searchIcon">
-          {filteredData.length === 0 ? (
+          {filteredData.length === 0 || wordEntered == "" ? (
             <SearchIcon />
           ) : (
             <CloseIcon id="clearBtn" onClick={clearInput} />
@@ -60,11 +59,6 @@ function SearchBar({ placeholder, onSelectUser }) {
             </Link>
           ))}
       </div>
-      {/* {selectedUserId && (
-        <div className="scheduleContainer">
-          <SchedulerComponent userId={selectedUserId} />
-        </div>
-      )} */}
     </div>
   );
 }

@@ -7,7 +7,7 @@ import {
 const ProtectedRoute = ({
     isAllowed
   }) => {
-    const accessToken = localStorage.getItem('accessToken');
+    const accessToken = sessionStorage.getItem('accessToken');
     let decodedToken;
     if (accessToken) {
         decodedToken = decodeToken(accessToken);

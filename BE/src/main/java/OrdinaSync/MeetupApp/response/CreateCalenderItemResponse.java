@@ -20,4 +20,6 @@ public class CreateCalenderItemResponse {
     private Date Date;
 
     private ShiftEnum timeslot;
+
+    private boolean isEvent;
 }

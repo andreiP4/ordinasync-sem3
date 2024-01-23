@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import axios from 'axios';
+import React, { useState } from "react";
+import axios from "axios";
 
 const EventsPage = () => {
   const [startTime, setStartTime] = useState(null);
@@ -8,13 +8,13 @@ const EventsPage = () => {
 
   const handleButtonClick = async () => {
     try {
-      const response = await axios.get('/api/getEventItems', {
+      const response = await axios.get("/api/getEventItems", {
         params: { startTime, endTime },
       });
 
       setEventList(response.data.eventItems);
     } catch (error) {
-      console.error('Error fetching events:', error);
+      console.error("Error fetching events:", error);
     }
   };
 
@@ -40,7 +40,7 @@ const EventsPage = () => {
       <ul>
         {eventList.map((event) => (
           <li key={event.id}>
-            <strong>Title:</strong> {event.title}, <strong>Location:</strong>{' '}
+            <strong>Title:</strong> {event.title}, <strong>Location:</strong>{" "}
             {event.location}
           </li>
         ))}

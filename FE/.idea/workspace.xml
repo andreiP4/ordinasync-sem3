@@ -5,8 +5,19 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="cdb79eb1-973c-4c7b-b8d7-faf5d6f3aa82" name="Changes" comment="Added Register button that redirects to registerPage">
-      <change beforePath="$PROJECT_DIR$/OrdinaSync/src/components/AppointmentForm/AppointmentForm.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/OrdinaSync/src/components/AppointmentForm/AppointmentForm.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../BE/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/../BE/src/main/resources/application.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/OrdinaSync/src/components/AppointmentDetails/AppointmentDetails.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/OrdinaSync/src/components/AppointmentDetails/AppointmentDetails.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/OrdinaSync/src/components/Footer.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/OrdinaSync/src/components/Footer.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/OrdinaSync/src/components/Header.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/OrdinaSync/src/components/Header.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/OrdinaSync/src/components/Logout.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/OrdinaSync/src/components/Logout.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/OrdinaSync/src/components/SignUp.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/OrdinaSync/src/components/SignUp.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/OrdinaSync/src/components/TemplateDesign.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/OrdinaSync/src/components/TemplateDesign.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/OrdinaSync/src/components/invitations/InvitationComponent.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/OrdinaSync/src/components/invitations/InvitationComponent.jsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/OrdinaSync/src/components/scheduler/SchedulerComponent.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/OrdinaSync/src/components/scheduler/SchedulerComponent.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/OrdinaSync/src/services/LoginService.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/OrdinaSync/src/services/LoginService.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/OrdinaSync/src/services/SchedulerService.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/OrdinaSync/src/services/SchedulerService.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/package-lock.json" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -71,6 +82,7 @@
       <workItem from="1700126651483" duration="634000" />
       <workItem from="1702396097192" duration="1455000" />
       <workItem from="1705920813231" duration="1394000" />
+      <workItem from="1706094379383" duration="6459000" />
     </task>
     <task id="LOCAL-00001" summary="Added Register button that redirects to registerPage">
       <option name="closed" value="true" />

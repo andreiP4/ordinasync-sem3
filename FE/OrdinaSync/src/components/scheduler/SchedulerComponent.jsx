@@ -101,6 +101,17 @@ const SchedulerComponent = ({ onSelectAppointment }) => {
     }
   };
 
+  const handleLeaveClick = () => {
+    setIsModalOpen(false);
+    if (selectedAppointment) {
+      // Filter out the selected appointment from the events array
+      const updatedEvents = events.filter(event => event.id !== selectedAppointment.id);
+      setEvents(updatedEvents);
+    }
+    setSelectedAppointment(null);
+    setSelectedSlot(null);
+  };
+
   useEffect(() => {
     setOwnUsername(decodeToken(token).sub)
     if (startTime !== "" && endTime !== "") {
@@ -135,7 +146,10 @@ const SchedulerComponent = ({ onSelectAppointment }) => {
                 end: endTime,
                 id: id,
                 isEvent: isEvent,
-                attendees: attendees.map((attendee) => {return attendee.username + ", "})
+                attendees: attendees.map(attendee => ({
+                  username: attendee.username,
+                  id: attendee.id
+                }))
               }
             });
 
@@ -177,7 +191,10 @@ const SchedulerComponent = ({ onSelectAppointment }) => {
                 end: endTime,
                 id: id,
                 isEvent: isEvent,
-                attendees: attendees.map((attendee) => {return attendee.username + ", "})
+                attendees: attendees.map(attendee => ({
+                  username: attendee.username,
+                  id: attendee.id
+                }))
               }
             });
             setEvents([...newEvents]);
@@ -229,6 +246,7 @@ const SchedulerComponent = ({ onSelectAppointment }) => {
           <AppointmentDetails
             appointment={selectedAppointment}
             onCreate={handleCloseModal}
+            onLeave={handleLeaveClick}
             onClose={handleCloseModal}
           />
         ) : (<></> )}

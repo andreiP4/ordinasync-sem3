@@ -58,7 +58,6 @@ const SignUp = () => {
                             </div>
                     </div>
                 </div>
-                <button><Link onClick={Logout} style={{color:"#ffffff"}}>Log Out</Link></button>
             </form>
         </div>
     );

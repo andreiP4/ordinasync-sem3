@@ -78,9 +78,6 @@ const InvitationComponent = () => {
                 })
                 }
             </div>
-            <div>
-                <button><Link onClick={Logout} style={{color:"#ffffff"}}>Log Out</Link></button>
-            </div>
         </div>
     )
 };

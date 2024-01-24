@@ -50,7 +50,7 @@ public class ScheduleServiceImpl implements ScheduleService {
             calenderItem = CalenderItem.builder()
                     .title(request.getTitle())
                     .ownerId(requestAccessToken.getUserId())
-                    .attendees(userRepository.findAllUsers())
+                    .attendees(null)
                     .location(request.getLocation())
                     .date(request.getDate())
                     .time(request.getTimeslot())
@@ -62,7 +62,7 @@ public class ScheduleServiceImpl implements ScheduleService {
             calenderItem = CalenderItem.builder()
                     .title(request.getTitle())
                     .ownerId(requestAccessToken.getUserId())
-                    .attendees(null)
+                    .attendees(List.of(userEntity.get()))
                     .location(request.getLocation())
                     .date(request.getDate())
                     .time(request.getTimeslot())
@@ -139,6 +139,9 @@ public class ScheduleServiceImpl implements ScheduleService {
 
         //get the calenderItems
 
+        System.out.println(request.getStart());
+        System.out.println(request.getEnd());
+        System.out.println(requestAccessToken.getUserId());
         List<CalenderItem> calenderItems = calenderItemRepository.getAllOwnCalendarItems(request.getStart(), request.getEnd(), requestAccessToken.getUserId());
 
         //build the response

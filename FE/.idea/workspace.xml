@@ -4,20 +4,12 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="cdb79eb1-973c-4c7b-b8d7-faf5d6f3aa82" name="Changes" comment="Added Register button that redirects to registerPage">
-      <change beforePath="$PROJECT_DIR$/../BE/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/../BE/src/main/resources/application.properties" afterDir="false" />
+    <list default="true" id="cdb79eb1-973c-4c7b-b8d7-faf5d6f3aa82" name="Changes" comment="Moved logout button to header, implemented leaving calenderitems">
+      <change beforePath="$PROJECT_DIR$/../BE/src/main/java/OrdinaSync/MeetupApp/controller/ScheduleController.java" beforeDir="false" afterPath="$PROJECT_DIR$/../BE/src/main/java/OrdinaSync/MeetupApp/controller/ScheduleController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../BE/src/main/java/OrdinaSync/MeetupApp/repository/CalenderItemRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/../BE/src/main/java/OrdinaSync/MeetupApp/repository/CalenderItemRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../BE/src/main/java/OrdinaSync/MeetupApp/serviceimpl/ScheduleServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/../BE/src/main/java/OrdinaSync/MeetupApp/serviceimpl/ScheduleServiceImpl.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/OrdinaSync/src/components/AppointmentDetails/AppointmentDetails.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/OrdinaSync/src/components/AppointmentDetails/AppointmentDetails.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/OrdinaSync/src/components/Footer.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/OrdinaSync/src/components/Footer.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/OrdinaSync/src/components/Header.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/OrdinaSync/src/components/Header.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/OrdinaSync/src/components/Logout.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/OrdinaSync/src/components/Logout.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/OrdinaSync/src/components/SignUp.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/OrdinaSync/src/components/SignUp.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/OrdinaSync/src/components/TemplateDesign.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/OrdinaSync/src/components/TemplateDesign.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/OrdinaSync/src/components/invitations/InvitationComponent.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/OrdinaSync/src/components/invitations/InvitationComponent.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/OrdinaSync/src/components/scheduler/SchedulerComponent.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/OrdinaSync/src/components/scheduler/SchedulerComponent.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/OrdinaSync/src/services/LoginService.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/OrdinaSync/src/services/LoginService.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/OrdinaSync/src/services/SchedulerService.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/OrdinaSync/src/services/SchedulerService.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/package-lock.json" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -82,7 +74,7 @@
       <workItem from="1700126651483" duration="634000" />
       <workItem from="1702396097192" duration="1455000" />
       <workItem from="1705920813231" duration="1394000" />
-      <workItem from="1706094379383" duration="6459000" />
+      <workItem from="1706094379383" duration="7484000" />
     </task>
     <task id="LOCAL-00001" summary="Added Register button that redirects to registerPage">
       <option name="closed" value="true" />
@@ -100,7 +92,15 @@
       <option name="project" value="LOCAL" />
       <updated>1699623757797</updated>
     </task>
-    <option name="localTasksCounter" value="3" />
+    <task id="LOCAL-00003" summary="Moved logout button to header, implemented leaving calenderitems">
+      <option name="closed" value="true" />
+      <created>1706101393919</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1706101393919</updated>
+    </task>
+    <option name="localTasksCounter" value="4" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -109,6 +109,7 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Merge remote-tracking branch 'origin/develop' into RegisterFrontEnd" />
     <MESSAGE value="Added Register button that redirects to registerPage" />
-    <option name="LAST_COMMIT_MESSAGE" value="Added Register button that redirects to registerPage" />
+    <MESSAGE value="Moved logout button to header, implemented leaving calenderitems" />
+    <option name="LAST_COMMIT_MESSAGE" value="Moved logout button to header, implemented leaving calenderitems" />
   </component>
 </project>

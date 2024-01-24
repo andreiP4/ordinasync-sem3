@@ -56,27 +56,41 @@ class AppointmentDetails extends React.Component {
   render() {
     const currentUserId = this.decodedToken.userId;
     const isUserInAttendees = this.state.attendees.some(attendee => attendee.id === currentUserId);
-    console.log(currentUserId)
+    console.log(currentUserId);
     console.log(isUserInAttendees);
     console.log(this.state.attendees);
 
     return (
         <div>
           {!this.props.closed ? (
-              <div className="card">
+              <div className="card" >
                 <div className="card-item">
                   <h2>Appointment Details</h2>
                   <p>Title: {this.state.title}</p>
                   <p>Location: {this.state.location}</p>
                   <p>Start Time: {this.state.startTime}</p>
                   <p>End Time: {this.state.endTime}</p>
+
+                  {/* Display attendees */}
+                  <div style={{width:"100%"}}>
+                    <p>Attendees:</p>
+                    <div style={{overflowY: "auto", maxHeight: "200px", width:"100%"}}>
+
+                      {this.state.attendees.map((attendee) => (
+                          <p key={attendee.id}>{attendee.username}</p>
+                      ))}
+
+
+                    </div>
+                  </div>
+
                   <div className="parent">
                     <div className="div1">
                       <button type="button" onClick={this.props.onClose}>
                         Close
                       </button>
                     </div>
-                    {this.state.inPast === false &&
+                    {this.state.inPast === false && (
                         <div className="div2">
                           {isUserInAttendees ? (
                               <button type="button" onClick={this.handleLeaveClick}>
@@ -88,7 +102,7 @@ class AppointmentDetails extends React.Component {
                               </button>
                           )}
                         </div>
-                    }
+                    )}
                   </div>
                 </div>
               </div>

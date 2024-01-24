@@ -50,7 +50,7 @@ const EventCreatePage = () => {
   return (
     <div className="appointment-form">
       <form>
-        <h2>Make a New Appointment</h2>
+        <h2>Make a New Event</h2>
         <div>
           <label>Title:</label>
           <input
@@ -94,7 +94,8 @@ const EventCreatePage = () => {
           </button>
         </div>
       </form>
-      <Link to="/admin/register">Register new user page</Link>
+      
+      <Link to="/admin/register"><button>Register new user page</button></Link>
     </div>
   );
 };

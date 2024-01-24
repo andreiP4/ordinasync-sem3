@@ -7,7 +7,7 @@ const RegisterPage = () => {
     return(
         <div>
 <TemplateDesign pageContent={<SignUp/>}/>
-<Link to="/admin/createevent">Create event page</Link>
+<Link to="/admin/createevent"><button>Create event page</button></Link>
         </div>
         
     );

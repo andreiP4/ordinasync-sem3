@@ -65,6 +65,22 @@ const SchedulerService = {
             console.error("An error occurred:", error);
             throw error;
         }
+    },
+
+
+    leaveSchedule: async (leaveScheduleData, token) => {
+        try {
+            const response = await axios.delete(`${BASE_URL}/schedule/leave`, {
+                data: leaveScheduleData, // Pass the data as an object
+                headers: {
+                    'Authorization': `Bearer ${token}`
+                }
+            });
+            return response;
+        } catch (error) {
+            console.error("An error occurred:", error);
+            throw error;
+        }
     }
 }
 

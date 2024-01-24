@@ -83,6 +83,12 @@ public class InvitationServiceImpl implements InvitationService {
         invitation.get().setStatus(request.getStatus());
         invitationRepository.save(invitation.get());
 
+        if (request.getStatus() == StatusEnum.ACCEPTED) {
+            invitation.get().getEvent().getAttendees().add(userEntity.get());
+            calenderItemRepository.save(invitation.get().getEvent());
+            //invitationRepository.delete(invitation.get());
+        }
+
         return UpdateInvitationResponse.builder()
                 .message("Your response was saved.")
                 .build();

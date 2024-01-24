@@ -138,10 +138,6 @@ public class ScheduleServiceImpl implements ScheduleService {
 
 
         //get the calenderItems
-
-        System.out.println(request.getStart());
-        System.out.println(request.getEnd());
-        System.out.println(requestAccessToken.getUserId());
         List<CalenderItem> calenderItems = calenderItemRepository.getAllOwnCalendarItems(request.getStart(), request.getEnd(), requestAccessToken.getUserId());
 
         //build the response
@@ -170,7 +166,6 @@ public class ScheduleServiceImpl implements ScheduleService {
         }
 
         //get the calenderItems
-        //TODO Change this to also pull items where im attending.
         List<CalenderItem> calenderItems = calenderItemRepository.getAllOwnCalendarItems(request.getStart(), request.getEnd(), userEntity.get().getId());
 
         //build the response
@@ -217,7 +212,7 @@ public class ScheduleServiceImpl implements ScheduleService {
     @Override
     public LeaveCalenderItemResponse leaveCalenderItem(LeaveCalenderItemRequest request) {
 
-        //make sure the user that is being added is the user submitting the request
+        //make sure the user that is being removed is the user submitting the request
         if (requestAccessToken.getUserId() != request.getUserid()) {
             throw new UnauthorizedDataAccessException("NOT_OWN_CALENDAR");
         }
@@ -233,12 +228,12 @@ public class ScheduleServiceImpl implements ScheduleService {
             throw new EntityNotFoundException("CALENDAR_ITEM_NOT_FOUND");
         }
 
-        //make sure the user is not already in the calenderItem
+        //make sure the user is in the calenderItem
         if (!calenderItem.get().getAttendees().contains(userEntity.get())) {
             throw new CalenderException("USER_NOT_IN_CALENDAR_ITEM");
         }
 
-        //add the user to the calenderItem
+        //remove the user from the calenderItem
         List<UserEntity> attendees = new ArrayList<>(calenderItem.get().getAttendees());
         attendees.remove(userEntity.get());
         calenderItem.get().setAttendees(attendees);

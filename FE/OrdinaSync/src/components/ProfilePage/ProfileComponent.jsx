@@ -69,6 +69,10 @@ const ProfileComponent = () => {
     }
   };
 
+  if(!userDetails){
+      return <img src='../../reload.png' className='rotate'></img>
+  }
+
   const handleAvatarChange = (event) => {
     const file = event.target.files[0];
     const reader = new FileReader();

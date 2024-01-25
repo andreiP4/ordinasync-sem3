@@ -167,6 +167,10 @@ const SchedulerComponent = ({ onSelectAppointment }) => {
     refresh();
   }, [username, startTime, endTime]);
 
+  if(!events){
+    return <img src='../../reload.png' className='rotate'></img>
+}
+
   return (
     <div style={{ height: "600px", width: "100%" }}>
       <Calendar

@@ -4,13 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="cdb79eb1-973c-4c7b-b8d7-faf5d6f3aa82" name="Changes" comment="Moved logout button to header, implemented leaving calenderitems">
-      <change beforePath="$PROJECT_DIR$/../BE/src/main/java/OrdinaSync/MeetupApp/controller/ScheduleController.java" beforeDir="false" afterPath="$PROJECT_DIR$/../BE/src/main/java/OrdinaSync/MeetupApp/controller/ScheduleController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../BE/src/main/java/OrdinaSync/MeetupApp/repository/CalenderItemRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/../BE/src/main/java/OrdinaSync/MeetupApp/repository/CalenderItemRepository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../BE/src/main/java/OrdinaSync/MeetupApp/serviceimpl/ScheduleServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/../BE/src/main/java/OrdinaSync/MeetupApp/serviceimpl/ScheduleServiceImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/OrdinaSync/src/components/AppointmentDetails/AppointmentDetails.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/OrdinaSync/src/components/AppointmentDetails/AppointmentDetails.jsx" afterDir="false" />
-    </list>
+    <list default="true" id="cdb79eb1-973c-4c7b-b8d7-faf5d6f3aa82" name="Changes" comment="Added Register button that redirects to registerPage" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -37,21 +31,21 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;WebServerToolWindowFactoryState&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;develop&quot;,
-    &quot;last_opened_file_path&quot;: &quot;D:/Fontys University of Applied Science/Sem 3/Group Project/Sprint D/s3-g3-ordinasync/FE/OrdinaSync&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "RunOnceActivity.OpenProjectViewOnStart": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "WebServerToolWindowFactoryState": "false",
+    "git-widget-placeholder": "main",
+    "last_opened_file_path": "D:/Fontys University of Applied Science/Sem 3/Group Project/s3-g3-ordinasync/FE/OrdinaSync",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
   <component name="RunManager">
     <configuration default="true" type="JetRunConfigurationType">
       <module name="FE" />
@@ -72,9 +66,7 @@
       <workItem from="1699954585437" duration="235000" />
       <workItem from="1699954844671" duration="16000" />
       <workItem from="1700126651483" duration="634000" />
-      <workItem from="1702396097192" duration="1455000" />
-      <workItem from="1705920813231" duration="1394000" />
-      <workItem from="1706094379383" duration="7484000" />
+      <workItem from="1706195304159" duration="128000" />
     </task>
     <task id="LOCAL-00001" summary="Added Register button that redirects to registerPage">
       <option name="closed" value="true" />
@@ -92,15 +84,7 @@
       <option name="project" value="LOCAL" />
       <updated>1699623757797</updated>
     </task>
-    <task id="LOCAL-00003" summary="Moved logout button to header, implemented leaving calenderitems">
-      <option name="closed" value="true" />
-      <created>1706101393919</created>
-      <option name="number" value="00003" />
-      <option name="presentableId" value="LOCAL-00003" />
-      <option name="project" value="LOCAL" />
-      <updated>1706101393919</updated>
-    </task>
-    <option name="localTasksCounter" value="4" />
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -109,7 +93,6 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Merge remote-tracking branch 'origin/develop' into RegisterFrontEnd" />
     <MESSAGE value="Added Register button that redirects to registerPage" />
-    <MESSAGE value="Moved logout button to header, implemented leaving calenderitems" />
-    <option name="LAST_COMMIT_MESSAGE" value="Moved logout button to header, implemented leaving calenderitems" />
+    <option name="LAST_COMMIT_MESSAGE" value="Added Register button that redirects to registerPage" />
   </component>
 </project>

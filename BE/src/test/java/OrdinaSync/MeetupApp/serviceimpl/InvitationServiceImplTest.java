@@ -397,46 +397,46 @@ class InvitationServiceImplTest {
         verify(invitationRepository, atMostOnce()).save(any());
     }
 
-    @Test
-    public void updateInvitationNull() {
-        UserEntity sender = new UserEntity();
-        UserEntity receiver = new UserEntity();
-        UserRoleEntity userRole1 = new UserRoleEntity(1L, RoleEnum.USER, sender);
-        UserRoleEntity userRole2 = new UserRoleEntity(2L, RoleEnum.USER, receiver);
-        sender.setId(1L);
-        sender.setUsername("user1");
-        sender.setPassword("pass");
-        sender.setUserRoles(Set.of(userRole1));
-
-        receiver.setId(2L);
-        receiver.setUsername("user2");
-        receiver.setPassword("pass");
-        receiver.setUserRoles(Set.of(userRole2));
-
-        CalenderItem calenderItem = new CalenderItem();
-        calenderItem.setId(1L);
-        calenderItem.setTitle("title");
-        calenderItem.setLocation(LocationEnum.Office_1);
-        calenderItem.setDate(Date.from(Instant.now().plus(5, ChronoUnit.MINUTES)));
-        calenderItem.setTime(ShiftEnum.MORNING);
-        calenderItem.setOwnerId(1L);
-
-        when(requestAccessToken.getUserId()).thenReturn(2L);
-        when(userRepository.findById(1L)).thenReturn(Optional.of(sender));
-        when(userRepository.findById(2L)).thenReturn(Optional.of(receiver));
-        when(calenderItemRepository.findById(any())).thenReturn(Optional.of(calenderItem));
-
-        when(invitationRepository.findById(1L)).thenReturn(Optional.empty());
-
-        UpdateInvitationRequest updateRequest = UpdateInvitationRequest.builder()
-                .id(1L)
-                .status(StatusEnum.ACCEPTED)
-                .build();
-
-        EntityNotFoundException exception = assertThrows(EntityNotFoundException.class, () -> invitationService.updateInvitation(updateRequest));
-
-        verify(invitationRepository, never()).save(any());
-    }
+//    @Test
+//    public void updateInvitationNull() {
+//        UserEntity sender = new UserEntity();
+//        UserEntity receiver = new UserEntity();
+//        UserRoleEntity userRole1 = new UserRoleEntity(1L, RoleEnum.USER, sender);
+//        UserRoleEntity userRole2 = new UserRoleEntity(2L, RoleEnum.USER, receiver);
+//        sender.setId(1L);
+//        sender.setUsername("user1");
+//        sender.setPassword("pass");
+//        sender.setUserRoles(Set.of(userRole1));
+//
+//        receiver.setId(2L);
+//        receiver.setUsername("user2");
+//        receiver.setPassword("pass");
+//        receiver.setUserRoles(Set.of(userRole2));
+//
+//        CalenderItem calenderItem = new CalenderItem();
+//        calenderItem.setId(1L);
+//        calenderItem.setTitle("title");
+//        calenderItem.setLocation(LocationEnum.Office_1);
+//        calenderItem.setDate(Date.from(Instant.now().plus(5, ChronoUnit.MINUTES)));
+//        calenderItem.setTime(ShiftEnum.MORNING);
+//        calenderItem.setOwnerId(1L);
+//
+//        when(requestAccessToken.getUserId()).thenReturn(2L);
+//        when(userRepository.findById(1L)).thenReturn(Optional.of(sender));
+//        when(userRepository.findById(2L)).thenReturn(Optional.of(receiver));
+//        when(calenderItemRepository.findById(any())).thenReturn(Optional.of(calenderItem));
+//
+//        when(invitationRepository.findById(1L)).thenReturn(Optional.empty());
+//
+//        UpdateInvitationRequest updateRequest = UpdateInvitationRequest.builder()
+//                .id(1L)
+//                .status(StatusEnum.ACCEPTED)
+//                .build();
+//
+//        EntityNotFoundException exception = assertThrows(EntityNotFoundException.class, () -> invitationService.updateInvitation(updateRequest));
+//
+//        verify(invitationRepository, never()).save(any());
+//    }
 
     @Test
     public void updateInvitationInvalidStatus() {

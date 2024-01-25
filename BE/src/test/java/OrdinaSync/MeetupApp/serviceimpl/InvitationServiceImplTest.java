@@ -82,9 +82,9 @@ class InvitationServiceImplTest {
         when(calenderItemRepository.findById(any())).thenReturn(Optional.of(calenderItem));
 
         CreateInvitationRequest request = CreateInvitationRequest.builder()
-                .sender(sender)
-                .receiver(receiver)
-                .event(calenderItem)
+                .sender(sender.getId())
+                .receiver(receiver.getId())
+                .event(calenderItem.getId())
                 .build();
 
         invitationService.createInvitation(request);
@@ -122,8 +122,8 @@ class InvitationServiceImplTest {
 
         CreateInvitationRequest request = CreateInvitationRequest.builder()
                 .sender(null)
-                .receiver(receiver)
-                .event(calenderItem)
+                .receiver(receiver.getId())
+                .event(calenderItem.getId())
                 .build();
 
         EntityNotFoundException exception = assertThrows(EntityNotFoundException.class, () -> invitationService.createInvitation(request));
@@ -153,9 +153,9 @@ class InvitationServiceImplTest {
         when(calenderItemRepository.findById(any())).thenReturn(Optional.of(calenderItem));
 
         CreateInvitationRequest request = CreateInvitationRequest.builder()
-                .sender(sender)
-                .receiver(receiver)
-                .event(calenderItem)
+                .sender(sender.getId())
+                .receiver(receiver.getId())
+                .event(calenderItem.getId())
                 .build();
 
         EntityNotFoundException exception = assertThrows(EntityNotFoundException.class, () -> invitationService.createInvitation(request));
@@ -185,9 +185,9 @@ class InvitationServiceImplTest {
         when(userRepository.findById(2L)).thenReturn(Optional.of(receiver));
 
         CreateInvitationRequest request = CreateInvitationRequest.builder()
-                .sender(sender)
-                .receiver(receiver)
-                .event(calendar)
+                .sender(sender.getId())
+                .receiver(receiver.getId())
+                .event(calendar.getId())
                 .build();
 
         EntityNotFoundException exception = assertThrows(EntityNotFoundException.class, () -> invitationService.createInvitation(request));

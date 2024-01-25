@@ -1,7 +1,9 @@
+import { useState } from 'react';
 import React from "react";
 import "./AppointmentDetails.css";
 import SchedulerService from "../../services/SchedulerService.jsx";
 import { decodeToken } from 'react-jwt';
+import InviteSearchBar from "../SearchBar/InviteSearchBar";
 
 class AppointmentDetails extends React.Component {
 
@@ -14,13 +16,13 @@ class AppointmentDetails extends React.Component {
     this.state = {
       id: this.props.appointment.id,
       title: split[0],
-      location: split[1],
+      location: this.props.appointment.location,
       startTime: this.props.appointment.start.toLocaleString(),
       endTime: this.props.appointment.end.toLocaleString(),
       inPast: this.props.appointment.start <= new Date() && this.props.appointment.end <= new Date(),
-      attendees: this.props.appointment.attendees
+      attendees: this.props.appointment.attendees,
+      ownerId: this.props.appointment.ownerId,
     };
-    console.log(this.state.inPast);
   }
 
   handleJoinClick = () => {
@@ -46,7 +48,6 @@ class AppointmentDetails extends React.Component {
     if (this.state.id) {
       SchedulerService.leaveSchedule({ calenderItemId: calendarId, userid: currentUserId }, this.token).then((response) => {
         if (response.status === 200) {
-          console.log(response.data);
           this.props.onLeave();
         }
       });
@@ -56,9 +57,6 @@ class AppointmentDetails extends React.Component {
   render() {
     const currentUserId = this.decodedToken.userId;
     const isUserInAttendees = this.state.attendees.some(attendee => attendee.id === currentUserId);
-    console.log(currentUserId);
-    console.log(isUserInAttendees);
-    console.log(this.state.attendees);
 
     return (
         <div>
@@ -86,20 +84,25 @@ class AppointmentDetails extends React.Component {
 
                   <div className="parent">
                     <div className="div1">
-                      <button type="button" onClick={this.props.onClose}>
+                      <button type="button" style={{backgroundColor: "gray", marginRight: 20}} onClick={this.props.onClose}>
                         Close
                       </button>
                     </div>
                     {this.state.inPast === false && (
-                        <div className="div2">
+                        <div>
                           {isUserInAttendees ? (
-                              <button type="button" onClick={this.handleLeaveClick}>
+                              <button type="button" style={{backgroundColor: "red", marginLeft: 20, marginRight: 20}} onClick={this.handleLeaveClick}>
                                 Leave
                               </button>
                           ) : (
-                              <button type="button" onClick={this.handleJoinClick}>
+                              <button type="button" style={{marginLeft: 20, marginRight: 20}} onClick={this.handleJoinClick}>
                                 Join
                               </button>
+                          )}
+                          {this.state.ownerId === currentUserId && (
+                            <div>
+                              <InviteSearchBar attendees={this.state.attendees} event={this.state.id}/>  
+                            </div>
                           )}
                         </div>
                     )}

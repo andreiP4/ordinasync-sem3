@@ -34,7 +34,7 @@ public class ScheduleController {
         return ResponseEntity.ok().body(scheduleService.createScheduleItem(request));
     }
 
-    @RolesAllowed({"USER","ADMIN"})
+    @RolesAllowed({"USER"})
     @GetMapping("{username}")
     public ResponseEntity<GetCalenderItemsResponse> getUserSchedule( @PathVariable(value = "username") final String username, @RequestParam(value = "startTime") Date startTime, @RequestParam(value = "endTime") Date endTime ){
         try {
@@ -44,14 +44,6 @@ public class ScheduleController {
         catch (Exception e){
             return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
         }
-    }
-
-    @RolesAllowed({"USER", "ADMIN"})
-    @GetMapping()
-    public ResponseEntity<GetCalenderItemsResponse> getOwnSchedule(@RequestParam(name = "startTime")Date startTime, @RequestParam(name = "endTime") Date endTime ) {
-        System.out.println("hello");
-        GetCalenderItemsRequest request = new GetCalenderItemsRequest(startTime, endTime);
-        return ResponseEntity.ok().body(scheduleService.getOwnScheduleItems(request));
     }
 
     @RolesAllowed({"USER"})
@@ -73,5 +65,11 @@ public class ScheduleController {
 
         return ResponseEntity.ok().body(scheduleService.leaveCalenderItem(request));
 
+    }
+
+    @RolesAllowed({"USER"})
+    @GetMapping("/upcoming")
+    public ResponseEntity<GetCalenderItemsResponse> getUpcomingCalenderItems() {
+        return ResponseEntity.ok().body(scheduleService.getUpcomingCalenderItems());
     }
 }

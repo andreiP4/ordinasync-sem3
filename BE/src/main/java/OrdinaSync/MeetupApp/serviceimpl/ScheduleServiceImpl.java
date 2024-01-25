@@ -19,6 +19,7 @@ import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
 import java.util.*;
 import java.time.Instant;
 
@@ -117,33 +118,6 @@ public class ScheduleServiceImpl implements ScheduleService {
         calenderItemRepository.save(existingItem);
 
         return UpdateCalenderItemResponse.builder().message("CALENDAR_ITEM_UPDATED").build();
-    }
-
-    @Override
-    public GetCalenderItemsResponse getOwnScheduleItems(GetCalenderItemsRequest request) {
-        //get the user
-        Optional<UserEntity> userEntity = userRepository.findById(requestAccessToken.getUserId());
-        if (userEntity.isEmpty()) {
-            throw new EntityNotFoundException("USER_NOT_FOUND");
-        }
-
-        //make sure startdate isnt before enddate
-        if (request.getStart().after(request.getEnd())) {
-            throw new DateException("START_DATE_AFTER_END_DATE");
-        }
-
-        if (request.getStart().compareTo(request.getEnd()) == 0) {
-            throw new DateException("START_DATE_EQUAL_TO_END_DATE");
-        }
-
-
-        //get the calenderItems
-        List<CalenderItem> calenderItems = calenderItemRepository.getAllOwnCalendarItems(request.getStart(), request.getEnd(), requestAccessToken.getUserId());
-
-        //build the response
-        return GetCalenderItemsResponse.builder()
-                .calenderItems(calenderItems)
-                .build();
     }
 
     @Override
@@ -269,5 +243,11 @@ public class ScheduleServiceImpl implements ScheduleService {
         if (calenderItem.getTime() == null) {
             throw new ArgumentLengthException("TIMESLOT_IS_EMPTY");
         }
+    }
+
+    public GetCalenderItemsResponse getUpcomingCalenderItems() {
+        return GetCalenderItemsResponse.builder()
+                .calenderItems(calenderItemRepository.getAllOwnCalendarItems(Date.from(Instant.now()), Date.from(Instant.now().plus(7, ChronoUnit.DAYS)), requestAccessToken.getUserId()))
+                .build();
     }
 }

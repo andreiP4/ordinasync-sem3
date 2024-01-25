@@ -25,7 +25,6 @@ const SchedulerComponent = ({ onSelectAppointment }) => {
   const [endTime, setEndTime] = useState(end1String);
   const [selectedSlot, setSelectedSlot] = useState(null);
   const [selectedAppointment, setSelectedAppointment] = useState(null); // New state to store the selected appointment
-  const [ownUsername, setOwnUsername] = useState("");
   const {username} = useParams();
   const navigate = useNavigate();
 
@@ -55,8 +54,8 @@ const SchedulerComponent = ({ onSelectAppointment }) => {
 
   const handleAppointmentCreate = (appointment) => {
     let startTime, endTime;
-      startTime = new Date(date);
-      endTime = new Date(date);
+      startTime = new Date(appointment.date);
+      endTime = new Date(appointment.date);
       startTime.setMinutes(0);
       startTime.setSeconds(0);
       endTime.setMinutes(0);
@@ -83,10 +82,12 @@ const SchedulerComponent = ({ onSelectAppointment }) => {
         title: appointment.title + " ~ " + appointment.location,
         start: startTime,
         end: endTime,
+        location: appointment.location,
+        ownerId: decodeToken(token).userId,
         isEvent: false,
+        attendees: [{id: decodeToken(token).userId, username: decodeToken(token).sub}]
       },
     ]);
-    navigate(0);
   };
 
   const handleAppointmentClick = (event) => {
@@ -113,50 +114,7 @@ const SchedulerComponent = ({ onSelectAppointment }) => {
   };
 
   useEffect(() => {
-    setOwnUsername(decodeToken(token).sub)
     if (startTime !== "" && endTime !== "") {
-      if (username === ownUsername) {
-        SchedulerService.getOwnSchedule(token, startTime, endTime).then(
-          (response) => {
-            let newEvents = response.data.calenderItems.map(({ id, ownerId, attendees, title, location, date, time, isEvent }) => {
-              let startTime, endTime;
-              startTime = new Date(date);
-              endTime = new Date(date);
-              startTime.setMinutes(0);
-              startTime.setSeconds(0);
-              endTime.setMinutes(0);
-              endTime.setSeconds(0);
-              if(time === 'MORNING') {
-                startTime.setHours(9);
-                endTime.setHours(13);
-                
-              } else if(time === 'AFTERNOON') {
-                startTime.setHours(13);
-                endTime.setHours(17);
-                
-              } else if(time === 'ALL_DAY') {
-                startTime.setHours(9);
-                endTime.setHours(17);
-                
-              }
-            
-              return {
-                title: title + " ~ " + location,
-                start: startTime,
-                end: endTime,
-                id: id,
-                isEvent: isEvent,
-                attendees: attendees.map(attendee => ({
-                  username: attendee.username,
-                  id: attendee.id
-                }))
-              }
-            });
-
-            setEvents([...newEvents]);
-          }
-        );
-      } else {
         SchedulerService.getUserSchedule(
           username,
           token,
@@ -189,6 +147,8 @@ const SchedulerComponent = ({ onSelectAppointment }) => {
                 title: title + " ~ " + location,
                 start: startTime,
                 end: endTime,
+                location: location,
+                ownerId: ownerId,
                 id: id,
                 isEvent: isEvent,
                 attendees: attendees.map(attendee => ({
@@ -200,20 +160,23 @@ const SchedulerComponent = ({ onSelectAppointment }) => {
             setEvents([...newEvents]);
         });
       }
-    }
   }, [username, startTime, endTime]);
 
   return (
-    <div style={{ height: "600px" }}>
+    <div style={{ height: "600px", width: "100%" }}>
       <Calendar
         localizer={localizer}
         events={events}
         startAccessor="start"
         endAccessor="end"
-        selectable
+        selectable={username === decodeToken(token).sub}
         popup
         onSelectSlot={handleSelectSlot}
         onSelectEvent={handleAppointmentClick} // Handle appointment click
+        eventPropGetter={(event) => {
+          const backgroundColor = event.isEvent ? 'green' : '#3174ad';
+          return { style: { backgroundColor } }
+        }}
         onNavigate={(date, view) => {
           let start, end;
 
@@ -240,7 +203,6 @@ const SchedulerComponent = ({ onSelectAppointment }) => {
       <ModalComponent
         isOpen={isModalOpen}
         onRequestClose={handleCloseModal}
-        onAppointmentCreate={handleAppointmentCreate}
       >
         {selectedAppointment ? (
           <AppointmentDetails

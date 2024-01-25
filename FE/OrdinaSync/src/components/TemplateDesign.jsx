@@ -4,7 +4,6 @@ import logo from "../assets/OrdinaSync3-removebg-preview.png";
 import SignUp from "./SignUp.jsx";
 import Footer from "./Footer.jsx";
 import PropTypes from "prop-types";
-import { Link } from "react-router-dom";
 import Logout from "./Logout.jsx"; // Assuming you have a Logout component or function
 
 const TemplateDesign = ({ pageContent }) => {
@@ -28,7 +27,7 @@ const TemplateDesign = ({ pageContent }) => {
             </Navbar.Brand>
             {token && ( // Conditionally render the "Log Out" button
                 <div className="ml-auto">
-                  <Button variant="light" onClick={handleLogout}>
+                  <Button variant="danger" onClick={handleLogout}>
                       Log Out
                   </Button>
                 </div>

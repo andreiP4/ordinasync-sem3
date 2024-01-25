@@ -21,6 +21,7 @@ import jakarta.persistence.EntityNotFoundException;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
@@ -84,9 +85,23 @@ public class InvitationServiceImpl implements InvitationService {
         invitationRepository.save(invitation.get());
 
         if (request.getStatus() == StatusEnum.ACCEPTED) {
-            invitation.get().getEvent().getAttendees().add(userEntity.get());
-            calenderItemRepository.save(invitation.get().getEvent());
-            //invitationRepository.delete(invitation.get());
+            CalenderItem event = invitation.get().getEvent();
+            UserEntity receiver = invitation.get().getReceiver();
+
+            // Create a new list of attendees by copying the existing list
+            List<UserEntity> attendees = new ArrayList<>(event.getAttendees());
+
+            // Add the receiver to the list of attendees
+            attendees.add(receiver);
+
+            // Set the updated attendees list back to the event
+            event.setAttendees(attendees);
+
+            // Save the updated event
+            calenderItemRepository.save(event);
+
+            // Optionally, you can delete the invitation
+            // invitationRepository.delete(invitation.get());
         }
 
         return UpdateInvitationResponse.builder()

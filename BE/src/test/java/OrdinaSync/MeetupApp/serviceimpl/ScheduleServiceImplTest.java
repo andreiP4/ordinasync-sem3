@@ -75,6 +75,17 @@ class ScheduleServiceImplTest {
         userEntity.setUserRoles(null);
         when(userRepository.findById(any())).thenReturn(java.util.Optional.of(userEntity));
         when(requestAccessToken.getUserId()).thenReturn(1L);
+
+
+        CalenderItem calenderItem = new CalenderItem();
+        calenderItem.setId(1L);
+        calenderItem.setTitle("title");
+        calenderItem.setLocation(LocationEnum.Office_1);
+        calenderItem.setDate(Date.from(Instant.now().plus(5, ChronoUnit.MINUTES)));
+        calenderItem.setTime(ShiftEnum.MORNING);
+        calenderItem.setOwnerId(1L);
+
+        when(calenderItemRepository.save(any())).thenReturn(calenderItem);
         scheduleService.createScheduleItem(request);
 
         verify(calenderItemRepository).save(any()); //verify that the calenderItemRepository.save() method is called
@@ -177,7 +188,7 @@ class ScheduleServiceImplTest {
         userEntity.setUsername("username");
         userEntity.setPassword("password");
         userEntity.setUserRoles(null);
-        when(userRepository.findById(any())).thenReturn(java.util.Optional.of(userEntity));
+        when(userRepository.findByUsername(any())).thenReturn((userEntity));
 
         when(calenderItemRepository.getAllOwnCalendarItems(any(), any(), any())).thenReturn(java.util.List.of(calenderItem, calenderItem2));
 
@@ -212,8 +223,7 @@ class ScheduleServiceImplTest {
         calenderItem2.setTime(ShiftEnum.AFTERNOON);
         calenderItem2.setOwnerId(1L);
 
-        when(userRepository.findById(any())).thenReturn(java.util.Optional.empty());
-
+        when(userRepository.findByUsername(any())).thenReturn(null);
         GetCalenderItemsRequest request = new GetCalenderItemsRequest();
         request.setStart(Date.from(Instant.now().minus(1, ChronoUnit.DAYS)));
         request.setEnd(Date.from(Instant.now().plus(1, ChronoUnit.DAYS)));
@@ -254,7 +264,7 @@ class ScheduleServiceImplTest {
         userEntity.setUsername("username");
         userEntity.setPassword("password");
         userEntity.setUserRoles(null);
-        when(userRepository.findById(any())).thenReturn(java.util.Optional.of(userEntity));
+        when(userRepository.findByUsername(any())).thenReturn((userEntity));
 
 
 
@@ -295,7 +305,7 @@ class ScheduleServiceImplTest {
         userEntity.setUsername("username");
         userEntity.setPassword("password");
         userEntity.setUserRoles(null);
-        when(userRepository.findById(any())).thenReturn(java.util.Optional.of(userEntity));
+        when(userRepository.findByUsername(any())).thenReturn((userEntity));
 
 
 

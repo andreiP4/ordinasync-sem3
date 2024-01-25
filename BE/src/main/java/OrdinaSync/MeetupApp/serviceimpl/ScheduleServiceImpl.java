@@ -37,7 +37,8 @@ public class ScheduleServiceImpl implements ScheduleService {
     @Override
     public CreateCalenderItemResponse createScheduleItem(CreateCalenderItemRequest request) {
         //get the user
-        Optional<UserEntity> userEntity = userRepository.findById(requestAccessToken.getUserId());
+        long userId = requestAccessToken.getUserId();
+        Optional<UserEntity> userEntity = userRepository.findById(userId);
         if (userEntity.isEmpty()) {
             throw new EntityNotFoundException("USER_NOT_FOUND");
         }
@@ -51,7 +52,7 @@ public class ScheduleServiceImpl implements ScheduleService {
             calenderItem = CalenderItem.builder()
                     .title(request.getTitle())
                     .ownerId(requestAccessToken.getUserId())
-                    .attendees(null)
+                    .attendees(List.of())
                     .location(request.getLocation())
                     .date(request.getDate())
                     .time(request.getTimeslot())
@@ -124,11 +125,11 @@ public class ScheduleServiceImpl implements ScheduleService {
     @Override
     public GetCalenderItemsResponse getUserScheduleItems(String username, GetCalenderItemsRequest request) {
         //get the user
-        Optional<UserEntity> userEntity = Optional.of(userRepository.findByUsername(username));
-        if (userEntity.isEmpty()) {
+        UserEntity userEntity = userRepository.findByUsername(username);
+        if (userEntity == null) {
             throw new EntityNotFoundException("USER_NOT_FOUND");
         }
-        if (userRepository.findAllAdmins().contains(userEntity.get())) {
+        if (userRepository.findAllAdmins().contains(userEntity)) {
             throw new UnauthorizedDataAccessException("ACCESS_FORBIDDEN");
         }
 
@@ -141,7 +142,7 @@ public class ScheduleServiceImpl implements ScheduleService {
         }
 
         //get the calenderItems
-        List<CalenderItem> calenderItems = calenderItemRepository.getAllOwnCalendarItems(request.getStart(), request.getEnd(), userEntity.get().getId());
+        List<CalenderItem> calenderItems = calenderItemRepository.getAllOwnCalendarItems(request.getStart(), request.getEnd(), userEntity.getId());
 
         //build the response
         return GetCalenderItemsResponse.builder()

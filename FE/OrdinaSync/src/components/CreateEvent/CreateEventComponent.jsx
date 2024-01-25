@@ -25,15 +25,9 @@ const EventCreateComponent = () => {
 
   const handleCreate = async () => {
     if (title && location && date && timeslot) {
-      const eventData = {
-        title: "Available",
-        location,
-        date,
-        timeslot,
-      };
 
       try {
-        await SchedulerService.postSchedule(eventData, sessionStorage.getItem("accessToken"));
+        await SchedulerService.postSchedule({title: title, location: location, date: date, timeslot: timeslot}, sessionStorage.getItem("accessToken"));
         alert("success");
 
         // Clear the form fields
@@ -72,11 +66,8 @@ const EventCreateComponent = () => {
         </div>
         <div>
           <label className='form-label'>Date:</label>
-          <DatePicker
-            selected={date}
+          <input type='date'
             onChange={(date) => setDate(date)}
-            showTimeSelect
-            dateFormat="yyyy-MM-dd"
           />
         </div>
         <div>

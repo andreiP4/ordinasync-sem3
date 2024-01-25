@@ -36,14 +36,14 @@ public class InvitationServiceImpl implements InvitationService {
     @Override
     public CreateInvitationResponse createInvitation(CreateInvitationRequest request) {
         Optional<UserEntity> sender = userRepository.findById(requestAccessToken.getUserId());
-        Optional<UserEntity> receiver = userRepository.findById(request.getReceiver().getId());
+        Optional<UserEntity> receiver = userRepository.findById(request.getReceiver());
         if (sender.isEmpty()) {
             throw new EntityNotFoundException("SENDER_NOT_FOUND");
         }
         if (receiver.isEmpty()) {
             throw new EntityNotFoundException("RECEIVER_NOT_FOUND");
         }
-        Optional<CalenderItem> calenderItem = calenderItemRepository.findById(request.getEvent().getId());
+        Optional<CalenderItem> calenderItem = calenderItemRepository.findById(request.getEvent());
         if (calenderItem.isEmpty()) {
             throw new EntityNotFoundException("CALENDAR_ITEM_NOT_FOUND");
         }
@@ -82,6 +82,12 @@ public class InvitationServiceImpl implements InvitationService {
         }
         invitation.get().setStatus(request.getStatus());
         invitationRepository.save(invitation.get());
+
+        if (request.getStatus() == StatusEnum.ACCEPTED) {
+            invitation.get().getEvent().getAttendees().add(userEntity.get());
+            calenderItemRepository.save(invitation.get().getEvent());
+            //invitationRepository.delete(invitation.get());
+        }
 
         return UpdateInvitationResponse.builder()
                 .message("Your response was saved.")

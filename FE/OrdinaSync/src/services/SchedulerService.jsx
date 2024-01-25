@@ -3,24 +3,6 @@ import axios from 'axios';
 const BASE_URL = 'http://localhost:8080';
 
 const SchedulerService = {
-    getOwnSchedule: async (token, date1, date2) =>{
-        try {
-            const response = await axios.get(`${BASE_URL}/schedule`, {
-              headers : {
-                'Authorization': `Bearer ${token}`
-              },
-              params: {
-                startTime : date1,
-                endTime : date2
-              }
-            });
-            return response;
-        }catch (error) {
-            console.error("An error occurred:", error);
-            throw error;
-        }      
-    },
-
     getUserSchedule: async (username, token, date1, date2) => {
         try {
           const response = await axios.get(`${BASE_URL}/schedule/${username}`, {
@@ -81,6 +63,19 @@ const SchedulerService = {
             console.error("An error occurred:", error);
             throw error;
         }
+    },
+    getUpcomingEvents: async (token) => {
+      try {
+        const response = await axios.get(`${BASE_URL}/schedule/upcoming`, {
+          headers : {
+            'Authorization': `Bearer ${token}`
+          }
+        });
+        return response;
+      } catch (error) {
+        console.error("An error occurred:", error);
+        throw error;
+      }
     }
 }
 

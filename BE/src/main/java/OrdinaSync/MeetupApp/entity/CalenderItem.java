@@ -13,6 +13,7 @@ import java.util.Date;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
+@Table(name = "calender_item")
 public class CalenderItem {
 
     @Id
@@ -25,6 +26,11 @@ public class CalenderItem {
     private Long ownerId;
 
     @ManyToMany
+    @JoinTable(
+            name = "calender_item_attendees",
+            joinColumns = @JoinColumn(name = "calender_item_id"),
+            inverseJoinColumns = @JoinColumn(name = "attendees_id")
+    )
     private List<UserEntity> attendees;
 
 

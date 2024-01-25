@@ -12,7 +12,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 public class CreateInvitationRequest {
-    private UserEntity sender;
-    private UserEntity receiver;
-    private CalenderItem event;
+    private Long sender;
+    private Long receiver;
+    private Long event;
 }

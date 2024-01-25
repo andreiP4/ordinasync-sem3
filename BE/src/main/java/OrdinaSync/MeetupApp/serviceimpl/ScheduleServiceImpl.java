@@ -19,6 +19,7 @@ import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
 import java.util.*;
 import java.time.Instant;
 
@@ -120,37 +121,6 @@ public class ScheduleServiceImpl implements ScheduleService {
     }
 
     @Override
-    public GetCalenderItemsResponse getOwnScheduleItems(GetCalenderItemsRequest request) {
-        //get the user
-        Optional<UserEntity> userEntity = userRepository.findById(requestAccessToken.getUserId());
-        if (userEntity.isEmpty()) {
-            throw new EntityNotFoundException("USER_NOT_FOUND");
-        }
-
-        //make sure startdate isnt before enddate
-        if (request.getStart().after(request.getEnd())) {
-            throw new DateException("START_DATE_AFTER_END_DATE");
-        }
-
-        if (request.getStart().compareTo(request.getEnd()) == 0) {
-            throw new DateException("START_DATE_EQUAL_TO_END_DATE");
-        }
-
-
-        //get the calenderItems
-
-        System.out.println(request.getStart());
-        System.out.println(request.getEnd());
-        System.out.println(requestAccessToken.getUserId());
-        List<CalenderItem> calenderItems = calenderItemRepository.getAllOwnCalendarItems(request.getStart(), request.getEnd(), requestAccessToken.getUserId());
-
-        //build the response
-        return GetCalenderItemsResponse.builder()
-                .calenderItems(calenderItems)
-                .build();
-    }
-
-    @Override
     public GetCalenderItemsResponse getUserScheduleItems(String username, GetCalenderItemsRequest request) {
         //get the user
         Optional<UserEntity> userEntity = Optional.of(userRepository.findByUsername(username));
@@ -170,7 +140,6 @@ public class ScheduleServiceImpl implements ScheduleService {
         }
 
         //get the calenderItems
-        //TODO Change this to also pull items where im attending.
         List<CalenderItem> calenderItems = calenderItemRepository.getAllOwnCalendarItems(request.getStart(), request.getEnd(), userEntity.get().getId());
 
         //build the response
@@ -217,7 +186,7 @@ public class ScheduleServiceImpl implements ScheduleService {
     @Override
     public LeaveCalenderItemResponse leaveCalenderItem(LeaveCalenderItemRequest request) {
 
-        //make sure the user that is being added is the user submitting the request
+        //make sure the user that is being removed is the user submitting the request
         if (requestAccessToken.getUserId() != request.getUserid()) {
             throw new UnauthorizedDataAccessException("NOT_OWN_CALENDAR");
         }
@@ -233,12 +202,12 @@ public class ScheduleServiceImpl implements ScheduleService {
             throw new EntityNotFoundException("CALENDAR_ITEM_NOT_FOUND");
         }
 
-        //make sure the user is not already in the calenderItem
+        //make sure the user is in the calenderItem
         if (!calenderItem.get().getAttendees().contains(userEntity.get())) {
             throw new CalenderException("USER_NOT_IN_CALENDAR_ITEM");
         }
 
-        //add the user to the calenderItem
+        //remove the user from the calenderItem
         List<UserEntity> attendees = new ArrayList<>(calenderItem.get().getAttendees());
         attendees.remove(userEntity.get());
         calenderItem.get().setAttendees(attendees);
@@ -274,5 +243,11 @@ public class ScheduleServiceImpl implements ScheduleService {
         if (calenderItem.getTime() == null) {
             throw new ArgumentLengthException("TIMESLOT_IS_EMPTY");
         }
+    }
+
+    public GetCalenderItemsResponse getUpcomingCalenderItems() {
+        return GetCalenderItemsResponse.builder()
+                .calenderItems(calenderItemRepository.getAllOwnCalendarItems(Date.from(Instant.now()), Date.from(Instant.now().plus(7, ChronoUnit.DAYS)), requestAccessToken.getUserId()))
+                .build();
     }
 }

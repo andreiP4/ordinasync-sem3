@@ -51,9 +51,6 @@ class AppointmentForm extends React.Component {
           });
         }
       });
-
-      this.props.onCreate({ title, location, date, timeslot });
-      this.setState({ title: "", location: "", date: "", timeslot: "", dateString: "" });
     }
   };
 
@@ -104,10 +101,10 @@ class AppointmentForm extends React.Component {
             </select>
           </div>
           <div>
-            <button type="button" onClick={this.handleCreate}>
+            <button type="button" style={{marginRight: 20}} onClick={this.handleCreate}>
               Create
             </button>
-            <button type="button" onClick={this.props.onCancel}>
+            <button type="button" style={{backgroundColor: "gray", marginLeft: 20}} onClick={this.props.onCancel}>
               Cancel
             </button>
           </div>

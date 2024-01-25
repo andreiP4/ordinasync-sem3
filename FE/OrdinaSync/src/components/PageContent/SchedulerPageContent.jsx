@@ -2,6 +2,8 @@ import React, { useState } from "react";
 import SchedulerComponent from "../scheduler/SchedulerComponent";
 import SearchBar from "../SearchBar/SearchBar";
 import InvitationComponent from "../invitations/InvitationComponent";
+import { useParams } from "react-router-dom";
+import { decodeToken } from "react-jwt";
 
 const SchedulerPageContent = ({
   selectedAppointment: propSelectedAppointment,
@@ -16,15 +18,16 @@ const SchedulerPageContent = ({
     }
   };
 
-  const handleCloseModal = () => {
-    setIsModalOpen(false);
-  };
+  const token = sessionStorage.getItem("accessToken");
+  const decodedToken = decodeToken(token);
+  const ownUsername = decodedToken.sub;
+  const {username} = useParams();
 
   return (
     <div>
-      <h1>Scheduler Page</h1>
+      <h1>{username === ownUsername ? (`Your schedule`) : (`${username}'s Schedule`)}</h1>
       <div className="scheduler">
-        <SearchBar placeholder="Start typing a username..." />
+        <SearchBar placeholder="View someone else's schedule..." />
         <br></br>
         <SchedulerComponent onSelectAppointment={handleAppointmentSelect} />
         <br></br>

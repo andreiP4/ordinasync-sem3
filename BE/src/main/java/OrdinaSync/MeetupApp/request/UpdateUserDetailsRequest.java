@@ -12,4 +12,6 @@ public class UpdateUserDetailsRequest {
     private int userId;
     private String bio;
     private byte[] avatar;
+    private String password;
+    private String oldPassword;
 }

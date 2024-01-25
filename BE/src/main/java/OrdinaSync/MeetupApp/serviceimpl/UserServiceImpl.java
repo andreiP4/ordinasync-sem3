@@ -9,6 +9,7 @@ import OrdinaSync.MeetupApp.response.UserResponse;
 import OrdinaSync.MeetupApp.service.UserService;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.AllArgsConstructor;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import javax.naming.AuthenticationException;
@@ -20,6 +21,7 @@ import java.util.Optional;
 public class UserServiceImpl implements UserService {
 
     private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
     private AccessToken requestAccessToken;
 
     @Override
@@ -60,6 +62,9 @@ public class UserServiceImpl implements UserService {
 
                 if (updateUserDetailsRequest.getAvatar() != null)
                     userEntity.get().setAvatar(updateUserDetailsRequest.getAvatar());
+
+                if(passwordEncoder.matches(updateUserDetailsRequest.getOldPassword(), userEntity.get().getPassword()) && updateUserDetailsRequest.getPassword() != "")
+                    userEntity.get().setPassword(passwordEncoder.encode(updateUserDetailsRequest.getPassword()));
 
                 userRepository.save(userEntity.get());
                 return true;

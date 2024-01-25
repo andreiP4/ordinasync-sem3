@@ -1,14 +1,14 @@
-import axios from 'axios';
+  import axios from 'axios';
 
 const BASE_URL = 'http://localhost:8080';
 
-const LoginService = {
+const   LoginService = {
   postLogin: async (data) => {
     try {
       const response = await axios.post(`${BASE_URL}/auth/login`, data);
       
       if (response.status === 200) {
-        localStorage.setItem("accessToken", response.data.accessToken);
+        sessionStorage.setItem("accessToken", response.data.accessToken);
       }
 
       return response;

@@ -1,12 +1,14 @@
 import SignUp from "../components/SignUp.jsx";
-import 'bootstrap/dist/css/bootstrap.min.css';
+import "bootstrap/dist/css/bootstrap.min.css";
 import TemplateDesign from "../components/TemplateDesign.jsx";
-
+import { Link } from "react-router-dom";
 
 const RegisterPage = () => {
-    return(
-        <TemplateDesign pageContent={<SignUp/>}/>
-    );
-}
+  return (
+    <div>
+      <TemplateDesign pageContent={<SignUp />} />
+    </div>
+  );
+};
 
 export default RegisterPage;

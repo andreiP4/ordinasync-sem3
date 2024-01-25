@@ -21,7 +21,9 @@ import jakarta.persistence.EntityNotFoundException;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 
 @Service
@@ -35,18 +37,18 @@ public class InvitationServiceImpl implements InvitationService {
     @Override
     public CreateInvitationResponse createInvitation(CreateInvitationRequest request) {
         Optional<UserEntity> sender = userRepository.findById(requestAccessToken.getUserId());
-        Optional<UserEntity> receiver = userRepository.findById(request.getReceiver().getId());
+        Optional<UserEntity> receiver = userRepository.findById(request.getReceiver());
         if (sender.isEmpty()) {
             throw new EntityNotFoundException("SENDER_NOT_FOUND");
         }
         if (receiver.isEmpty()) {
             throw new EntityNotFoundException("RECEIVER_NOT_FOUND");
         }
-        Optional<CalenderItem> calenderItem = calenderItemRepository.findById(request.getEvent().getId());
+        Optional<CalenderItem> calenderItem = calenderItemRepository.findById(request.getEvent());
         if (calenderItem.isEmpty()) {
             throw new EntityNotFoundException("CALENDAR_ITEM_NOT_FOUND");
         }
-        if (requestAccessToken.getUserId() != calenderItem.get().getOwnerId()) {
+        if (!Objects.equals(requestAccessToken.getUserId(), calenderItem.get().getOwnerId())) {
             throw new UnauthorizedDataAccessException("NOT_OWN_CALENDAR");
         }
 
@@ -73,7 +75,7 @@ public class InvitationServiceImpl implements InvitationService {
         if (invitation.isEmpty()) {
             throw new EntityNotFoundException("INVITATION_NOT_FOUND");
         }
-        if (userEntity.get().getId() != invitation.get().getReceiver().getId()) {
+        if (!Objects.equals(userEntity.get().getId(), invitation.get().getReceiver().getId())) {
             throw new UnauthorizedDataAccessException("NOT_OWN_INVITATION");
         }
         if (request.getStatus() != StatusEnum.ACCEPTED && request.getStatus() != StatusEnum.REJECTED) {
@@ -81,6 +83,26 @@ public class InvitationServiceImpl implements InvitationService {
         }
         invitation.get().setStatus(request.getStatus());
         invitationRepository.save(invitation.get());
+
+        if (request.getStatus() == StatusEnum.ACCEPTED) {
+            CalenderItem event = invitation.get().getEvent();
+            UserEntity receiver = invitation.get().getReceiver();
+
+            // Create a new list of attendees by copying the existing list
+            List<UserEntity> attendees = new ArrayList<>(event.getAttendees());
+
+            // Add the receiver to the list of attendees
+            attendees.add(receiver);
+
+            // Set the updated attendees list back to the event
+            event.setAttendees(attendees);
+
+            // Save the updated event
+            calenderItemRepository.save(event);
+
+            // Optionally, you can delete the invitation
+            // invitationRepository.delete(invitation.get());
+        }
 
         return UpdateInvitationResponse.builder()
                 .message("Your response was saved.")

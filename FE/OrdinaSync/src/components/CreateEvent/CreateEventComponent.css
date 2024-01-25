@@ -1,0 +1,49 @@
+.appointment-form {
+    max-width: 400px;
+    margin: auto;
+    text-align: center; /* Center the form content */
+  }
+  
+  form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  form div {
+    margin-bottom: 15px;
+    text-align: left; /* Left-align the input elements within each div */
+  }
+  
+  label {
+    margin-bottom: 5px;
+    display: inline-block;
+    width: 100%;
+    text-align: center;
+  }
+  
+  button {
+    padding: 10px;
+    background-color: #4caf50;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+  }
+  
+  button:hover {
+    background-color: #45a049;
+  }
+  
+  Link {
+    margin-top: 15px;
+    display: block;
+  }
+  
+  select{
+      border-radius: 5px;
+  }
+
+  input{
+      border-radius: 5px;
+  }

@@ -9,7 +9,9 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Component;
 
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 @AllArgsConstructor
@@ -22,24 +24,35 @@ public class UserSeeder implements CommandLineRunner {
     public void run(String... args) {
 
         BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
-        // Populate the database with sample data
-//        UserEntity userEntity = new UserEntity();
-//        userEntity.setUsername("username");
-//        userEntity.setPassword(passwordEncoder.encode("password"));
-//        userEntity.setId(1L);
-//        userEntity.setUserRoles(new HashSet<>());
-//        userEntity.getUserRoles().add(new UserRoleEntity(1l,RoleEnum.USER, userEntity));
 
-        UserEntity userEntity1 = new UserEntity();
-        userEntity1.setUsername("admin");
-        userEntity1.setPassword(passwordEncoder.encode("admin"));
-        userEntity1.setId(2L);
-        userEntity1.setUserRoles(new HashSet<>());
-        userEntity1.getUserRoles().add(new UserRoleEntity(2l,RoleEnum.ADMIN, userEntity1));
+        List<String> usernames = List.of("andrei", "iasmina", "oleksandr", "dan", "nick", "iman");
 
+        UserEntity admin = new UserEntity();
+        admin.setUsername("admin");
+        admin.setPassword(passwordEncoder.encode("admin"));
+        admin.setUserRoles(new HashSet<>());
+        admin.setUserRoles(Set.of(
+                UserRoleEntity.builder()
+                        .user(admin)
+                        .role(RoleEnum.valueOf("ADMIN"))
+                        .build()));
+        if (userRepository.findByUsername("admin") == null) {
+            userRepository.save(admin);
+        }
 
-        // Save the users to the database
-        userRepository.save(userEntity1);
-//        userRepository.save(userEntity);
+        for (String username : usernames) {
+            UserEntity userEntity = new UserEntity();
+            userEntity.setUsername(username);
+            userEntity.setPassword(passwordEncoder.encode("password"));
+            userEntity.setUserRoles(Set.of(
+                    UserRoleEntity.builder()
+                            .user(userEntity)
+                            .role(RoleEnum.valueOf("USER"))
+                            .build()
+            ));
+            if (userRepository.findByUsername(username) == null) {
+                userRepository.save(userEntity);
+            }
+        }
     }
 }

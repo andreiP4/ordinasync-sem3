@@ -30,4 +30,12 @@ public class UserEntity {
     @JsonIgnore
     private Set<UserRoleEntity> userRoles;
 
+    @Lob
+    @Column(columnDefinition = "LONGBLOB")
+    private byte[] avatar;
+    @Column
+    private String bio;
+    @Column(unique = true)
+    private String email;
+
 }

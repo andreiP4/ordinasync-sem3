@@ -1,18 +1,12 @@
 package OrdinaSync.MeetupApp.serviceimpl;
 
 import OrdinaSync.MeetupApp.config.security.auth.token.AccessToken;
-import OrdinaSync.MeetupApp.entity.CalenderItem;
-import OrdinaSync.MeetupApp.entity.UserEntity;
+import OrdinaSync.MeetupApp.entity.*;
 import OrdinaSync.MeetupApp.repository.CalenderItemRepository;
+import OrdinaSync.MeetupApp.repository.InvitationRepository;
 import OrdinaSync.MeetupApp.repository.UserRepository;
-import OrdinaSync.MeetupApp.request.CreateCalenderItemRequest;
-import OrdinaSync.MeetupApp.request.JoinCalenderItemRequest;
-import OrdinaSync.MeetupApp.request.UpdateCalenderItemRequest;
-import OrdinaSync.MeetupApp.request.GetCalenderItemsRequest;
-import OrdinaSync.MeetupApp.response.CreateCalenderItemResponse;
-import OrdinaSync.MeetupApp.response.JoinCalenderItemResponse;
-import OrdinaSync.MeetupApp.response.UpdateCalenderItemResponse;
-import OrdinaSync.MeetupApp.response.GetCalenderItemsResponse;
+import OrdinaSync.MeetupApp.request.*;
+import OrdinaSync.MeetupApp.response.*;
 import OrdinaSync.MeetupApp.service.ScheduleService;
 import OrdinaSync.MeetupApp.serviceimpl.exception.ArgumentLengthException;
 import OrdinaSync.MeetupApp.serviceimpl.exception.CalenderException;
@@ -22,11 +16,10 @@ import jakarta.persistence.EntityNotFoundException;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
+import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
+import java.util.*;
 import java.time.Instant;
-import java.util.Date;
-import java.util.List;
-import java.util.Optional;
 
 @Service
 @AllArgsConstructor
@@ -38,34 +31,59 @@ public class ScheduleServiceImpl implements ScheduleService {
 
     private final UserRepository userRepository;
 
+    private final InvitationRepository invitationRepository;
+
 
     @Override
     public CreateCalenderItemResponse createScheduleItem(CreateCalenderItemRequest request) {
         //get the user
-        Optional<UserEntity> userEntity = userRepository.findById(requestAccessToken.getUserId());
+        long userId = requestAccessToken.getUserId();
+        Optional<UserEntity> userEntity = userRepository.findById(userId);
         if (userEntity.isEmpty()) {
             throw new EntityNotFoundException("USER_NOT_FOUND");
         }
         //make sure the user can only edit their own calendar
-        if (requestAccessToken.getUserId() != userEntity.get().getId()) {
+        if (!Objects.equals(requestAccessToken.getUserId(), userEntity.get().getId())) {
             throw new UnauthorizedDataAccessException("NOT_OWN_CALENDAR");
         }
         //validate the calenderItem
-        CalenderItem calenderItem = CalenderItem.builder()
-                .title(request.getTitle())
-                .ownerId(requestAccessToken.getUserId())
-                .attendees(List.of(userEntity.get()))
-                .location(request.getLocation())
-                .startTime(request.getStartTime())
-                .endTime(request.getEndTime())
-                .build();
+        CalenderItem calenderItem = new CalenderItem();
+        if (requestAccessToken.hasRole("ADMIN")) {
+            calenderItem = CalenderItem.builder()
+                    .title(request.getTitle())
+                    .ownerId(requestAccessToken.getUserId())
+                    .attendees(List.of())
+                    .location(request.getLocation())
+                    .date(request.getDate())
+                    .time(request.getTimeslot())
+                    .isEvent(true)
+                    .build();
+
+        }
+        else {
+            calenderItem = CalenderItem.builder()
+                    .title(request.getTitle())
+                    .ownerId(requestAccessToken.getUserId())
+                    .attendees(List.of(userEntity.get()))
+                    .location(request.getLocation())
+                    .date(request.getDate())
+                    .time(request.getTimeslot())
+                    .isEvent(false)
+                    .build();
+
+        }
 
         calenderItemValidator(calenderItem);
 
         //save the calenderItem
-        calenderItemRepository.save(calenderItem);
+        CalenderItem savedCalenderItem = calenderItemRepository.save(calenderItem);
         return CreateCalenderItemResponse.builder()
-                .message( calenderItem.getStartTime() + " - " + calenderItem.getEndTime() + ": " + calenderItem.getTitle() + " ~ " + calenderItem.getLocation())
+                .id(savedCalenderItem.getId())
+                .title(savedCalenderItem.getTitle())
+                .location(savedCalenderItem.getLocation())
+                .Date(savedCalenderItem.getDate())
+                .timeslot(savedCalenderItem.getTime())
+                .isEvent(savedCalenderItem.isEvent())
                 .build();
     }
 
@@ -92,8 +110,8 @@ public class ScheduleServiceImpl implements ScheduleService {
 
         // Update the calendar item fields
         existingItem.setLocation(request.getLocation());
-        existingItem.setStartTime(request.getStartTime());
-        existingItem.setEndTime(request.getEndTime());
+        existingItem.setDate(request.getDate());
+        existingItem.setTime(request.getTimeslot());
 
         // Validate the updated calendar item
         calenderItemValidator(existingItem);
@@ -105,50 +123,26 @@ public class ScheduleServiceImpl implements ScheduleService {
     }
 
     @Override
-    public GetCalenderItemsResponse getOwnScheduleItems(GetCalenderItemsRequest request) {
+    public GetCalenderItemsResponse getUserScheduleItems(String username, GetCalenderItemsRequest request) {
         //get the user
-        Optional<UserEntity> userEntity = userRepository.findById(requestAccessToken.getUserId());
-        if (userEntity.isEmpty()) {
+        UserEntity userEntity = userRepository.findByUsername(username);
+        if (userEntity == null) {
             throw new EntityNotFoundException("USER_NOT_FOUND");
+        }
+        if (userRepository.findAllAdmins().contains(userEntity)) {
+            throw new UnauthorizedDataAccessException("ACCESS_FORBIDDEN");
         }
 
         //make sure startdate isnt before enddate
-        if (request.getStartTime().after(request.getEndTime())) {
+        if (request.getStart().after(request.getEnd())) {
             throw new DateException("START_DATE_AFTER_END_DATE");
         }
-
-        if (request.getStartTime().compareTo(request.getEndTime()) == 0) {
-            throw new DateException("START_DATE_EQUAL_TO_END_DATE");
-        }
-
-
-        //get the calenderItems
-        List<CalenderItem> calenderItems = calenderItemRepository.getAllByStartTimeAfterAndEndTimeBeforeAndOwnerId(request.getStartTime(), request.getEndTime(), requestAccessToken.getUserId());
-
-        //build the response
-        return GetCalenderItemsResponse.builder()
-                .calenderItems(calenderItems)
-                .build();
-    }
-
-    @Override
-    public GetCalenderItemsResponse getUserScheduleItems(long userId, GetCalenderItemsRequest request) {
-        //get the user
-        Optional<UserEntity> userEntity = userRepository.findById(userId);
-        if (userEntity.isEmpty()) {
-            throw new EntityNotFoundException("USER_NOT_FOUND");
-        }
-
-        //make sure startdate isnt before enddate
-        if (request.getStartTime().after(request.getEndTime())) {
-            throw new DateException("START_DATE_AFTER_END_DATE");
-        }
-        if (request.getStartTime().compareTo(request.getEndTime()) == 0) {
+        if (request.getStart().compareTo(request.getEnd()) == 0) {
             throw new DateException("START_DATE_EQUAL_TO_END_DATE");
         }
 
         //get the calenderItems
-        List<CalenderItem> calenderItems = calenderItemRepository.getAllByStartTimeAfterAndEndTimeBeforeAndOwnerId(request.getStartTime(), request.getEndTime(), userId);
+        List<CalenderItem> calenderItems = calenderItemRepository.getAllOwnCalendarItems(request.getStart(), request.getEnd(), userEntity.getId());
 
         //build the response
         return GetCalenderItemsResponse.builder()
@@ -191,19 +185,57 @@ public class ScheduleServiceImpl implements ScheduleService {
                 .build();
     }
 
+    @Override
+    public LeaveCalenderItemResponse leaveCalenderItem(LeaveCalenderItemRequest request) {
+
+        //make sure the user that is being removed is the user submitting the request
+        if (requestAccessToken.getUserId() != request.getUserid()) {
+            throw new UnauthorizedDataAccessException("NOT_OWN_CALENDAR");
+        }
+        //get the user
+        Optional<UserEntity> userEntity = userRepository.findById(requestAccessToken.getUserId());
+        if (userEntity.isEmpty()) {
+            throw new EntityNotFoundException("USER_NOT_FOUND");
+        }
+
+        //get the calenderItem
+        Optional<CalenderItem> calenderItem = calenderItemRepository.findById(request.getCalenderItemId());
+        if (calenderItem.isEmpty()) {
+            throw new EntityNotFoundException("CALENDAR_ITEM_NOT_FOUND");
+        }
+
+        //make sure the user is in the calenderItem
+        if (!calenderItem.get().getAttendees().contains(userEntity.get())) {
+            throw new CalenderException("USER_NOT_IN_CALENDAR_ITEM");
+        }
+
+        //remove the user from the calenderItem
+        List<UserEntity> attendees = new ArrayList<>(calenderItem.get().getAttendees());
+        attendees.remove(userEntity.get());
+        calenderItem.get().setAttendees(attendees);
+        if (attendees.isEmpty()) {
+            List<InvitationEntity> invitations = invitationRepository.findAllByEventId(calenderItem.get().getId());
+            for (InvitationEntity invitation : invitations) {
+                invitationRepository.delete(invitation);
+            }
+            calenderItemRepository.save(calenderItem.get());
+            if (!calenderItem.get().isEvent()) calenderItemRepository.delete(calenderItem.get());
+            return LeaveCalenderItemResponse.builder()
+                    .message("LEFT" + " " + "username: " + userEntity.get().getUsername() + " " + "CALENDAR_ITEM_DELETED")
+                    .build();
+        }
+        calenderItemRepository.save(calenderItem.get());
+
+        return LeaveCalenderItemResponse.builder()
+                .message("LEFT" + " " + "username: " + userEntity.get().getUsername())
+                .build();
+    }
 
     private void calenderItemValidator(CalenderItem calenderItem) {
 
-        //check if start date is in future
-        if (calenderItem.getStartTime().before(Date.from(Instant.now()))) {
-            throw new DateException("START_DATE_IN_PAST");
-        }
-        //check if start date/time is not after end date
-        if (calenderItem.getEndTime().before(calenderItem.getStartTime())) {
-            throw new DateException("START_DATE_AFTER_END_DATE");
-        }
-        if (calenderItem.getEndTime().compareTo(calenderItem.getStartTime()) == 0) {
-            throw new DateException("START_DATE_EQUALS_END_DATE");
+        //check if date is in the past
+        if (calenderItem.getDate().before(Date.from(Instant.now()))) {
+            throw new DateException("DATE_IN_PAST");
         }
         //check if title is not empty or null
         if (calenderItem.getTitle() == null || calenderItem.getTitle().isEmpty()) {
@@ -212,11 +244,17 @@ public class ScheduleServiceImpl implements ScheduleService {
         if (calenderItem.getTitle().length() > 100) {
             throw new ArgumentLengthException("TITLE_IS_TOO_LONG");
         }
-        if (calenderItem.getLocation() == null || calenderItem.getLocation().isEmpty()) {
+        if (calenderItem.getLocation() == null) {
             throw new ArgumentLengthException("LOCATION_IS_EMPTY");
         }
-        if (calenderItem.getLocation().length() > 200) {
-            throw new ArgumentLengthException("LOCATION_IS_TOO_LONG");
+        if (calenderItem.getTime() == null) {
+            throw new ArgumentLengthException("TIMESLOT_IS_EMPTY");
         }
+    }
+
+    public GetCalenderItemsResponse getUpcomingCalenderItems() {
+        return GetCalenderItemsResponse.builder()
+                .calenderItems(calenderItemRepository.getAllOwnCalendarItems(Date.from(Instant.now()), Date.from(Instant.now().plus(7, ChronoUnit.DAYS)), requestAccessToken.getUserId()))
+                .build();
     }
 }

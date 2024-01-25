@@ -4,19 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="cdb79eb1-973c-4c7b-b8d7-faf5d6f3aa82" name="Changes" comment="Added Register button that redirects to registerPage">
-      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/OrdinaSync/src/components/Header.module.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/OrdinaSync/src/components/Navbar.jsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/OrdinaSync/src/pages/GradientBackground.jsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/OrdinaSync/src/pages/LoginPage.module.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/OrdinaSync/src/templateBackground.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/OrdinaSync/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/OrdinaSync/index.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/OrdinaSync/src/App.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/OrdinaSync/src/App.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/OrdinaSync/src/components/Header.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/OrdinaSync/src/components/Header.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/OrdinaSync/src/pages/LoginPage.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/OrdinaSync/src/pages/LoginPage.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/OrdinaSync/src/pages/RegisterPage.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/OrdinaSync/src/pages/RegisterPage.jsx" afterDir="false" />
-    </list>
+    <list default="true" id="cdb79eb1-973c-4c7b-b8d7-faf5d6f3aa82" name="Changes" comment="Added Register button that redirects to registerPage" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -48,7 +36,7 @@
     "RunOnceActivity.OpenProjectViewOnStart": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "WebServerToolWindowFactoryState": "false",
-    "git-widget-placeholder": "RegisterFrontEnd",
+    "git-widget-placeholder": "main",
     "last_opened_file_path": "D:/Fontys University of Applied Science/Sem 3/Group Project/s3-g3-ordinasync/FE/OrdinaSync",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
@@ -78,6 +66,7 @@
       <workItem from="1699954585437" duration="235000" />
       <workItem from="1699954844671" duration="16000" />
       <workItem from="1700126651483" duration="634000" />
+      <workItem from="1706195304159" duration="128000" />
     </task>
     <task id="LOCAL-00001" summary="Added Register button that redirects to registerPage">
       <option name="closed" value="true" />

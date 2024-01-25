@@ -1,5 +1,6 @@
 package OrdinaSync.MeetupApp.serviceimpl;
 
+import OrdinaSync.MeetupApp.config.security.auth.token.AccessToken;
 import OrdinaSync.MeetupApp.entity.RoleEnum;
 import OrdinaSync.MeetupApp.entity.UserEntity;
 import OrdinaSync.MeetupApp.entity.UserRoleEntity;
@@ -9,6 +10,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.util.List;
 import java.util.Set;
@@ -20,13 +22,19 @@ class UserServiceImplTest {
 
     @Mock
     private UserRepository userRepository;
+
+    @Mock
+    private PasswordEncoder passwordEncoder;
+
+    @Mock
+    private AccessToken requestAccessToken;
     private AutoCloseable autoCloseable;
     private UserServiceImpl userService;
 
     @BeforeEach
     void setup(){
         autoCloseable = MockitoAnnotations.openMocks(this);
-        userService = new UserServiceImpl(userRepository);
+        userService = new UserServiceImpl(userRepository, passwordEncoder, requestAccessToken );
     }
     @AfterEach
     void tearDown() throws Exception{

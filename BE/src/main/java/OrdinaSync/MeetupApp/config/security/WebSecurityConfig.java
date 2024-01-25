@@ -32,7 +32,7 @@ public class WebSecurityConfig {
                         configurer.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(registry ->
                         registry.requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()                 // CORS pre-flight requests should be public
-                                .requestMatchers(HttpMethod.POST, "/auth/login", "/auth/register").permitAll() // Creating a user and login are public
+                                .requestMatchers(HttpMethod.POST, "/auth/login").permitAll() // Creating a user and login are public
                                 .anyRequest().authenticated()                                     // Everything else --> authentication required, which is Spring security's default behaviour
                 )
                 .exceptionHandling(configure -> configure.authenticationEntryPoint(authenticationEntryPoint))

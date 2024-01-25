@@ -4,16 +4,15 @@ import "./SearchBar.css";
 import SearchIcon from "@mui/icons-material/SearchOutlined";
 import CloseIcon from "@mui/icons-material/CloseOutlined";
 import SearchUserService from "../../services/SearchUserService";
-import SchedulerComponent from "../scheduler/SchedulerComponent";
 
-function SearchBar({ placeholder, onSelectUser }) {
+function SearchBar({ placeholder }) {
   const [filteredData, setFilteredData] = useState([]);
   const [wordEntered, setWordEntered] = useState("");
 
-  const token = localStorage.getItem("accessToken");
+  const token = sessionStorage.getItem("accessToken");
 
   useEffect(() => {
-    SearchUserService.getUsers(token).then((response) =>
+    SearchUserService.getAllUsers(token).then((response) =>
       setFilteredData(response.data)
     );
   }, [wordEntered]);
@@ -21,10 +20,6 @@ function SearchBar({ placeholder, onSelectUser }) {
   const clearInput = () => {
     setFilteredData([]);
     setWordEntered("");
-  };
-
-  const handleUserClick = (userId) => {
-    onSelectUser(userId);
   };
 
   return (
@@ -37,7 +32,7 @@ function SearchBar({ placeholder, onSelectUser }) {
           onChange={(e) => setWordEntered(e.target.value)}
         />
         <div className="searchIcon">
-          {filteredData.length === 0 ? (
+          {filteredData.length === 0 || wordEntered == "" ? (
             <SearchIcon />
           ) : (
             <CloseIcon id="clearBtn" onClick={clearInput} />
@@ -57,18 +52,13 @@ function SearchBar({ placeholder, onSelectUser }) {
           .map((item) => (
             <Link
               className="dataItem"
-              onClick={() => handleUserClick(item.id)}
-              key={item.id}
+              to={`/schedule/${item.username}`}
+              onClick={clearInput}
             >
               <p>{item.username}</p>
             </Link>
           ))}
       </div>
-      {/* {selectedUserId && (
-        <div className="scheduleContainer">
-          <SchedulerComponent userId={selectedUserId} />
-        </div>
-      )} */}
     </div>
   );
 }

@@ -74,3 +74,16 @@
   cursor: pointer;
 }
 */
+
+.rotate {
+  animation: rotate 3s linear infinite; /* Adjust the duration and timing function as needed */
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}

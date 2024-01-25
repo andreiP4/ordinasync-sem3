@@ -57,6 +57,7 @@ public class AuthServiceImpl implements AuthService {
         UserEntity newUser = UserEntity.builder()
                 .username(registerRequest.getUsername())
                 .password(encodedPassword)
+                .email(registerRequest.getEmail())
                 .build();
 
         newUser.setUserRoles(Set.of(

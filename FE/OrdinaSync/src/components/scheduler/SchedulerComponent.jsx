@@ -82,6 +82,7 @@ const SchedulerComponent = ({ onSelectAppointment }) => {
         title: appointment.title + " ~ " + appointment.location,
         start: startTime,
         end: endTime,
+        id: appointment.id,
         location: appointment.location,
         ownerId: decodeToken(token).userId,
         isEvent: false,

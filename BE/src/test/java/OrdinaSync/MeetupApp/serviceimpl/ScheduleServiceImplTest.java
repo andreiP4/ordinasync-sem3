@@ -6,6 +6,7 @@ import OrdinaSync.MeetupApp.entity.LocationEnum;
 import OrdinaSync.MeetupApp.entity.ShiftEnum;
 import OrdinaSync.MeetupApp.entity.UserEntity;
 import OrdinaSync.MeetupApp.repository.CalenderItemRepository;
+import OrdinaSync.MeetupApp.repository.InvitationRepository;
 import OrdinaSync.MeetupApp.repository.UserRepository;
 import OrdinaSync.MeetupApp.request.CreateCalenderItemRequest;
 import OrdinaSync.MeetupApp.request.GetCalenderItemsRequest;
@@ -42,6 +43,9 @@ class ScheduleServiceImplTest {
     @Mock
     private CalenderItemRepository calenderItemRepository;
 
+    @Mock
+    private InvitationRepository invitationRepository;
+
     private AutoCloseable autoCloseable;
     private ScheduleServiceImpl scheduleService;
 
@@ -50,7 +54,7 @@ class ScheduleServiceImplTest {
     @BeforeEach
     void setup(){
         autoCloseable = MockitoAnnotations.openMocks(this);
-        scheduleService = new ScheduleServiceImpl(requestAccessToken,calenderItemRepository,userRepository);
+        scheduleService = new ScheduleServiceImpl(requestAccessToken,calenderItemRepository,userRepository, invitationRepository);
     }
     @AfterEach
     void tearDown() throws Exception{

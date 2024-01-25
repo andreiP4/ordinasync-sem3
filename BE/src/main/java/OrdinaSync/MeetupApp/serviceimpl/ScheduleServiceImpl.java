@@ -1,11 +1,9 @@
 package OrdinaSync.MeetupApp.serviceimpl;
 
 import OrdinaSync.MeetupApp.config.security.auth.token.AccessToken;
-import OrdinaSync.MeetupApp.entity.CalenderItem;
-import OrdinaSync.MeetupApp.entity.RoleEnum;
-import OrdinaSync.MeetupApp.entity.UserEntity;
-import OrdinaSync.MeetupApp.entity.UserRoleEntity;
+import OrdinaSync.MeetupApp.entity.*;
 import OrdinaSync.MeetupApp.repository.CalenderItemRepository;
+import OrdinaSync.MeetupApp.repository.InvitationRepository;
 import OrdinaSync.MeetupApp.repository.UserRepository;
 import OrdinaSync.MeetupApp.request.*;
 import OrdinaSync.MeetupApp.response.*;
@@ -32,6 +30,8 @@ public class ScheduleServiceImpl implements ScheduleService {
     private final CalenderItemRepository calenderItemRepository;
 
     private final UserRepository userRepository;
+
+    private final InvitationRepository invitationRepository;
 
 
     @Override
@@ -75,13 +75,14 @@ public class ScheduleServiceImpl implements ScheduleService {
         calenderItemValidator(calenderItem);
 
         //save the calenderItem
-        calenderItemRepository.save(calenderItem);
+        CalenderItem savedCalenderItem = calenderItemRepository.save(calenderItem);
         return CreateCalenderItemResponse.builder()
-                .title(calenderItem.getTitle())
-                .location(calenderItem.getLocation())
-                .Date(calenderItem.getDate())
-                .timeslot(calenderItem.getTime())
-                .isEvent(calenderItem.isEvent())
+                .id(savedCalenderItem.getId())
+                .title(savedCalenderItem.getTitle())
+                .location(savedCalenderItem.getLocation())
+                .Date(savedCalenderItem.getDate())
+                .timeslot(savedCalenderItem.getTime())
+                .isEvent(savedCalenderItem.isEvent())
                 .build();
     }
 
@@ -212,6 +213,10 @@ public class ScheduleServiceImpl implements ScheduleService {
         attendees.remove(userEntity.get());
         calenderItem.get().setAttendees(attendees);
         if (attendees.isEmpty()) {
+            List<InvitationEntity> invitations = invitationRepository.findAllByEventId(calenderItem.get().getId());
+            for (InvitationEntity invitation : invitations) {
+                invitationRepository.delete(invitation);
+            }
             calenderItemRepository.delete(calenderItem.get());
             return LeaveCalenderItemResponse.builder()
                     .message("LEFT" + " " + "username: " + userEntity.get().getUsername() + " " + "CALENDAR_ITEM_DELETED")

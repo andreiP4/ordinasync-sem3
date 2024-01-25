@@ -121,7 +121,7 @@ const SchedulerComponent = ({ onSelectAppointment }) => {
           startTime,
           endTime
         ).then((response) => {
-            let newEvents = response.data.calenderItems.map(({ id, ownerId, attendees, title, location, date, time, isEvent }) => {
+            let newEvents = response.data.calenderItems.map(({ id, ownerId, attendees, title, location, date, time, event }) => {
               let startTime, endTime;
                 startTime = new Date(date);
                 endTime = new Date(date);
@@ -150,7 +150,7 @@ const SchedulerComponent = ({ onSelectAppointment }) => {
                 location: location,
                 ownerId: ownerId,
                 id: id,
-                isEvent: isEvent,
+                isEvent: event,
                 attendees: attendees.map(attendee => ({
                   username: attendee.username,
                   id: attendee.id

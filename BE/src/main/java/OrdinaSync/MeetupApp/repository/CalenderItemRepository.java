@@ -18,7 +18,7 @@ public interface CalenderItemRepository extends JpaRepository<CalenderItem, Long
             "LEFT JOIN ci.attendees attendee " +
             "WHERE (ci.ownerId = :ownerId " +
             "OR attendee.id = :ownerId " +
-            "OR :ownerId IN (SELECT u.id FROM UserEntity u JOIN u.userRoles ur WHERE ur.role = 'ADMIN')) " +
+            "OR ci.ownerId IN (SELECT u.id FROM UserEntity u JOIN u.userRoles ur WHERE ur.role = 'ADMIN')) " +
             "AND ci.date BETWEEN :start AND :end")
     List<CalenderItem> getAllOwnCalendarItems(
             @Param("start") Date start,

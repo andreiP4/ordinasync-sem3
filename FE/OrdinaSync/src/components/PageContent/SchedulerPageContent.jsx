@@ -21,11 +21,13 @@ const SchedulerPageContent = ({
   const token = sessionStorage.getItem("accessToken");
   const decodedToken = decodeToken(token);
   const ownUsername = decodedToken.sub;
-  const {username} = useParams();
+  const { username } = useParams();
 
   return (
     <div>
-      <h1>{username === ownUsername ? (`Your schedule`) : (`${username}'s Schedule`)}</h1>
+      <h1 className="text-center mb-3">
+        {username === ownUsername ? `Your schedule` : `${username}'s Schedule`}
+      </h1>
       <div className="scheduler">
         <SearchBar placeholder="View someone else's schedule..." />
         <br></br>

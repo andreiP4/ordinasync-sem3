@@ -1,18 +1,22 @@
-import React, { useState } from 'react';
-import DatePicker from 'react-datepicker';
-import 'react-datepicker/dist/react-datepicker.css';
-import SchedulerService from '../../services/SchedulerService';
-import { Link } from 'react-router-dom';
-import "./CreateEventComponent.css"
+import React, { useState } from "react";
+import DatePicker from "react-datepicker";
+import "react-datepicker/dist/react-datepicker.css";
+import SchedulerService from "../../services/SchedulerService";
+import { Link } from "react-router-dom";
+import "./CreateEventComponent.css";
 
 const EventCreateComponent = () => {
-  const [title, setTitle] = useState("Corporate event");
+  const [title, setTitle] = useState("Corporate Event");
   const [location, setLocation] = useState("");
   const [date, setDate] = useState(new Date());
   const [timeslot, setTimeslot] = useState("");
 
   const handleTitleChange = (e) => {
     setTitle(e.target.value);
+  };
+
+  const handleDateChange = (e) => {
+    setDate(e.target.value);
   };
 
   const handleLocationChange = (e) => {
@@ -23,20 +27,24 @@ const EventCreateComponent = () => {
     setTimeslot(e.target.value);
   };
 
-  const handleCreate = async () => {
+  const handleCreate = () => {
     if (title && location && date && timeslot) {
-
+      const token = sessionStorage.getItem("accessToken");
       try {
-        await SchedulerService.postSchedule({title: title, location: location, date: date, timeslot: timeslot}, sessionStorage.getItem("accessToken"));
-        alert("success");
-
-        // Clear the form fields
-        setTitle("");
-        setLocation("");
-        setDate(new Date());
-        setTimeslot("");
+        SchedulerService.postSchedule(
+          { title: title, location: location, date: date, timeslot: timeslot },
+          token
+        ).then((response) => {
+          if (response.status === 200) {
+            alert("success");
+            setTitle("Corporate Event");
+            setLocation("");
+            setDate(new Date());
+            setTimeslot("");
+          }
+        });
       } catch (error) {
-        console.error('Error creating event:', error);
+        console.error("Error creating event:", error);
       }
     }
   };
@@ -45,15 +53,11 @@ const EventCreateComponent = () => {
     <div className="appointment-form">
       <form>
         <h2>Make a New Appointment</h2>
-        <div>
+        <div className="w-100">
           <label>Title:</label>
-          <input
-            type="text"
-            value={title}
-            onChange={handleTitleChange}
-          />
+          <input type="text" value={title} onChange={handleTitleChange} />
         </div>
-        <div>
+        <div className="w-100">
           <label>Location:</label>
           <select value={location} onChange={handleLocationChange}>
             <option value="">Select a location</option>
@@ -64,13 +68,11 @@ const EventCreateComponent = () => {
             <option value="4">Office 5</option>
           </select>
         </div>
-        <div>
-          <label className='form-label'>Date:</label>
-          <input type='date'
-            onChange={(date) => setDate(date)}
-          />
+        <div className="w-100">
+          <label className="form-label">Date:</label>
+          <input type="date" onChange={handleDateChange} />
         </div>
-        <div>
+        <div className="w-100">
           <label>Period:</label>
           <select onChange={handleTimeslotChange}>
             <option value="">Select a timeslot</option>
@@ -85,7 +87,6 @@ const EventCreateComponent = () => {
           </button>
         </div>
       </form>
-      <Link to="/admin/register">Register new user page</Link>
     </div>
   );
 };

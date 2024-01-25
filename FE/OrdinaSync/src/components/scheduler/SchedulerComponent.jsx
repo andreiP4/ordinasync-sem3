@@ -8,7 +8,7 @@ import AppointmentForm from "../AppointmentForm/AppointmentForm";
 import "./SchedulerComponent.css";
 import SchedulerService from "../../services/SchedulerService";
 import AppointmentDetails from "../AppointmentDetails/AppointmentDetails";
-import { decodeToken } from "react-jwt"
+import { decodeToken } from "react-jwt";
 
 const localizer = momentLocalizer(moment);
 
@@ -25,7 +25,7 @@ const SchedulerComponent = ({ onSelectAppointment }) => {
   const [endTime, setEndTime] = useState(end1String);
   const [selectedSlot, setSelectedSlot] = useState(null);
   const [selectedAppointment, setSelectedAppointment] = useState(null); // New state to store the selected appointment
-  const {username} = useParams();
+  const { username } = useParams();
   const navigate = useNavigate();
 
   const token = sessionStorage.getItem("accessToken");
@@ -35,6 +35,7 @@ const SchedulerComponent = ({ onSelectAppointment }) => {
     setIsModalOpen(false);
     setSelectedSlot(null);
     setSelectedAppointment(null);
+    refresh();
   };
 
   const handleSelectSlot = (slotInfo) => {
@@ -42,37 +43,32 @@ const SchedulerComponent = ({ onSelectAppointment }) => {
     if (slotInfo.start <= new Date() && slotInfo.end <= new Date()) {
       alert("You cannot select a date or time in the past!");
       return;
-    }
-    else {
+    } else {
       setSelectedSlot(slotInfo);
       setSelectedAppointment(null);
       // Open the modal when a slot is clicked
-      setIsModalOpen(true); 
+      setIsModalOpen(true);
     }
-    
   };
 
   const handleAppointmentCreate = (appointment) => {
     let startTime, endTime;
-      startTime = new Date(appointment.date);
-      endTime = new Date(appointment.date);
-      startTime.setMinutes(0);
-      startTime.setSeconds(0);
-      endTime.setMinutes(0);
-      endTime.setSeconds(0);
-      if(appointment.time === 'MORNING') {
-        startTime.setHours(9);
-        endTime.setHours(13);
-        
-      } else if(appointment.time === 'AFTERNOON') {
-        startTime.setHours(13);
-        endTime.setHours(17);
-        
-      } else if(appointment.time === 'ALL_DAY') {
-        startTime.setHours(9);
-        endTime.setHours(17);
-        
-      }
+    startTime = new Date(appointment.date);
+    endTime = new Date(appointment.date);
+    startTime.setMinutes(0);
+    startTime.setSeconds(0);
+    endTime.setMinutes(0);
+    endTime.setSeconds(0);
+    if (appointment.time === "MORNING") {
+      startTime.setHours(9);
+      endTime.setHours(13);
+    } else if (appointment.time === "AFTERNOON") {
+      startTime.setHours(13);
+      endTime.setHours(17);
+    } else if (appointment.time === "ALL_DAY") {
+      startTime.setHours(9);
+      endTime.setHours(17);
+    }
     // Close the modal
     setIsModalOpen(false);
     // Update the events state with the newly created appointment
@@ -86,7 +82,9 @@ const SchedulerComponent = ({ onSelectAppointment }) => {
         location: appointment.location,
         ownerId: decodeToken(token).userId,
         isEvent: false,
-        attendees: [{id: decodeToken(token).userId, username: decodeToken(token).sub}]
+        attendees: [
+          { id: decodeToken(token).userId, username: decodeToken(token).sub },
+        ],
       },
     ]);
   };
@@ -107,60 +105,66 @@ const SchedulerComponent = ({ onSelectAppointment }) => {
     setIsModalOpen(false);
     if (selectedAppointment) {
       // Filter out the selected appointment from the events array
-      const updatedEvents = events.filter(event => event.id !== selectedAppointment.id);
+      const updatedEvents = events.filter(
+        (event) => event.id !== selectedAppointment.id
+      );
       setEvents(updatedEvents);
     }
     setSelectedAppointment(null);
     setSelectedSlot(null);
+    refresh();
+  };
+
+  const refresh = () => {
+    if (startTime !== "" && endTime !== "") {
+      SchedulerService.getUserSchedule(
+        username,
+        token,
+        startTime,
+        endTime
+      ).then((response) => {
+        let newEvents = response.data.calenderItems.map(
+          ({ id, ownerId, attendees, title, location, date, time, event }) => {
+            let startTime, endTime;
+            startTime = new Date(date);
+            endTime = new Date(date);
+            startTime.setMinutes(0);
+            startTime.setSeconds(0);
+            endTime.setMinutes(0);
+            endTime.setSeconds(0);
+            if (time === "MORNING") {
+              startTime.setHours(9);
+              endTime.setHours(13);
+            } else if (time === "AFTERNOON") {
+              startTime.setHours(13);
+              endTime.setHours(17);
+            } else if (time === "ALL_DAY") {
+              startTime.setHours(9);
+              endTime.setHours(17);
+            }
+
+            return {
+              title: title + " ~ " + location,
+              start: startTime,
+              end: endTime,
+              location: location,
+              ownerId: ownerId,
+              id: id,
+              isEvent: event,
+              attendees: attendees.map((attendee) => ({
+                username: attendee.username,
+                id: attendee.id,
+              })),
+            };
+          }
+        );
+        setEvents([...newEvents]);
+      });
+    }
   };
 
   useEffect(() => {
-    if (startTime !== "" && endTime !== "") {
-        SchedulerService.getUserSchedule(
-          username,
-          token,
-          startTime,
-          endTime
-        ).then((response) => {
-            let newEvents = response.data.calenderItems.map(({ id, ownerId, attendees, title, location, date, time, event }) => {
-              let startTime, endTime;
-                startTime = new Date(date);
-                endTime = new Date(date);
-                startTime.setMinutes(0);
-                startTime.setSeconds(0);
-                endTime.setMinutes(0);
-                endTime.setSeconds(0);
-                if(time === 'MORNING') {
-                  startTime.setHours(9);
-                  endTime.setHours(13);
-                  
-                } else if(time === 'AFTERNOON') {
-                  startTime.setHours(13);
-                  endTime.setHours(17);
-                  
-                } else if(time === 'ALL_DAY') {
-                  startTime.setHours(9);
-                  endTime.setHours(17);
-                  
-                }
-            
-              return {
-                title: title + " ~ " + location,
-                start: startTime,
-                end: endTime,
-                location: location,
-                ownerId: ownerId,
-                id: id,
-                isEvent: event,
-                attendees: attendees.map(attendee => ({
-                  username: attendee.username,
-                  id: attendee.id
-                }))
-              }
-            });
-            setEvents([...newEvents]);
-        });
-      }
+    refresh();
   }, [username, startTime, endTime]);
 
   return (
@@ -175,8 +179,8 @@ const SchedulerComponent = ({ onSelectAppointment }) => {
         onSelectSlot={handleSelectSlot}
         onSelectEvent={handleAppointmentClick} // Handle appointment click
         eventPropGetter={(event) => {
-          const backgroundColor = event.isEvent ? 'green' : '#3174ad';
-          return { style: { backgroundColor } }
+          const backgroundColor = event.isEvent ? "green" : "#3174ad";
+          return { style: { backgroundColor } };
         }}
         onNavigate={(date, view) => {
           let start, end;
@@ -201,10 +205,7 @@ const SchedulerComponent = ({ onSelectAppointment }) => {
         }}
       />
 
-      <ModalComponent
-        isOpen={isModalOpen}
-        onRequestClose={handleCloseModal}
-      >
+      <ModalComponent isOpen={isModalOpen} onRequestClose={handleCloseModal}>
         {selectedAppointment ? (
           <AppointmentDetails
             appointment={selectedAppointment}
@@ -212,14 +213,18 @@ const SchedulerComponent = ({ onSelectAppointment }) => {
             onLeave={handleLeaveClick}
             onClose={handleCloseModal}
           />
-        ) : (<></> )}
+        ) : (
+          <></>
+        )}
         {selectedSlot ? (
           <AppointmentForm
             slot={selectedSlot}
             onCreate={handleAppointmentCreate}
             onCancel={handleCloseModal}
           />
-        ) : (<></> )}
+        ) : (
+          <></>
+        )}
       </ModalComponent>
     </div>
   );

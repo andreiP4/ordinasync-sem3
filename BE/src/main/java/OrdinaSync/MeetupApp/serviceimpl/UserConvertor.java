@@ -15,7 +15,6 @@ public class UserConvertor {
 
     public static UserDetailsResponse convertUserDetails(UserEntity userEntity){
         return UserDetailsResponse.builder()
-                .id(userEntity.getId())
                 .bio(userEntity.getBio())
                 .email(userEntity.getEmail())
                 .avatar(userEntity.getAvatar())

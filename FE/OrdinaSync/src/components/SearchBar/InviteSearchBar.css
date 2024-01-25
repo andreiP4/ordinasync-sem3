@@ -1,15 +1,13 @@
-.search {
+.searchInvite {
     display: inline-block;
-    margin-left: 20px;
   }
   
-  .searchInputs {
-      margin-top: 10px;
+  .searchInputsInvite {
       width: 300px;
       display: flex;
     }
     
-    .search input {
+    .searchInvite input {
       background-color: white;
       border: 0;
       border-radius: 2px;
@@ -21,7 +19,7 @@
       color: black;
     }
     
-    .searchIcon {
+    .searchIconInvite {
       height: 60px;
       width: 50px;
       background-color: white;
@@ -33,22 +31,23 @@
     input:focus {
       outline: none;
     }
-    .searchIcon svg {
+    .searchIconInvite svg {
       font-size: 35px;
     }
     
-    .dataResult {
+    .dataResultInvite {
       width: 300px;
-      height: 200px;
+      height: 100px;
+      max-height: 100px;
       overflow: hidden;
       overflow-y: auto;
     }
     
-    .dataResult::-webkit-scrollbar {
+    .dataResultInvite::-webkit-scrollbar {
       display: none;
     }
     
-    .dataResult .dataItem {
+    .dataResultInvite .dataItemInvite {
       width: 100%;
       height: 50px;
       padding: 5px;
@@ -58,7 +57,7 @@
       background-color: white;
     }
     
-    .dataItem p {
+    .dataItemInvite p {
       margin-left: 10px;
     }
     a {

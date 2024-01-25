@@ -217,7 +217,8 @@ public class ScheduleServiceImpl implements ScheduleService {
             for (InvitationEntity invitation : invitations) {
                 invitationRepository.delete(invitation);
             }
-            calenderItemRepository.delete(calenderItem.get());
+            calenderItemRepository.save(calenderItem.get());
+            if (!calenderItem.get().isEvent()) calenderItemRepository.delete(calenderItem.get());
             return LeaveCalenderItemResponse.builder()
                     .message("LEFT" + " " + "username: " + userEntity.get().getUsername() + " " + "CALENDAR_ITEM_DELETED")
                     .build();

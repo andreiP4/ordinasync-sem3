@@ -1,21 +1,23 @@
-import React, { useState, useEffect } from 'react';
-import UserService from '../../services/UserService';
-import "./Profile.css"
-import { decodeToken } from 'react-jwt';
+import React, { useState, useEffect } from "react";
+import UserService from "../../services/UserService";
+import "./Profile.css";
+import { decodeToken } from "react-jwt";
 
 const ProfileComponent = () => {
   const [userDetails, setUserDetails] = useState(null);
   const [isUpdating, setIsUpdating] = useState(false);
-  const [oldPassword, setOldPassword] = useState('');
-  const [newPassword, setNewPassword] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
+  const [oldPassword, setOldPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
   const [newAvatar, setNewAvatar] = useState(null);
-  const [bio, setBio] = useState('');
+  const [bio, setBio] = useState("");
 
   useEffect(() => {
     const fetchUserDetails = async () => {
       try {
-        const response = await UserService.getUserDetails(sessionStorage.getItem('accessToken'));
+        const response = await UserService.getUserDetails(
+          sessionStorage.getItem("accessToken")
+        );
         setUserDetails(response);
         setBio(response.bio);
       } catch (error) {
@@ -31,33 +33,37 @@ const ProfileComponent = () => {
       setIsUpdating(true);
 
       if (newPassword !== confirmPassword) {
-        alert('New passwords do not match. Please enter them again.');
+        alert("New passwords do not match. Please enter them again.");
         return;
       }
 
-      const accessToken = sessionStorage.getItem('accessToken');
-        let decodedToken;
-        if (accessToken) {
-            decodedToken = decodeToken(accessToken);
-        }
+      const accessToken = sessionStorage.getItem("accessToken");
+      let decodedToken;
+      if (accessToken) {
+        decodedToken = decodeToken(accessToken);
+      }
 
       const updateData = {
         oldPassword,
         password: newPassword,
         avatar: newAvatar,
         bio: bio,
-        userId: decodedToken.userId
       };
 
-      const success = await UserService.updateUserDetails(updateData, sessionStorage.getItem('accessToken'));
+      const success = await UserService.updateUserDetails(
+        updateData,
+        sessionStorage.getItem("accessToken")
+      );
 
       if (success) {
-        alert('User data updated successfully!');
+        alert("User data updated successfully!");
       } else {
-        alert('Failed to update user data. Please try again.');
+        alert("Failed to update user data. Please try again.");
       }
     } catch (error) {
-      alert('An error occurred while updating user data. Please try again later.');
+      alert(
+        "An error occurred while updating user data. Please try again later."
+      );
     } finally {
       setIsUpdating(false);
     }
@@ -78,7 +84,7 @@ const ProfileComponent = () => {
   };
 
   if (!userDetails) {
-    //use standart loader here (like a rotating load image)
+    //use standard loader here (like a rotating load image)
   }
 
   return (
@@ -102,11 +108,14 @@ const ProfileComponent = () => {
                   alt="User Avatar"
                 />
               )}
-              <input type="file" accept="image/*" onChange={handleAvatarChange} />
+              <input
+                type="file"
+                accept="image/*"
+                onChange={handleAvatarChange}
+              />
             </div>
           </div>
           <div className="user-info">
-            <p>ID: {userDetails.id}</p>
             <p>Name: {userDetails.username}</p>
             <label>
               Old Password:
@@ -143,7 +152,7 @@ const ProfileComponent = () => {
               </label>
             </div>
             <button onClick={handleUpdate} disabled={isUpdating}>
-              {isUpdating ? 'Updating...' : 'Update User Data'}
+              {isUpdating ? "Updating..." : "Update User Data"}
             </button>
           </div>
         </div>

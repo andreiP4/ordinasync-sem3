@@ -7,15 +7,25 @@ class AppointmentForm extends React.Component {
     super(props);
     let date = this.props.slot.start;
     let endDate = this.props.slot.end;
-    let dateString = ('0' + date.getDate()).slice(-2) + '-' + ('0' + (date.getMonth()+1)).slice(-2) + '-' + date.getFullYear();
-    let endDateString = ('0' + (endDate.getDate()-1)).slice(-2) + '-' + ('0' + (endDate.getMonth()+1)).slice(-2) + '-' + endDate.getFullYear();
+    let dateString =
+      ("0" + date.getDate()).slice(-2) +
+      "-" +
+      ("0" + (date.getMonth() + 1)).slice(-2) +
+      "-" +
+      date.getFullYear();
+    let endDateString =
+      ("0" + (endDate.getDate() - 1)).slice(-2) +
+      "-" +
+      ("0" + (endDate.getMonth() + 1)).slice(-2) +
+      "-" +
+      endDate.getFullYear();
     this.state = {
       title: "Available",
       location: "",
       date: date,
       dateString: dateString,
       endDateString: endDateString,
-      timeslot: ""
+      timeslot: "",
     };
   }
 
@@ -26,7 +36,7 @@ class AppointmentForm extends React.Component {
   };
 
   handleLocationChange = (e) => {
-    this.setState({ location: e.target.value});
+    this.setState({ location: e.target.value });
   };
 
   handleTimeslotChange = (e) => {
@@ -59,7 +69,7 @@ class AppointmentForm extends React.Component {
       <div className="appointment-form">
         <form>
           <h2>Make a New Appointment</h2>
-          <div>
+          <div className="w-100">
             <label>Title:</label>
             <input
               type="text"
@@ -67,44 +77,59 @@ class AppointmentForm extends React.Component {
               onChange={this.handleTitleChange}
             />
           </div>
-          <div>
+          <div className="w-100">
             <label>Location:</label>
-            <select value={this.state.location} onChange={this.handleLocationChange}>
+            <select
+              value={this.state.location}
+              onChange={this.handleLocationChange}
+            >
               <option value="">Select a location</option>
-              <option value="0">Office 1</option>  
+              <option value="0">Office 1</option>
               <option value="1">Office 2</option>
               <option value="2">Office 3</option>
               <option value="3">Office 4</option>
               <option value="4">Office 5</option>
             </select>
           </div>
-          <div>
+          <div className="w-100">
             <label>Date:</label>
-            {this.state.dateString === this.state.endDateString ? 
-            (<input
-            type="text" 
-            value={this.state.dateString}
-            readOnly
-          />) : (<input
-            type="text" 
-            value={this.state.dateString + " to " + this.state.endDateString}
-            readOnly
-          />)}
+            {this.state.dateString === this.state.endDateString ? (
+              <input type="text" value={this.state.dateString} readOnly />
+            ) : (
+              <input
+                type="text"
+                value={
+                  this.state.dateString + " to " + this.state.endDateString
+                }
+                readOnly
+              />
+            )}
           </div>
-          <div>
+          <div className="w-100">
             <label>Period:</label>
-            <select value={this.state.timeslot} onChange={this.handleTimeslotChange}>
+            <select
+              value={this.state.timeslot}
+              onChange={this.handleTimeslotChange}
+            >
               <option value="">Select a timeslot</option>
-              <option value="0">Morning</option>  
+              <option value="0">Morning</option>
               <option value="1">Afternoon</option>
               <option value="2">All Day</option>
             </select>
           </div>
           <div>
-            <button type="button" style={{marginRight: 20}} onClick={this.handleCreate}>
+            <button
+              type="button"
+              style={{ marginRight: 20 }}
+              onClick={this.handleCreate}
+            >
               Create
             </button>
-            <button type="button" style={{backgroundColor: "gray", marginLeft: 20}} onClick={this.props.onCancel}>
+            <button
+              type="button"
+              style={{ backgroundColor: "gray", marginLeft: 20 }}
+              onClick={this.props.onCancel}
+            >
               Cancel
             </button>
           </div>

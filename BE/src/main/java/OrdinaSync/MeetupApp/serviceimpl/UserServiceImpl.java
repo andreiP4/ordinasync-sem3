@@ -37,16 +37,12 @@ public class UserServiceImpl implements UserService {
     @Override
     public UserDetailsResponse getUserDetails(long id) {
         Optional<UserEntity> user = userRepository.findById(id);
-        if(user.isPresent()){
-            return UserDetailsResponse.builder()
-                    .id(id)
-                    .bio(user.get().getBio())
-                    .email(user.get().getEmail())
-                    .avatar(user.get().getAvatar())
-                    .username(user.get().getUsername())
-                    .build();
-        }
-        return null;
+        return user.map( userEntity -> UserDetailsResponse.builder()
+                .bio( userEntity.getBio() )
+                .email( userEntity.getEmail() )
+                .avatar( userEntity.getAvatar() )
+                .username( userEntity.getUsername() )
+                .build() ).orElse( null );
     }
 
     @Override

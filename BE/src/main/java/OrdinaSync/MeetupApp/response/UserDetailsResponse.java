@@ -9,7 +9,6 @@ import lombok.*;
 @NoArgsConstructor
 @Builder
 public class UserDetailsResponse {
-    private long id;
     private String username;
     private String email;
     private byte[] avatar;

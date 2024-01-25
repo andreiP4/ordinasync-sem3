@@ -11,32 +11,34 @@ const TemplateDesign = ({ pageContent }) => {
   const handleLogout = Logout();
 
   return (
+    <div>
+      <Navbar bg="dark" variant="dark">
+        <Container>
+          <Navbar.Brand href="https://ordina.com">
+            <img
+              src={logo}
+              width="200"
+              height="60"
+              className="d-inline-block align-top"
+            />
+          </Navbar.Brand>
+          {token && ( // Conditionally render the "Log Out" button
+            <div className="ml-auto">
+              <Button variant="danger" onClick={handleLogout}>
+                Log Out
+              </Button>
+            </div>
+          )}
+        </Container>
+      </Navbar>
       <div
-          className="d-flex flex-column min-vh-100"
-          style={{ background: "linear-gradient(#F7BE6A, #BA722E)" }}
+        className="d-flex flex-column min-vh-100"
+        style={{ background: "linear-gradient(#F7BE6A, #BA722E)" }}
       >
-        <Navbar bg="dark" variant="dark">
-          <Container>
-            <Navbar.Brand href="https://ordina.com">
-              <img
-                  src={logo}
-                  width="200"
-                  height="60"
-                  className="d-inline-block align-top"
-              />
-            </Navbar.Brand>
-            {token && ( // Conditionally render the "Log Out" button
-                <div className="ml-auto">
-                  <Button variant="danger" onClick={handleLogout}>
-                      Log Out
-                  </Button>
-                </div>
-            )}
-          </Container>
-        </Navbar>
         <div className="content pb-5">{pageContent}</div>
-        <Footer />
       </div>
+      <Footer />
+    </div>
   );
 };
 

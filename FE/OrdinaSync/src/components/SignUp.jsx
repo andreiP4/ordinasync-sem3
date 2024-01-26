@@ -2,6 +2,7 @@ import React, {useState} from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import RegisterService from '../services/RegisterService';
 import Logout from './Logout';
+import 'bootstrap/dist/css/bootstrap.min.css';
 
 const SignUp = () => {
 
@@ -58,7 +59,9 @@ const SignUp = () => {
                             </div>
                     </div>
                 </div>
-                <button><Link onClick={Logout} style={{color:"#ffffff"}}>Log Out</Link></button>
+                <button type="button" style={{backgroundColor:'#fbb341'}} className="btn"><Link onClick={Logout} style={{
+                    color: '#ffffff',
+                backgroundColor: 'transparent'}}>Log Out</Link></button>
             </form>
         </div>
     );

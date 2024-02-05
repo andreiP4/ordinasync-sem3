@@ -2,8 +2,10 @@ import React, { useState, useEffect } from "react";
 import UserService from "../../services/UserService";
 import "./Profile.css";
 import { decodeToken } from "react-jwt";
+import {useNavigate} from "react-router-dom";
 
 const ProfileComponent = () => {
+  const navigate = useNavigate();
   const [userDetails, setUserDetails] = useState(null);
   const [isUpdating, setIsUpdating] = useState(false);
   const [oldPassword, setOldPassword] = useState("");
@@ -57,6 +59,7 @@ const ProfileComponent = () => {
 
       if (success) {
         alert("User data updated successfully!");
+        navigate("/");
       } else {
         alert("Failed to update user data. Please try again.");
       }

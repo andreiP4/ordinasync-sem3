@@ -52,7 +52,7 @@ public class UserServiceImpl implements UserService {
             throw new EntityNotFoundException("USER_NOT_FOUND");
         }
         else {
-            if (userEntity.get().getId() == updateUserDetailsRequest.getUserId()){
+//            if (userEntity.get().getId() == updateUserDetailsRequest.getUserId()){
                 if(updateUserDetailsRequest.getBio()!="")
                     userEntity.get().setBio(updateUserDetailsRequest.getBio());
 
@@ -64,10 +64,10 @@ public class UserServiceImpl implements UserService {
 
                 userRepository.save(userEntity.get());
                 return true;
-            }
-            else {
-                throw new EntityNotFoundException("NOT_OWN_PROFILE");
-            }
+//            }
+//            else {
+//                throw new EntityNotFoundException("NOT_OWN_PROFILE");
+//            }
         }
     }
 }

@@ -23,6 +23,7 @@ const UserService = {
   },
 
   updateUserDetails: async (updateData, accessToken) => {
+    console.log(updateData);
     try {
       const response = await axios.put(`${BASE_URL}`, updateData, {
         headers: {

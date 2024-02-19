@@ -1,17 +1,21 @@
 .search {
   display: inline-block;
   margin-left: 20px;
+  border-color: #dddddd;
+  border-style: solid;
+  border-width: 1px;
+  padding: 10px;
 }
 
 .searchInputs {
-    width: 300px;
+    width: 350px;
     display: flex;
   }
   
   .search input {
-    background-color: white;
+    background-color: transparent;
     border: 0;
-    border-radius: 2px;
+    border-radius: 0px;
     border-top-right-radius: 0px;
     border-bottom-right-radius: 0px;
     font-size: 18px;
@@ -23,7 +27,7 @@
   .searchIcon {
     height: 60px;
     width: 50px;
-    background-color: white;
+    background-color: transparent;
     display: grid;
     place-items: center;
     color: black;
@@ -37,8 +41,8 @@
   }
   
   .dataResult {
-    width: 300px;
-    height: 200px;
+    width: 350px;
+    height: 515px;
     overflow: hidden;
     overflow-y: auto;
   }
@@ -54,7 +58,7 @@
     display: flex;
     align-items: center;
     color: black;
-    background-color: white;
+    background-color: transparent;
   }
   
   .dataItem p {

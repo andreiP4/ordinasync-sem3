@@ -39,26 +39,27 @@ function SearchBar({ placeholder }) {
           )}
         </div>
       </div>
-      <div className="dataResult">
-        {filteredData
-          .filter((item) => {
-            if (
-              item.username.toLowerCase().includes(wordEntered.toLowerCase()) &&
-              wordEntered.length > 0
-            ) {
-              return item;
-            }
-          })
-          .map((item) => (
-            <Link
-              className="dataItem"
-              to={`/schedule/${item.username}`}
-              onClick={clearInput}
-            >
-              <p>{item.username}</p>
-            </Link>
-          ))}
-      </div>
+      {wordEntered !== "" && (
+        <div className="dataResult">
+          {filteredData
+            .filter((item) => {
+              if (
+                item.username.toLowerCase().includes(wordEntered.toLowerCase()) &&
+                wordEntered.length > 0
+              ) {
+                return item;
+              }
+            })
+            .map((item) => (
+              <Link
+                className="dataItem"
+                to={`/schedule/${item.username}`}
+                onClick={clearInput}
+              >
+                <p>{item.username}</p>
+              </Link>
+            ))}
+        </div>)}
     </div>
   );
 }

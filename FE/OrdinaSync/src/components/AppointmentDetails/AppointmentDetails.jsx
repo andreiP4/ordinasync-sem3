@@ -81,13 +81,14 @@ class AppointmentDetails extends React.Component {
               <p>End Time: {this.state.endTime}</p>
 
               {/* Display attendees */}
-              <div style={{ maxWidth: "100%" }}>
-                <p>Attendees:</p>
+              <div style={{ maxWidth: "100%", width: "75%", paddingBottom: "10px" }}>
+                <p style={{textAlign: "center"}}>Attendees:</p>
                 <div
                   style={{
                     overflowY: "auto",
                     maxHeight: "100px",
                     maxWidth: "100%",
+                    paddingRight: "20px",
                   }}
                 >
                   {this.state.attendees.map((attendee) => (
@@ -95,6 +96,16 @@ class AppointmentDetails extends React.Component {
                   ))}
                 </div>
               </div>
+
+              {this.state.inPast === false &&
+                this.state.ownerId === currentUserId && (
+                  <div className="align-items-center mx-auto">
+                    <InviteSearchBar
+                      attendees={this.state.attendees}
+                      event={this.state.id}
+                    />
+                  </div>
+                )}
 
               {this.state.inPast === false && (
                 <div className="d-inline-flex justify-content-center mx-auto">
@@ -128,15 +139,7 @@ class AppointmentDetails extends React.Component {
                   )}
                 </div>
               )}
-              {this.state.inPast === false &&
-                this.state.ownerId === currentUserId && (
-                  <div className="align-items-center mx-auto">
-                    <InviteSearchBar
-                      attendees={this.state.attendees}
-                      event={this.state.id}
-                    />
-                  </div>
-                )}
+              
             </div>
           </div>
         ) : (

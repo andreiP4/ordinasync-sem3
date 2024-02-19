@@ -8,7 +8,7 @@
     }
     
     .searchInvite input {
-      background-color: white;
+      background-color: gray;
       border: 0;
       border-radius: 2px;
       border-top-right-radius: 0px;
@@ -16,16 +16,20 @@
       font-size: 18px;
       padding: 15px;
       height: 60px;
-      color: black;
+      color: white;
+    }
+
+    .searchInvite input::placeholder {
+      color: black
     }
     
     .searchIconInvite {
       height: 60px;
       width: 50px;
-      background-color: white;
+      background-color: gray;
       display: grid;
       place-items: center;
-      color: black;
+      color: white;
     }
     
     input:focus {
@@ -54,7 +58,7 @@
       display: flex;
       align-items: center;
       color: black;
-      background-color: white;
+      background-color: lightgray;
     }
     
     .dataItemInvite p {

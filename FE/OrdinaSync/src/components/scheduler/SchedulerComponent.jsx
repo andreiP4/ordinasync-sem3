@@ -9,6 +9,7 @@ import "./SchedulerComponent.css";
 import SchedulerService from "../../services/SchedulerService";
 import AppointmentDetails from "../AppointmentDetails/AppointmentDetails";
 import { decodeToken } from "react-jwt";
+import SearchBar from "../SearchBar/SearchBar";
 
 const localizer = momentLocalizer(moment);
 

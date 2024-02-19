@@ -97,6 +97,8 @@ const ProfileComponent = () => {
         <div className="user-details">
           <div className="user-header">
             <h1>User Details</h1>
+            </div>
+            <div className="user-info">
             <div>
               {userDetails.avatar && (
                 <img
@@ -118,9 +120,10 @@ const ProfileComponent = () => {
                 onChange={handleAvatarChange}
               />
             </div>
-          </div>
-          <div className="user-info">
-            <p>Name: {userDetails.username}</p>
+          
+          
+            <h3 style={{marginTop: "10px"}}>Name: {userDetails.username}</h3>
+            <h3>Email: {userDetails.email}</h3>
             <label>
               Old Password:
               <input
@@ -155,7 +158,7 @@ const ProfileComponent = () => {
                 />
               </label>
             </div>
-            <button onClick={handleUpdate} disabled={isUpdating}>
+            <button onClick={handleUpdate} disabled={isUpdating} style={{marginTop: "5px"}}>
               {isUpdating ? "Updating..." : "Update User Data"}
             </button>
           </div>

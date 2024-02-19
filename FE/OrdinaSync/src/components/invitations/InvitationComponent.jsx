@@ -64,7 +64,7 @@ const InvitationComponent = () => {
     };
 
     return (
-        <div>          
+        <div className='container-invitations'>          
             <div>
                 {sentOrReceived ? (
                     <h3>You have sent {invitations.length} notifications</h3>
@@ -74,51 +74,51 @@ const InvitationComponent = () => {
                 }
             </div>
             <div>
-                <button onClick={handleFilter}>{sentOrReceived ? "Received" : "Sent"}</button>
+                <button onClick={handleFilter} style={{marginBottom: "3px"}}>{sentOrReceived ? "Received" : "Sent"}</button>
             </div>
-            <div>
-            {!sentOrReceived && upcoming.map((item) => {
-                let diff = dateDiffInDays(new Date(item.date), new Date());
-                // if (diff === 0){
-                // try {
-                //     Notification.requestPermission().then((perm) => {
-                //         if (perm === 'granted') {
-                //           new Notification('You have a new notification!', {
-                //             body: item.title + " is happening Today!",
-                //           });
-                //         } else if (perm === 'denied') {
-                //           alert('Notifications are blocked for this website. Please enable them in your browser settings.');
-                //         } else {
-                //           alert('Allow notifications for this website to receive messages!');
-                //         }     
-                //       });
-                //     } catch (error) {
-                //       console.error('Error parsing message:', error);
-                //     }}   
-                return (
-                    <div className="menu-item">
-                        <div className="item-description">
-                            Reminder: {item.title} is happening {diff === 0 && "Today!"} {diff === 1 && "Tomorrow!"} {diff > 1 && "in " + diff + " days!"} 
+            <div className='invitations-list'>
+                {!sentOrReceived && upcoming.map((item) => {
+                    let diff = dateDiffInDays(new Date(item.date), new Date());
+                    if (diff === 0){
+                    try {
+                        Notification.requestPermission().then((perm) => {
+                            if (perm === 'granted') {
+                              new Notification('You have a new notification!', {
+                                body: item.title + " is happening Today!",
+                              });
+                            } else if (perm === 'denied') {
+                              alert('Notifications are blocked for this website. Please enable them in your browser settings.');
+                            } else {
+                              alert('Allow notifications for this website to receive messages!');
+                            }     
+                          });
+                        } catch (error) {
+                          console.error('Error parsing message:', error);
+                        }}   
+                    return (
+                        <div className="menu-item">
+                            <div className="item-description">
+                                Reminder: <span style={{color: "purple", fontWeight: "bold"}}>{item.title}</span> is happening {diff === 0 && "Today!"} {diff === 1 && "Tomorrow!"} {diff > 1 && "in " + diff + " days!"} 
+                            </div>
                         </div>
-                    </div>
-                )})}
-            {invitations.map((item) => {
-                    return (<div className="menu-item">
-                        {sentOrReceived ? (
-                            <div className="item-description">
-                                You invited {item.receiver.username} to {item.event.title} - Status: {item.status}
-                            </div>
-                        ) : ( 
-                            <div className="item-description">
-                                {item.sender.username} invited you to {item.event.title}
-                                <div className="item-buttons">
-                                    <button onClick={() => handleResponse(item.id, "ACCEPTED")}>Accept</button>
-                                    <button onClick={() => handleResponse(item.id, "REJECTED")} style={{backgroundColor: "red"}}>Decline</button>
+                    )})}
+                {invitations.map((item) => {
+                        return (<div className="menu-item">
+                            {sentOrReceived ? (
+                                <div className="item-description">
+                                    You invited <span style={{color: "purple"}}>{item.receiver.username}</span> to <span style={{color: "purple", fontWeight: "bold"}}>{item.event.title}</span> - Status: <span style={{color: `${item.status === "ACCEPTED" ? "green" : `${item.status === "REJECTED" ? "red" : "blue"}`}`}}>{item.status}</span>
                                 </div>
-                            </div>
-                        )}
-                    </div>)
-                })
+                            ) : ( 
+                                <div className="item-description">
+                                    {item.sender.username} invited you to {item.event.title}
+                                    <div className="item-buttons">
+                                        <button onClick={() => handleResponse(item.id, "ACCEPTED")}>Accept</button>
+                                        <button onClick={() => handleResponse(item.id, "REJECTED")} style={{backgroundColor: "red"}}>Decline</button>
+                                    </div>
+                                </div>
+                            )}
+                        </div>)
+                    })
                 }
             </div>
         </div>

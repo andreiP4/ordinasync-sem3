@@ -10,9 +10,7 @@
   }
   
   .user-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+    text-align: center;
   }
   
   .round-avatar {
@@ -23,6 +21,8 @@
   
   .user-info {
     margin-top: 20px;
+    max-width: fit-content;
+    margin: auto;
   }
   
   .bio-section {

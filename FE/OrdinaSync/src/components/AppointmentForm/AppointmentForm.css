@@ -21,7 +21,7 @@ form {
   position: absolute; /* Set the position to absolute */
   top: 50%; /* Center the form vertically */
   left: 50%; /* Center the form horizontally */
-  transform: translate(-50%, -50%); /* Adjust for centering */
+  transform: translate(-50%, -60%); /* Adjust for centering */
   color: #fff;
 }
 
